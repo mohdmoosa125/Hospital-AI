@@ -481,7 +481,7 @@ function applyDistrictScope() {
 }
 
 function switchTab(tab) {
-  if (tab !== "assistant") endVoice();
+  if (tab !== state.activeTab) endVoice();
   state.activeTab = tab;
   document.querySelectorAll("nav.nav-list button").forEach((btn) => {
     const active = btn.dataset.tab === tab;
@@ -1928,9 +1928,19 @@ function exportGenericIcs() {
 
 let endVoice = () => {};
 function bindVoice() {
-  const start = document.getElementById("voice-input");
-  const stop = document.getElementById("voice-stop");
-  const status = document.getElementById("voice-status");
+  const el = id => document.getElementById(id);
+  const home = { start: el("home-start"), stop: el("home-stop"), status: el("home-status") };
+  const chat = { start: el("voice-input"), stop: el("voice-stop"), status: el("voice-status") };
+  let surface = chat;
+  const panel = el("home-conversation");
+  function openPanel() {
+    panel.hidden = false;
+    el("home-voice").setAttribute("aria-expanded", "true");
+  }
+  el("home-voice").onclick = () => {
+    if (panel.hidden) { openPanel(); home.start.focus(); }
+    else { endVoice(); panel.hidden = true; el("home-voice").setAttribute("aria-expanded", "false"); }
+  };
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   const synth = window.speechSynthesis;
   const supported = Boolean(Recognition && synth && window.SpeechSynthesisUtterance);
@@ -1943,9 +1953,12 @@ function bindVoice() {
     recognition?.abort();
     recognition = null;
     synth?.cancel();
-    start.disabled = !supported;
-    stop.disabled = true;
-    status.textContent = message;
+    for (const controls of [home, chat]) {
+      controls.start.disabled = !supported;
+      controls.stop.disabled = true;
+      controls.status.textContent = !supported ? t("voice_unavailable") : "";
+    }
+    surface.status.textContent = message;
   }
   function listen(id) {
     if (!active || id !== session) return;
@@ -1959,13 +1972,15 @@ function bindVoice() {
       if (id !== session) return;
       recognition = null;
       if (!words || words.length > 300) return finish(t("voice_error"));
-      status.textContent = t("asst_searching");
+      surface.status.textContent = t("asst_searching");
+      if (surface === home) el("hero-search-input").value = words;
       const result = await submitGuide(words);
       if (id !== session) return;
       if (!result) return finish();
       const reply = new SpeechSynthesisUtterance(localizeGuideMessage(result));
+      if (surface === home) el("home-reply").textContent = reply.text;
       reply.lang = mic.lang;
-      status.textContent = t("voice_read");
+      surface.status.textContent = t("voice_read");
       reply.onerror = () => { if (id === session) finish(t("voice_error")); };
       reply.onend = () => {
         if (id !== session) return;
@@ -1974,17 +1989,22 @@ function bindVoice() {
       };
       synth.speak(reply);
     };
-    status.textContent = t("voice_listening");
+    surface.status.textContent = t("voice_listening");
     try { mic.start(); } catch { finish(t("voice_error")); }
   }
   endVoice = () => finish(supported ? "" : t("voice_unavailable"));
-  start.onclick = () => {
+  function begin(controls) {
+    if (active || !supported) return;
+    surface = controls;
     active = true;
-    start.disabled = true;
-    stop.disabled = false;
+    controls.start.disabled = true;
+    controls.stop.disabled = false;
     listen(++session);
-  };
-  stop.onclick = endVoice;
+  }
+  home.start.onclick = () => begin(home);
+  el("hero-mic").onclick = () => { openPanel(); begin(home); };
+  chat.start.onclick = () => begin(chat);
+  home.stop.onclick = chat.stop.onclick = endVoice;
   document.addEventListener("visibilitychange", () => { if (document.hidden) endVoice(); });
   window.addEventListener("pagehide", endVoice);
   endVoice();

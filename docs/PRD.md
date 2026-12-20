@@ -27,4 +27,4 @@ Prepared using the installed BMAD Product Manager guidance and Method PRD templa
 
 ### Voice entry from Home
 
-A visible microphone button below Home search and a Voice Assistant navigation tab open the assistant. Start voice conversation activates the microphone after the user sees the browser processing notice. Test the Home entry at mobile and desktop widths.
+Home provides a microphone in search and a Voice Assistant button that expands the inline conversation. Spoken replies and transcripts appear on Home. The Assistant tab offers a microphone inside its question field. Verify mobile header overflow and both voice entry points in qa/voice.py.

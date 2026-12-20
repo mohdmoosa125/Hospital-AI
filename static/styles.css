@@ -936,3 +936,19 @@ footer.site-footer {
   .masthead-actions { width: 100%; margin: 0; justify-content: flex-start; gap: 6px; }
   .masthead-actions .city-pill { margin-inline-end: auto; }
 }
+
+.mic-button { width: 44px; height: 44px; padding: 8px; flex: none; }
+#home-conversation { max-width: 36rem; }
+#home-conversation[hidden] { display: none; }
+@media (max-width: 600px) {
+  .masthead-actions { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 5px; }
+  .masthead-actions .city-pill { min-width: 0; width: 100%; }
+  .city-pill select { min-width: 0; width: 100%; }
+  .masthead-actions .btn-outline { padding: 7px; }
+  .masthead-actions .urgent-link { padding: 6px 3px; white-space: nowrap; }
+  nav.nav-list { scrollbar-width: none; }
+  nav.nav-list::-webkit-scrollbar { display: none; }
+  #asst-form { display: grid; grid-template-columns: 44px minmax(0,1fr) auto; align-items: center; gap: 4px; }
+  #asst-form .btn-primary { width: auto; }
+  #asst-form input { width: 100%; }
+}

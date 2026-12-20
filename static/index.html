@@ -125,12 +125,20 @@
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 16l5 5M10 18a8 8 0 1 0 0-16 8 8 0 1 0 0 16"/></svg>
             <label for="hero-search-input" class="sr-only" data-t="hero_aria">Search healthcare services</label>
             <input type="text" id="hero-search-input" maxlength="300" data-t-ph="hero_placeholder" placeholder="Search hospitals, tests, symptoms navigation or schemes">
+            <button type="button" class="btn-outline mic-button" id="hero-mic" data-t-aria="voice_input" aria-label="Start voice conversation"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5m-4 0h8"/></svg></button>
             <button type="submit" class="btn-primary" id="hero-search-btn" data-t="search_btn">Search</button>
           </form>
-          <button type="button" id="home-voice" class="btn-outline mt-2" data-go="assistant">
+          <button type="button" id="home-voice" class="btn-outline mt-2" aria-expanded="false" aria-controls="home-conversation">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5m-4 0h8"/></svg>
             <span data-t="nav_assistant">Voice Assistant</span>
           </button>
+          <p class="note-sm" data-t="voice_hint"></p>
+          <div id="home-conversation" class="panel mt-2" hidden>
+            
+            <button type="button" class="btn-primary btn-sm" id="home-start" data-t="voice_input"></button>
+            <button type="button" class="btn-outline btn-sm" id="home-stop" data-t="voice_stop" disabled></button>
+            <p id="home-status" role="status"></p><p id="home-reply" aria-live="polite"></p>
+          </div>
           <picture>
             <source srcset="/static/aarogyam-hero.webp" type="image/webp">
             <img class="hero-art" src="/static/aarogyam-hero.png" width="1200" height="600" decoding="async" fetchpriority="high" alt="" aria-hidden="true">
@@ -746,13 +754,13 @@
 
       <div class="panel mb-2">
         <form class="inline-search" id="asst-form">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 16l5 5M10 18a8 8 0 1 0 0-16 8 8 0 1 0 0 16"/></svg>
+          <button type="button" class="btn-outline mic-button" id="voice-input" data-t-aria="voice_input" aria-label="Start voice conversation"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5m-4 0h8"/></svg></button>
           <label for="asst-input" class="sr-only" data-t="ph_asst">Ask a question</label>
           <input type="text" id="asst-input" maxlength="300" data-t-ph="ph_asst" placeholder="e.g., Chest PA X-ray cost in Bhopal / CBC test / Eye specialist" required>
           <button type="submit" class="btn-primary" data-t="btn_ask">Ask</button>
         </form>
         <div class="wrap-row mt-2">
-          <button type="button" class="btn-outline btn-sm" id="voice-input" data-t="voice_input">Start voice conversation</button>
+          
   
           <button type="button" class="btn-outline btn-sm" id="voice-stop" data-t="voice_stop" disabled>Stop</button>
         </div>
