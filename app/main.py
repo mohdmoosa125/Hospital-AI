@@ -16,11 +16,21 @@ from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from app.bill_analyzer import (
+    SYNTHETIC_BILL_SAMPLES,
+    analyze_bill_text,
+    extract_text_from_image_bytes,
+    is_ocr_available,
+    render_synthetic_bill_png,
+)
+from app.pdf_report import generate_care_plan_pdf
 from app.cards import PREFERENCE_FLIP_FIXTURES
 from app.db import CatalogRepository, DB_PATH, seed_database
 from app.estimator import BHOPAL_LOCATION, compute_estimate
+from app.optimizer import optimize_budget
 from app.ranker import compare_hospitals
 from app.retrieval import GuideRetriever
+from app.schemes_engine import match_schemes
 
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
 
@@ -44,13 +54,22 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(
-    title="Bhopal Care Navigator",
-    description="Informational bilingual Bhopal healthcare navigation prototype. No diagnoses, prescriptions, live slots, or binding quotes.",
-    version="2.0.0",
+    title="Aarogyam — Health Services Navigator",
+    description="Informational bilingual healthcare cost optimization & navigation platform. No diagnoses, prescriptions, live slots, or binding quotes.",
+    version="0.7.0",
     lifespan=lifespan,
     docs_url="/api/docs",
     redoc_url=None,
 )
+
+
+@app.exception_handler(Exception)
+async def safe_unhandled_exception(_request: Request, _exc: Exception):
+    return JSONResponse(
+        status_code=500,
+        content={"detail": "An unexpected error occurred. Please retry."},
+        headers={"Cache-Control": "no-store"},
+    )
 
 
 @app.middleware("http")
@@ -153,6 +172,30 @@ class GuideRequest(BaseModel):
     previous_hospitals: list[str] = Field(default_factory=list, max_length=5)
     previous_budget_inr: float | None = Field(default=None, gt=0, le=10_000_000)
     distances_km: dict[str, float] = Field(default_factory=dict)
+
+
+class OptimizeRequest(BaseModel):
+    budget_inr: float = Field(..., gt=0, le=10_000_000)
+    district: str = Field(default="Bhopal", min_length=1, max_length=64)
+    service_key: str = Field(..., min_length=1, max_length=64)
+    max_distance_km: float | None = Field(default=None, gt=0, le=500)
+    facility_preference: Literal["any", "government", "private", "clinic", "diagnostic"] = "any"
+    room_category: Literal["", "general", "semi_private", "private", "icu"] = ""
+    stay_days: int = Field(default=1, ge=1, le=30)
+    coverage_info: Literal["none", "pmjay_card", "cghs", "private", "unsure"] = "none"
+    age_years: int | None = Field(default=None, ge=0, le=120)
+    household_category: Literal["unknown", "secc_bpl_aay", "nf_sambal_ews", "general_apl", "govt_employee"] = "unknown"
+    care_need: Literal["", "delivery", "sick_infant", "child_screening", "senior_care", "hospitalization"] = ""
+    distances_km: dict[str, float] = Field(default_factory=dict)
+
+
+class SchemeMatchRequest(BaseModel):
+    state: str = Field(default="MP", min_length=2, max_length=32)
+    age_years: int | None = Field(default=None, ge=0, le=120)
+    household_category: Literal["unknown", "secc_bpl_aay", "nf_sambal_ews", "general_apl", "govt_employee"] = "unknown"
+    care_need: Literal["", "delivery", "sick_infant", "child_screening", "senior_care", "hospitalization"] = ""
+    existing_cover: Literal["none", "pmjay_card", "cghs", "private", "unsure"] = "none"
+    region_filter: Literal["all", "national", "mp"] = "all"
 
 
 # --- Public API routes ---
@@ -311,6 +354,185 @@ def get_schemes() -> dict[str, Any]:
             "Never enter Aadhaar or ABHA numbers here. Always verify at beneficiary.nha.gov.in or helpline 14555."
         ),
     }
+
+
+@app.post("/api/schemes/match")
+def match_schemes_route(req: SchemeMatchRequest) -> dict[str, Any]:
+    return match_schemes(
+        repo.get_schemes(),
+        state=req.state,
+        age_years=req.age_years,
+        household_category=req.household_category,
+        care_need=req.care_need,
+        existing_cover=req.existing_cover,
+        region_filter=req.region_filter,
+    )
+
+
+@app.post("/api/optimize")
+def optimize_route(req: OptimizeRequest) -> dict[str, Any]:
+    try:
+        return optimize_budget(
+            budget_inr=req.budget_inr,
+            district=req.district,
+            service_key=req.service_key,
+            facilities=repo.get_facilities(),
+            prices=repo.get_prices(),
+            schemes=repo.get_schemes(),
+            max_distance_km=req.max_distance_km,
+            facility_preference=req.facility_preference,
+            room_category=req.room_category,
+            stay_days=req.stay_days,
+            coverage_info=req.coverage_info,
+            age_years=req.age_years,
+            household_category=req.household_category,
+            care_need=req.care_need,
+            distances_km=req.distances_km,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)) from exc
+
+
+class PlanItemModel(BaseModel):
+    label: str = Field(..., min_length=1, max_length=80)
+    kind: str = Field(default="Visit", max_length=24)
+    dueISO: str = Field(default="", max_length=16)
+    plannedINR: float = Field(default=0.0, ge=0.0, le=100_000_000)
+    actualINR: float = Field(default=0.0, ge=0.0, le=100_000_000)
+    note: str = Field(default="", max_length=140)
+    done: bool = False
+
+
+class PlanPdfRequest(BaseModel):
+    items: list[PlanItemModel] = Field(default_factory=list, max_length=100)
+    target_budget_inr: float = Field(default=0.0, ge=0.0, le=100_000_000)
+    district: str = Field(default="Bhopal", max_length=64)
+
+
+@app.post("/api/plan/report.pdf")
+def export_plan_pdf(req: PlanPdfRequest) -> Response:
+    """Return a zero-retention downloadable PDF summary strictly generated in RAM."""
+    pdf_bytes = generate_care_plan_pdf(
+        [item.model_dump() for item in req.items],
+        target_budget_inr=req.target_budget_inr,
+        district=req.district,
+    )
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": 'attachment; filename="aarogyam-care-plan.pdf"',
+            "Cache-Control": "no-store",
+        },
+    )
+
+
+@app.get("/api/bills/samples")
+def get_bill_samples() -> dict[str, Any]:
+    return {
+        "ocr_engine_available": is_ocr_available(),
+        "samples": [
+            {
+                "id": s["id"],
+                "title_en": s["title_en"],
+                "title_hi": s["title_hi"],
+                "district": s["district"],
+                "text": s["text"],
+                "png_url": f"/api/bills/samples/{s['id']}.png",
+            }
+            for s in SYNTHETIC_BILL_SAMPLES
+        ],
+    }
+
+
+@app.get("/api/bills/samples/{sample_id}.png")
+def get_bill_sample_png(sample_id: str) -> Response:
+    try:
+        png_bytes = render_synthetic_bill_png(sample_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    return Response(
+        content=png_bytes,
+        media_type="image/png",
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+MAX_BILL_UPLOAD_BYTES = 5 * 1024 * 1024  # 5 MB strict cap, zero disk retention
+
+
+@app.post("/api/bills/analyze")
+async def analyze_bill_route(request: Request) -> dict[str, Any]:
+    content_type = (request.headers.get("content-type") or "").lower()
+    raw_text = ""
+    district = "Bhopal"
+    sample_id: str | None = None
+    engine_used = "text_parser"
+    is_synthetic = False
+
+    if "multipart/form-data" in content_type:
+        form = await request.form()
+        district = str(form.get("district") or "Bhopal")[:64]
+        sample_id = str(form.get("sample_id") or "").strip() or None
+        raw_text = str(form.get("bill_text") or "")[:20_000]
+        uploaded = form.get("file")
+        if uploaded is not None and hasattr(uploaded, "read"):
+            filename = (getattr(uploaded, "filename", "") or "").lower()
+            data = await uploaded.read(MAX_BILL_UPLOAD_BYTES + 1)
+            if len(data) > MAX_BILL_UPLOAD_BYTES:
+                raise HTTPException(status_code=413, detail="Uploaded file exceeds 5 MB limit.")
+            if filename.endswith((".txt", ".csv")):
+                raw_text = data.decode("utf-8", errors="ignore")[:20_000]
+                engine_used = "text_file_parser"
+            elif filename.endswith((".png", ".jpg", ".jpeg", ".webp")):
+                if not is_ocr_available():
+                    raise HTTPException(
+                        status_code=422,
+                        detail=(
+                            "Local Tesseract OCR binary is not installed on this server. "
+                            "Please paste bill lines, upload a .txt/.csv bill, or run a synthetic sample."
+                        ),
+                    )
+                try:
+                    raw_text = extract_text_from_image_bytes(data)[:20_000]
+                    engine_used = "tesseract_ocr"
+                except Exception as exc:
+                    raise HTTPException(status_code=422, detail="Could not read uploaded image file.") from exc
+            elif data:
+                raise HTTPException(
+                    status_code=422,
+                    detail="Unsupported file format. Upload .png, .jpg, .webp, .txt, or .csv.",
+                )
+    else:
+        try:
+            body = await request.json()
+        except Exception as exc:
+            raise HTTPException(status_code=422, detail="Invalid JSON request body.") from exc
+        if not isinstance(body, dict):
+            raise HTTPException(status_code=422, detail="Expected JSON object.")
+        district = str(body.get("district") or "Bhopal")[:64]
+        sample_id = str(body.get("sample_id") or "").strip() or None
+        raw_text = str(body.get("bill_text") or "")[:20_000]
+
+    if sample_id:
+        sample = next((s for s in SYNTHETIC_BILL_SAMPLES if s["id"] == sample_id), None)
+        if not sample:
+            raise HTTPException(status_code=404, detail=f"Unknown sample_id: {sample_id}")
+        raw_text = sample["text"]
+        district = sample["district"]
+        engine_used = "synthetic_sample"
+        is_synthetic = True
+
+    if not raw_text.strip():
+        raise HTTPException(status_code=422, detail="Provide bill text, upload a supported file, or select a synthetic sample.")
+
+    return analyze_bill_text(
+        raw_text,
+        repo.get_prices(),
+        district=district,
+        engine=engine_used,
+        is_synthetic=is_synthetic,
+    )
 
 
 # --- Protected read-only admin evidence audit ---

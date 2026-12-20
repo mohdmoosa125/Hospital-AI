@@ -774,11 +774,93 @@ footer.site-footer {
   .mp-map-wrap { grid-template-columns: 1fr; }
 }
 
+/* Smart Budget Planner & Bill Analyzer */
+.opt-score-bar { width: 100%; height: 8px; border-radius: 99px; accent-color: var(--teal); }
+.opt-reason-list { margin: 8px 0 0; padding-inline-start: 18px; font-size: 0.85rem; color: var(--muted); }
+.opt-reason-list li + li { margin-top: 3px; }
+.bill-textarea {
+  width: 100%;
+  min-height: 132px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84rem;
+  resize: vertical;
+  background: #ffffff;
+  color: var(--text);
+}
+.bill-file-input {
+  width: 100%;
+  border: 1px dashed var(--mint-border);
+  border-radius: 8px;
+  padding: 9px 10px;
+  background: #f6fbf9;
+  font-size: 0.84rem;
+}
+
+/* Personalized Healthcare Journey Timeline */
+.journey-timeline {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding-inline-start: 22px;
+  border-inline-start: 2px solid var(--border);
+}
+.journey-item {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 12px 14px;
+}
+.journey-dot {
+  position: absolute;
+  inset-inline-start: -29px;
+  top: 16px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--teal);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px var(--teal);
+}
+.journey-dot.overdue { background: #c0392b; box-shadow: 0 0 0 1px #c0392b; }
+.journey-dot.today { background: #d68910; box-shadow: 0 0 0 1px #d68910; }
+.journey-dot.done { background: #2e7d32; box-shadow: 0 0 0 1px #2e7d32; }
+.reminder-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.rule-list { margin: 6px 0 0; padding-inline-start: 18px; font-size: 0.83rem; }
+.rule-list li.rule-pass { color: #1b5e20; }
+.rule-list li.rule-miss { color: #795548; }
+.rule-list li.rule-fail { color: #9c2b23; }
+
+/* Printable Healthcare Journey & Budget Summary */
+.print-only-header { display: none; }
+@media print {
+  body { background: #ffffff !important; color: #000000 !important; font-size: 11pt; }
+  .flag-bar, .masthead, .nav-bar, .site-footer, #emergency-banner, #coverage-banner, #synthetic-banner,
+  #plan-consent-panel, #plan-form-card, .no-print, button, .skip-link { display: none !important; }
+  main .view { display: none !important; }
+  main #view-plan { display: block !important; padding: 0 !important; }
+  #plan-workspace { display: block !important; }
+  .print-only-header { display: block !important; border-bottom: 2px solid #103954; padding-bottom: 8px; margin-bottom: 14px; }
+  .panel { border: 1px solid #cccccc !important; box-shadow: none !important; break-inside: avoid; margin-bottom: 10px; }
+  .journey-timeline { border-inline-start-color: #999999; }
+}
+
 /* Standalone Admin Console Compatibility */
 .admin-shell { max-width: 1120px; margin: 0 auto; padding: 28px 20px; }
 .admin-login-box { max-width: 440px; margin: 48px auto; }
 
 /* Responsive Breakpoints: 1366 / 1024 / 768 / 360 */
+@media (max-width: 1180px) {
+  nav.nav-list button { padding: 12px 11px; font-size: 0.86rem; }
+}
 @media (max-width: 1040px) {
   .hero-art { object-fit: contain; object-position: bottom center; }
   .service-card { flex-direction: column; align-items: flex-start; padding: 16px; gap: 10px; }

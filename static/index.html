@@ -64,10 +64,12 @@
   <div class="nav-bar">
     <nav class="wrap nav-list" data-t-aria="nav_aria" aria-label="Primary navigation" role="tablist">
       <button type="button" class="active" data-tab="home" role="tab" aria-selected="true" id="nav-home" data-t="nav_home">Home</button>
+      <button type="button" data-tab="optimizer" role="tab" aria-selected="false" id="nav-optimizer" data-t="nav_optimizer">Budget Planner</button>
       <button type="button" data-tab="schemes" role="tab" aria-selected="false" id="nav-schemes" data-t="nav_schemes">Scheme Portal</button>
       <button type="button" data-tab="estimator" role="tab" aria-selected="false" id="nav-estimator" data-t="nav_estimator">Cost Estimator</button>
       <button type="button" data-tab="compare" role="tab" aria-selected="false" id="nav-compare" data-t="nav_compare">Compare</button>
       <button type="button" data-tab="hospitals" role="tab" aria-selected="false" id="nav-hospitals" data-t="nav_hospitals">Hospitals</button>
+      <button type="button" data-tab="bills" role="tab" aria-selected="false" id="nav-bills" data-t="nav_bills">Bill Check</button>
       <button type="button" data-tab="assistant" role="tab" aria-selected="false" id="nav-assistant" data-t="nav_assistant">Assistant</button>
       <button type="button" data-tab="plan" role="tab" aria-selected="false" id="nav-plan" data-t="nav_plan">My Plan</button>
     </nav>
@@ -125,7 +127,10 @@
             <input type="text" id="hero-search-input" maxlength="300" data-t-ph="hero_placeholder" placeholder="Search hospitals, tests, symptoms navigation or schemes">
             <button type="submit" class="btn-primary" id="hero-search-btn" data-t="search_btn">Search</button>
           </form>
-          <img class="hero-art" src="/static/aarogyam-hero.png" alt="" aria-hidden="true">
+          <picture>
+            <source srcset="/static/aarogyam-hero.webp" type="image/webp">
+            <img class="hero-art" src="/static/aarogyam-hero.png" width="1200" height="600" decoding="async" fetchpriority="high" alt="" aria-hidden="true">
+          </picture>
         </div>
       </div>
 
@@ -193,6 +198,25 @@
           </section>
         </div>
 
+        <!-- Secondary Optimization & Audit Entry Points -->
+        <div class="panels-grid">
+          <section class="panel row">
+            <div>
+              <h2 data-t="opt_entry_title">Smart Budget Planner</h2>
+              <p class="note-sm mt-1" data-t="opt_entry_sub">Match your budget, location, distance and care type against verified options and scheme routes.</p>
+            </div>
+            <button type="button" class="btn-primary btn-sm" data-go="optimizer" data-t="opt_entry_btn">Plan Budget</button>
+          </section>
+
+          <section class="panel row">
+            <div>
+              <h2 data-t="bill_entry_title">Medical Bill Check</h2>
+              <p class="note-sm mt-1" data-t="bill_entry_sub">Review bill lines in memory for duplicates, math differences, generic labels and published benchmarks.</p>
+            </div>
+            <button type="button" class="btn-outline btn-sm" data-go="bills" data-t="bill_entry_btn">Check a Bill</button>
+          </section>
+        </div>
+
         <!-- Secondary Accessible Entry Points: Assistant & My Plan -->
         <div class="panels-grid">
           <section class="panel row">
@@ -234,25 +258,59 @@
             </select>
           </div>
           <div>
+            <label class="field-label" for="sch-state" data-t="lbl_residence">Residence state</label>
+            <select id="sch-state" class="field">
+              <option value="MP" data-t="opt_state_mp">Madhya Pradesh</option>
+              <option value="OTHER" data-t="opt_state_other">Other Indian state / UT</option>
+            </select>
+          </div>
+          <div>
             <label class="field-label" for="sch-care" data-t="lbl_care_need">Care need</label>
             <select id="sch-care" class="field">
               <option value="" data-t="opt_care_all">All care needs</option>
               <option value="delivery" data-t="opt_care_delivery">Pregnancy or delivery</option>
               <option value="sick_infant" data-t="opt_care_infant">Sick infant (up to 1 year)</option>
               <option value="child_screening" data-t="opt_care_child">Child screening &amp; referral</option>
+              <option value="senior_care" data-t="opt_care_senior">Senior care (70+)</option>
+              <option value="hospitalization" data-t="opt_care_hosp">Planned hospitalization</option>
             </select>
           </div>
           <div>
             <label class="field-label" for="sch-age" data-t="lbl_age">Age in years (optional)</label>
             <input type="number" id="sch-age" class="field" min="0" max="120" data-t-ph="ph_age" placeholder="Leave blank if unknown">
           </div>
-          <div>
-            <button type="button" class="btn-outline btn-sm btn-full" id="sch-reset" data-t="clear_filters">Clear filters</button>
-          </div>
         </div>
+        <details class="disclosure mt-2">
+          <summary data-t="sum_sch_profile">Household category &amp; existing cover (optional)</summary>
+          <div class="disclosure-body form-grid">
+            <div>
+              <label class="field-label" for="sch-household" data-t="lbl_household">Household category</label>
+              <select id="sch-household" class="field">
+                <option value="unknown" data-t="opt_hh_unknown">Prefer not to say / unsure</option>
+                <option value="secc_bpl_aay" data-t="opt_hh_bpl">BPL / Antyodaya (AAY) / SECC listed</option>
+                <option value="nf_sambal_ews" data-t="opt_hh_sambal">NFSA ration card / Sambal / State priority</option>
+                <option value="general_apl" data-t="opt_hh_apl">General / APL household</option>
+                <option value="govt_employee" data-t="opt_hh_govt">Government employee / pensioner</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="sch-cover" data-t="lbl_cover">Existing cover</label>
+              <select id="sch-cover" class="field">
+                <option value="none" data-t="opt_cov_none">None / unsure</option>
+                <option value="pmjay_card" data-t="opt_cov_pmjay">Ayushman / PM-JAY card</option>
+                <option value="cghs" data-t="opt_cov_cghs">CGHS / ECHS / CAPF</option>
+                <option value="private" data-t="opt_cov_private">Private health insurance</option>
+              </select>
+            </div>
+            <div>
+              <button type="button" class="btn-outline btn-sm btn-full" id="sch-reset" data-t="clear_filters">Clear filters</button>
+            </div>
+          </div>
+        </details>
         <p class="note-sm mt-2" data-t="sch_privacy_note">Do not enter Aadhaar or ABHA numbers here. Blank fields show 'Verify officially' instead of assuming eligibility.</p>
       </div>
 
+      <div id="schemes-summary-bar" class="wrap-row mb-2"></div>
       <div id="schemes-national-section" class="mb-3"></div>
       <div id="schemes-mp-section"></div>
     </section>
@@ -521,6 +579,146 @@
       </div>
     </section>
 
+    <!-- 1B. SMART BUDGET PLANNER (Live /api/optimize) -->
+    <section id="view-optimizer" class="view wrap" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2 data-t="opt_title">Smart Budget Planner</h2>
+          <p data-t="opt_sub">Balance budget, verified fees, distance and hospital preference using published data only. Never claims guaranteed savings.</p>
+        </div>
+      </div>
+
+      <form class="panel mb-3" id="opt-form">
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="opt-budget" data-t="lbl_opt_budget">Available budget (₹)</label>
+            <input type="number" id="opt-budget" class="field" min="50" step="50" value="1000" required>
+          </div>
+          <div>
+            <label class="field-label" for="opt-district" data-t="lbl_district">District</label>
+            <select id="opt-district" class="field"></select>
+          </div>
+          <div>
+            <label class="field-label" for="opt-service" data-t="lbl_opt_service">Required service</label>
+            <select id="opt-service" class="field"></select>
+          </div>
+          <div>
+            <label class="field-label" for="opt-pref" data-t="lbl_opt_pref">Hospital preference</label>
+            <select id="opt-pref" class="field">
+              <option value="any" data-t="opt_pref_any">Any type</option>
+              <option value="government" data-t="opt_pref_gov">Government / Public</option>
+              <option value="private" data-t="opt_pref_priv">Private / Multispeciality</option>
+              <option value="clinic" data-t="opt_pref_clinic">Clinic / OPD</option>
+              <option value="diagnostic" data-t="opt_pref_diag">Diagnostic / Lab</option>
+            </select>
+          </div>
+        </div>
+
+        <details class="disclosure mt-2">
+          <summary data-t="sum_opt_more">Distance, room class &amp; coverage context (optional)</summary>
+          <div class="disclosure-body form-grid">
+            <div>
+              <label class="field-label" for="opt-distance" data-t="lbl_opt_dist">Preferred max distance (km)</label>
+              <input type="number" id="opt-distance" class="field" min="1" max="500" step="1" data-t-ph="ph_opt_dist" placeholder="e.g., 10">
+            </div>
+            <div>
+              <label class="field-label" for="opt-room" data-t="lbl_opt_room">Room category</label>
+              <select id="opt-room" class="field">
+                <option value="" data-t="opt_room_none">None / outpatient</option>
+                <option value="general" data-t="opt_room_gen">General / mixed ward</option>
+                <option value="semi_private" data-t="opt_room_semi">Semi-private</option>
+                <option value="private" data-t="opt_room_priv_short">Private room</option>
+                <option value="icu" data-t="opt_room_icu_short">ICU</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="opt-days" data-t="lbl_days">Days</label>
+              <input type="number" id="opt-days" class="field" min="1" max="30" value="1">
+            </div>
+            <div>
+              <label class="field-label" for="opt-cover" data-t="lbl_cover">Existing cover</label>
+              <select id="opt-cover" class="field">
+                <option value="none" data-t="opt_cov_none">None / unsure</option>
+                <option value="pmjay_card" data-t="opt_cov_pmjay">Ayushman / PM-JAY card</option>
+                <option value="cghs" data-t="opt_cov_cghs">CGHS / ECHS / CAPF</option>
+                <option value="private" data-t="opt_cov_private">Private health insurance</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="opt-age" data-t="lbl_age">Age in years (optional)</label>
+              <input type="number" id="opt-age" class="field" min="0" max="120" data-t-ph="ph_age" placeholder="Leave blank if unknown">
+            </div>
+            <div>
+              <label class="field-label" for="opt-household" data-t="lbl_household">Household category</label>
+              <select id="opt-household" class="field">
+                <option value="unknown" data-t="opt_hh_unknown">Prefer not to say / unsure</option>
+                <option value="secc_bpl_aay" data-t="opt_hh_bpl">BPL / Antyodaya (AAY) / SECC listed</option>
+                <option value="nf_sambal_ews" data-t="opt_hh_sambal">NFSA ration card / Sambal / State priority</option>
+                <option value="general_apl" data-t="opt_hh_apl">General / APL household</option>
+                <option value="govt_employee" data-t="opt_hh_govt">Government employee / pensioner</option>
+              </select>
+            </div>
+          </div>
+          <div class="wrap-row mt-2">
+            <button type="button" class="btn-outline btn-sm" id="opt-gps-btn" data-t="btn_use_gps">Use my location (verified coordinates only)</button>
+            <span id="opt-gps-status" class="note-sm"></span>
+          </div>
+        </details>
+
+        <div class="wrap-row mt-2">
+          <button type="submit" class="btn-primary" id="opt-run-btn" data-t="btn_opt_run">Find best options</button>
+          <span class="note-sm" data-t="opt_no_deduct_hint">Government schemes are never deducted until officially verified.</span>
+        </div>
+      </form>
+
+      <div id="opt-results" class="stack-md"></div>
+    </section>
+
+    <!-- 5B. MEDICAL BILL ANALYZER (Zero-retention /api/bills/analyze) -->
+    <section id="view-bills" class="view wrap" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2 data-t="bill_title">Medical Bill Check</h2>
+          <p data-t="bill_sub">Review itemized lines for possible duplicates, arithmetic differences, generic labels and published benchmarks. Never labels providers fraudulent.</p>
+        </div>
+        <span id="bill-ocr-badge" class="tag tag-neutral"></span>
+      </div>
+
+      <div class="notice mb-2">
+        <strong data-t="bill_priv_title">Zero-retention privacy:</strong> <span data-t="bill_priv_body">Uploaded files and bill text are processed in memory only — never stored, logged or sent to external services.</span>
+      </div>
+
+      <form class="panel mb-3" id="bill-form">
+        <div class="row mb-2">
+          <h3 data-t="bill_samples_title">Try a labelled synthetic sample bill</h3>
+        </div>
+        <div class="chips mb-2" id="bill-sample-chips"></div>
+
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="bill-district" data-t="lbl_district">District (for benchmark check)</label>
+            <select id="bill-district" class="field"></select>
+          </div>
+          <div>
+            <label class="field-label" for="bill-file" data-t="lbl_bill_file">Upload bill (.png, .jpg, .webp, .txt, .csv — max 5 MB)</label>
+            <input type="file" id="bill-file" class="bill-file-input" accept=".png,.jpg,.jpeg,.webp,.txt,.csv">
+          </div>
+        </div>
+
+        <div class="mt-2">
+          <label class="field-label" for="bill-text" data-t="lbl_bill_text">Or paste bill lines (Item | Qty | Unit price | Line total)</label>
+          <textarea id="bill-text" class="bill-textarea" data-t-ph="ph_bill_text" placeholder="Complete Blood Count (CBC) | 1 | 350 | 350&#10;ECG | 1 | 500 | 500&#10;Subtotal: 850&#10;Total Payable: 850"></textarea>
+        </div>
+
+        <div class="wrap-row mt-2">
+          <button type="submit" class="btn-primary" id="bill-analyze-btn" data-t="btn_bill_analyze">Analyze bill</button>
+          <button type="button" class="btn-outline btn-sm" id="bill-clear-btn" data-t="clear_filters">Clear filters</button>
+        </div>
+      </form>
+
+      <div id="bill-results" class="stack-md"></div>
+    </section>
+
     <!-- 6. HEALTH NAVIGATION ASSISTANT (Live /api/guide) -->
     <section id="view-assistant" class="view wrap" role="tabpanel">
       <div class="section-head">
@@ -557,14 +755,20 @@
       <div id="asst-result"></div>
     </section>
 
-    <!-- 7. MY PLAN (Session-only consent-gated Care Plan) -->
+    <!-- 7. MY PLAN / PERSONALIZED HEALTHCARE JOURNEY -->
     <section id="view-plan" class="view wrap" role="tabpanel">
+      <div class="print-only-header">
+        <h2 data-t="plan_print_title">Aarogyam — Healthcare Journey &amp; Budget Summary</h2>
+        <p class="note-sm mb-0" data-t="plan_print_note">Informational personal summary generated locally in your browser. Confirm all appointments and fees directly.</p>
+      </div>
       <div class="section-head">
         <div>
-          <h2 data-t="plan_title">My Plan — Care Schedule &amp; Expenses</h2>
-          <p data-t="plan_sub">Stored only inside this browser tab after you opt in. Clears immediately on refresh or Reset.</p>
+          <h2 data-t="plan_title">My Plan — Healthcare Journey &amp; Expenses</h2>
+          <p data-t="plan_sub">Track consultations, tests, procedures, follow-ups, expenses and reminders inside this browser tab. Clears on refresh or Reset.</p>
         </div>
-        <div class="wrap-row">
+        <div class="wrap-row no-print">
+          <button type="button" class="btn-primary btn-sm hidden" id="plan-pdf-btn" data-t="btn_download_pdf">Download PDF</button>
+          <button type="button" class="btn-outline btn-sm hidden" id="plan-print-btn" data-t="btn_print_summary">Print summary</button>
           <button type="button" class="btn-outline btn-sm hidden" id="plan-ics-btn" data-t="btn_export_ics">Export generic reminder (.ics)</button>
           <button type="button" class="btn-danger btn-sm hidden" id="plan-reset-btn" data-t="btn_reset_plan">Clear &amp; reset plan</button>
         </div>
@@ -572,19 +776,31 @@
 
       <div id="plan-consent-panel" class="panel">
         <h3 data-t="plan_consent_title">Keep your plan private</h3>
-        <p class="mt-1" data-t="plan_consent_body">No account is created and no personal data leaves your browser. Enable session memory to save services from Cost Estimator, set due dates and track planned vs paid costs.</p>
+        <p class="mt-1" data-t="plan_consent_body">No account is created and no personal data leaves your browser. Enable session memory to build your care timeline, save options from Budget Planner or Cost Estimator, set reminders and print your budget summary.</p>
         <button type="button" class="btn-primary mt-2" id="plan-consent-btn" data-t="btn_start_plan">Start my session plan</button>
       </div>
 
       <div id="plan-workspace" class="hidden stack-md">
-        <div id="plan-kpis" class="grid-3"></div>
+        <div id="plan-kpis" class="grid-4"></div>
         <div class="panel">
-          <div class="row"><h3 data-t="budget_heading">Planned vs paid budget</h3><span id="plan-budget-tag" class="tag"></span></div>
-          <div id="plan-budget-body" class="mt-1"></div>
+          <div class="row">
+            <h3 data-t="budget_heading">Planned vs paid budget</h3>
+            <div class="wrap-row">
+              <label for="plan-target-budget" class="note-sm" data-t="lbl_target_budget">Target cap (₹)</label>
+              <input type="number" id="plan-target-budget" class="field" min="0" step="100" placeholder="Optional">
+              <span id="plan-budget-tag" class="tag"></span>
+            </div>
+          </div>
+          <div id="plan-budget-body" class="mt-2"></div>
         </div>
 
-        <div class="panel">
-          <h3 id="plan-form-heading" data-t="plan_form_add">Add a visit, test or expense</h3>
+        <div id="plan-reminders-panel" class="panel hidden">
+          <h3 data-t="reminders_heading">Upcoming reminders (next 7 days &amp; overdue)</h3>
+          <div id="plan-reminders-list" class="reminder-strip mt-2"></div>
+        </div>
+
+        <div class="panel" id="plan-form-card">
+          <h3 id="plan-form-heading" data-t="plan_form_add">Add a milestone, test or expense</h3>
           <form id="plan-form" class="mt-2">
             <input type="hidden" id="plan-edit-id">
             <div class="form-grid">
@@ -602,12 +818,13 @@
               </div>
             </div>
             <details class="disclosure mt-2">
-              <summary data-t="sum_plan_more">Category &amp; amount already paid</summary>
+              <summary data-t="sum_plan_more">Category, note &amp; amount already paid</summary>
               <div class="disclosure-body form-grid">
                 <div>
                   <label class="field-label" for="plan-kind" data-t="lbl_category">Category</label>
                   <select id="plan-kind" class="field">
                     <option value="Visit" data-t="plan_cat_visit">Visit</option>
+                    <option value="Appointment" data-t="plan_cat_appt">Appointment</option>
                     <option value="Test" data-t="plan_cat_test">Test</option>
                     <option value="Procedure" data-t="plan_cat_proc">Procedure</option>
                     <option value="Follow-up" data-t="plan_cat_follow">Follow-up</option>
@@ -617,6 +834,10 @@
                 <div>
                   <label class="field-label" for="plan-actual" data-t="lbl_paid">Paid (₹)</label>
                   <input type="number" id="plan-actual" class="field" min="0" step="10" placeholder="0">
+                </div>
+                <div class="col-span-2">
+                  <label class="field-label" for="plan-note" data-t="lbl_plan_note">Short note or facility (optional, no IDs)</label>
+                  <input type="text" id="plan-note" class="field" maxlength="120" data-t-ph="ph_plan_note" placeholder="e.g., Ask if report fee is included">
                 </div>
               </div>
             </details>
@@ -628,10 +849,18 @@
         </div>
 
         <div class="panel">
+          <div class="row mb-2">
+            <h3 data-t="journey_heading">Healthcare Journey Timeline</h3>
+            <span id="plan-cat-summary" class="note-sm"></span>
+          </div>
+          <div id="plan-timeline" class="journey-timeline"></div>
+        </div>
+
+        <div class="panel">
           <h3 data-t="plan_list_heading">Scheduled items &amp; reminders (IST)</h3>
           <div class="table-wrap mt-2">
             <table>
-              <thead><tr><th></th><th data-t="th_item">Item</th><th data-t="lbl_category">Category</th><th data-t="th_due">Due</th><th data-t="th_status">Status</th><th data-t="th_planned">Planned</th><th data-t="th_paid">Paid</th><th></th></tr></thead>
+              <thead><tr><th class="no-print"></th><th data-t="th_item">Item</th><th data-t="lbl_category">Category</th><th data-t="th_due">Due</th><th data-t="th_status">Status</th><th data-t="th_planned">Planned</th><th data-t="th_paid">Paid</th><th class="no-print"></th></tr></thead>
               <tbody id="plan-tbody"></tbody>
             </table>
           </div>

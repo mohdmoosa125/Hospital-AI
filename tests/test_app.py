@@ -391,3 +391,206 @@ def test_index_and_security_headers(client: TestClient):
         assert "export default" in rl.text
     for removed in ("bn", "ta", "te", "ur", "mr", "sat"):
         assert client.get(f"/static/locales/{removed}.js").status_code == 404
+
+
+def test_smart_budget_optimizer(client: TestClient):
+    # Bhopal XR_CHEST_PA: H12 has verified ₹250 tariff, budget ₹600 fits
+    r = client.post(
+        "/api/optimize",
+        json={
+            "budget_inr": 600,
+            "district": "Bhopal",
+            "service_key": "XR_CHEST_PA",
+            "facility_preference": "any",
+            "coverage_info": "pmjay_card",
+            "age_years": 72,
+            "household_category": "secc_bpl_aay",
+        },
+    )
+    assert r.status_code == 200
+    body = r.json()
+    assert body["verified_options"]
+    assert body["primary_estimate"] is not None
+    assert body["primary_estimate"]["budget_delta"]["status"] in ("within_budget", "tight_or_partial", "shortfall")
+    assert all(s["deducted_from_budget"] is False for s in body["relevant_schemes"])
+
+    # Indore CBC MUST NOT leak Bhopal prices or Bhopal hospital IDs
+    ri = client.post(
+        "/api/optimize",
+        json={"budget_inr": 500, "district": "Indore", "service_key": "CBC"},
+    )
+    assert ri.status_code == 200
+    bi = ri.json()
+    assert not any(o["hospital_id"] in {"H01", "H06", "H12"} for o in bi["verified_options"])
+    assert bi["city_benchmark"] is None
+    assert any("Indore" in (a.get("name") or "") or "IND-" in (a.get("procedure_id") or "") for a in bi["listing_alternatives"])
+
+    # Surgical package + room_category MUST block room double-counting
+    rp = client.post(
+        "/api/optimize",
+        json={"budget_inr": 25000, "district": "Bhopal", "service_key": "CATARACT", "room_category": "private", "stay_days": 2},
+    )
+    assert rp.status_code == 200
+    bp = rp.json()
+    assert bp["room_addon"] is None
+    assert bp["room_blocked_reason"] is not None
+
+    # Distance filter drops far geocoded facility without treating address-only as 0 km
+    rd = client.post(
+        "/api/optimize",
+        json={
+            "budget_inr": 1000,
+            "district": "Bhopal",
+            "service_key": "OPD",
+            "max_distance_km": 5,
+            "distances_km": {"H02": 12.0, "H04": 2.0},
+        },
+    )
+    assert rd.status_code == 200
+    assert rd.json()["distance_filtered_out_count"] >= 1
+    assert rd.json()["distance_unknown_count"] >= 1
+
+
+def test_rule_based_scheme_matcher(client: TestClient):
+    r = client.post(
+        "/api/schemes/match",
+        json={
+            "state": "MP",
+            "age_years": 72,
+            "household_category": "secc_bpl_aay",
+            "care_need": "senior_care",
+            "existing_cover": "pmjay_card",
+        },
+    )
+    assert r.status_code == 200
+    matches = {m["scheme_id"]: m for m in r.json()["matches"]}
+    assert matches["PMJAY_70"]["match_status"] == "possible_match"
+    assert matches["MP_NIRAMAYAM"]["match_status"] == "possible_match"
+    assert len(matches["PMJAY_70"]["application_steps_en"]) >= 2
+    assert all(m["deducted_from_budget"] is False for m in matches.values())
+
+    ro = client.post("/api/schemes/match", json={"state": "OTHER"})
+    assert ro.status_code == 200
+    mo = {m["scheme_id"]: m for m in ro.json()["matches"]}
+    assert mo["MP_NIRAMAYAM"]["match_status"] == "outside_scope"
+    assert mo["MP_RBSK"]["match_status"] == "outside_scope"
+
+    rb = client.post("/api/schemes/match", json={"state": "MP"})
+    assert rb.status_code == 200
+    mb = {m["scheme_id"]: m for m in rb.json()["matches"]}
+    assert mb["PMJAY_70"]["match_status"] == "verify_officially"
+
+
+def test_medical_bill_analyzer_and_privacy(client: TestClient):
+    rs = client.get("/api/bills/samples")
+    assert rs.status_code == 200
+    samples = rs.json()["samples"]
+    assert len(samples) == 3
+
+    # Duplicate + arithmetic mismatch
+    r1 = client.post("/api/bills/analyze", json={"sample_id": "SYNTH-DUP-ARITH", "district": "Bhopal"})
+    assert r1.status_code == 200
+    b1 = r1.json()
+    types1 = {f["type"] for f in b1["flags"]}
+    assert "possible_duplicate" in types1
+    assert "arithmetic_mismatch" in types1
+    assert b1["is_synthetic_sample"] is True
+
+    # Unexplained expense + benchmark diff
+    r2 = client.post("/api/bills/analyze", json={"sample_id": "SYNTH-MISC-BENCH", "district": "Bhopal"})
+    assert r2.status_code == 200
+    b2 = r2.json()
+    types2 = {f["type"] for f in b2["flags"]}
+    assert "unexplained_expense" in types2
+    assert "benchmark_diff" in types2
+
+    # Clean balanced sample
+    r3 = client.post("/api/bills/analyze", json={"sample_id": "SYNTH-CLEAN", "district": "Bhopal"})
+    assert r3.status_code == 200
+    assert r3.json()["flag_count"] == 0
+
+    # PII redaction & zero accusatory wording
+    raw_pii = (
+        "Patient 9876543210 test@example.com 1234 5678 9012\n"
+        "CBC | 1 | 300 | 300\n"
+        "Total Payable: 300"
+    )
+    rp = client.post("/api/bills/analyze", json={"bill_text": raw_pii, "district": "Indore"})
+    assert rp.status_code == 200
+    bp = rp.json()
+    assert bp["redacted_pii_count"] >= 3
+    dump = str(bp).lower()
+    for token in ("9876543210", "test@example.com", "1234 5678 9012"):
+        assert token not in dump
+    for bad_word in ("scam", "cheat", "fraudulent hospital", "dishonest"):
+        assert bad_word not in dump
+    # Indore bill must NOT cite Bhopal benchmarks
+    for item in bp["items"]:
+        assert not (item.get("benchmark_source_url") and "bhopal" in item["benchmark_source_url"].lower())
+
+    # Unsupported upload extension rejected safely
+    ru = client.post(
+        "/api/bills/analyze",
+        files={"file": ("malware.exe", b"MZ123", "application/octet-stream")},
+    )
+    assert ru.status_code == 422
+
+
+def test_optimized_hero_webp_asset(client: TestClient):
+    rw = client.get("/static/aarogyam-hero.webp")
+    assert rw.status_code == 200
+    assert len(rw.content) < 150_000
+
+
+def test_care_plan_pdf_export_and_synthetic_bill_png(client: TestClient):
+    rp = client.post(
+        "/api/plan/report.pdf",
+        json={
+            "district": "Bhopal",
+            "target_budget_inr": 1500,
+            "items": [
+                {"label": "OPD Consultation", "kind": "Visit", "dueISO": "2026-12-21", "plannedINR": 500, "actualINR": 500, "done": True},
+                {"label": "CBC Lab Test", "kind": "Test", "dueISO": "2026-12-22", "plannedINR": 400, "actualINR": 0, "note": "Ask collection fee", "done": False},
+            ],
+        },
+    )
+    assert rp.status_code == 200
+    assert rp.headers.get("content-type") == "application/pdf"
+    assert rp.headers.get("cache-control") == "no-store"
+    assert rp.content.startswith(b"%PDF-1.4")
+    assert b"%%EOF" in rp.content
+    assert b"OPD Consultation" in rp.content
+
+    rpng = client.get("/api/bills/samples/SYNTH-DUP-ARITH.png")
+    assert rpng.status_code == 200
+    assert rpng.headers.get("content-type") == "image/png"
+    assert rpng.content.startswith(b"\x89PNG\r\n\x1a\n")
+    assert client.get("/api/bills/samples/NO-SUCH.png").status_code == 404
+
+
+def test_fresh_checkout_synthetic_all_modules(tmp_path):
+    from app.bill_analyzer import analyze_bill_text
+    from app.db import CatalogRepository, seed_database
+    from app.optimizer import optimize_budget
+    from app.schemes_engine import match_schemes
+
+    empty_dir = tmp_path / "empty"
+    empty_dir.mkdir()
+    syn_db = tmp_path / "syn.sqlite3"
+    info = seed_database(data_dir=empty_dir, db_path=syn_db)
+    assert info["data_mode"] == "synthetic_demo"
+
+    r = CatalogRepository(db_path=syn_db)
+    opt = optimize_budget(
+        budget_inr=1000,
+        district="Bhopal",
+        service_key="CBC",
+        facilities=r.get_facilities(),
+        prices=r.get_prices(),
+        schemes=r.get_schemes(),
+    )
+    assert opt["inputs"]["district"] == "Bhopal"
+    sch = match_schemes(r.get_schemes(), state="MP", age_years=72)
+    assert len(sch["matches"]) == 1
+    bill = analyze_bill_text("CBC | 1 | 300 | 300\nTotal Payable: 300", r.get_prices(), district="Bhopal")
+    assert bill["item_count"] == 1

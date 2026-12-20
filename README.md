@@ -1,9 +1,47 @@
-# Aarogyam (आरोग्यम) — Health Services Navigator
+# Aarogyam (आरोग्यम) — Healthcare Cost Optimization & Navigation Platform
 
-Mobile-first **English & Hindi** (plus Hinglish query support) public-service healthcare navigator covering **all 55 districts of Madhya Pradesh**.
-Built with **Python, FastAPI, SQLite, RapidFuzz, scikit-learn**, and vanilla HTML/CSS/ES modules on a single origin following the `Aarogyam.html` visual reference (white masthead, `#103954` navy navigation, `#e1f3ed` mint hero, `#006d61` teal actions).
+Mobile-first **English & Hindi** (plus Hinglish query support) public-service healthcare cost optimization and navigation platform covering **all 55 districts of Madhya Pradesh**.
+Built with **Python, FastAPI, SQLite, RapidFuzz, scikit-learn, Pillow/pytesseract**, and vanilla HTML/CSS/ES modules on a single origin (`#103954` navy navigation, `#e1f3ed` mint hero, `#006d61` teal actions).
 
-> **Disclaimer:** Independent informational demo — not affiliated with any government body. Provides no diagnoses, prescriptions, dosages, test selection, binding quotes, or live appointment slots. For any emergency in India, call **112**.
+> **Disclaimer:** Independent informational prototype — not affiliated with any government body. Provides no diagnoses, prescriptions, dosages, test selection, guaranteed savings, legal eligibility decisions, binding quotes, or live appointment slots. For any emergency in India, call **112**.
+
+## Key Capabilities (`v0.7.0`)
+
+1. **Smart Budget Planner (`/api/optimize`)** — Constrained multi-criteria optimization across verified cost fit (`0.40`), evidence strength (`0.25`), browser Haversine distance (`0.20`), and facility preference (`0.15`), dynamically redistributing inactive weights when GPS or preference is unset. Blocks package+room double-counting, separates city ranges & unpriced alternatives, surfaces relevant schemes without deducting unverified benefits, and sends chosen options directly to your care journey.
+2. **Personalized Healthcare Journey (`My Plan`)** — Consent-gated, session-only chronological vertical timeline covering consultations, appointments, tests, procedures, follow-ups, and expenses; editable notes & milestones, 7-day/overdue reminder strip, target budget cap tracker, generic `.ics` calendar export, **downloadable PDF report** (`POST /api/plan/report.pdf`, zero retention), and **printable summary** (`@media print`).
+3. **Rule-Based Government Scheme Matching (`/api/schemes/match`)** — Evaluates `PMJAY`, `MP_NIRAMAYAM`, `PMJAY_70`, `JSSK`, and `MP_RBSK` using age, state, household category, care need, and existing cover. Displays transparent rule-by-rule status (`Possible match` / `Verify officially` / `Unlikely by rule` / `Outside state scope`), exclusions, step-by-step official desk guidance, and verification links — never guarantees eligibility or deducts benefits automatically.
+4. **Zero-Retention Medical Bill Check (`/api/bills/analyze`)** — In-memory parser (plus local **Tesseract OCR** when installed, included in `Dockerfile`) with 3 clearly labelled **`[SYNTHETIC]`** demo bills, PII redaction, and non-accusatory flags for possible duplicates, arithmetic mismatches, unexplained generic labels, and same-district published benchmark differences. Never retains uploaded files or sends documents externally.
+5. **Hospital Directory, Estimator, Compare & Hybrid Assistant** — Offline CSP-safe SVG coordinate map (`23` pinned facilities across 11 districts, `91` total across all `55/55` MP districts), scope-isolated cost interval arithmetic, side-by-side comparison, and multi-turn RapidFuzz + char TF-IDF + word LSA assistant.
+
+## Architecture Diagram
+
+```mermaid
+flowchart LR
+    U["Browser (EN / HI / Hinglish)<br/>Vanilla ES Modules · Strict CSP · Offline SVG Map"]
+    U -->|"/api/optimize"| OPT["Smart Budget Optimizer<br/>app/optimizer.py"]
+    U -->|"/api/schemes/match"| SCH["Rule-Based Scheme Engine<br/>app/schemes_engine.py"]
+    U -->|"/api/bills/analyze (RAM only)"| BILL["Zero-Retention Bill Analyzer<br/>app/bill_analyzer.py + Tesseract"]
+    U -->|"/api/estimate"| EST["Cost Estimator<br/>app/estimator.py"]
+    U -->|"/api/compare"| CMP["Comparison Engine<br/>app/ranker.py"]
+    U -->|"/api/guide"| NLP["Hybrid NLP Assistant<br/>RapidFuzz + TF-IDF + LSA"]
+    U -->|"Session Memory Only"| PLAN["My Plan & Journey Timeline<br/>.ics + Print Summary"]
+
+    OPT --> DB[("SQLite (read-only)<br/>data/*.json OR fixtures/synthetic/")]
+    SCH --> DB
+    BILL --> DB
+    EST --> DB
+    CMP --> DB
+    NLP --> DB
+
+    ADM["Protected Admin Audit<br/>/static/admin.html (HTTP Basic Auth)"] --> DB
+```
+
+## Deliverable Documentation
+
+- **Verified AI Evaluation Report:** [docs/EVALUATION_REPORT.md](docs/EVALUATION_REPORT.md) (`benchmark_150.py` `95.6%`, `benchmark_100.py` `96.4%`, `evaluate_retrieval.py` `91.7%` vs `66.7%` baseline, plus all 7 remaining intent failures listed honestly)
+- **Dataset Coverage & Governance:** [docs/DATASET_COVERAGE.md](docs/DATASET_COVERAGE.md) (`91` facilities, `20` doctors, `23` geocoded, `76` prices, `55/55` MP districts, synthetic fallback policy)
+- **90-Second Judge Demo, 8-Slide Deck & Limitations:** [docs/PRESENTATION_AND_DEMO.md](docs/PRESENTATION_AND_DEMO.md)
+- **Project History & Roadmap:** [CHANGELOG.md](CHANGELOG.md) · [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) · [TODO.md](TODO.md)
 
 ## Local Setup & Run
 
@@ -12,26 +50,26 @@ Built with **Python, FastAPI, SQLite, RapidFuzz, scikit-learn**, and vanilla HTM
 py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 
-# Optional: set ephemeral credentials to enable the read-only Admin Audit route
+# Optional: enable protected read-only Admin Audit route (/static/admin.html)
 $env:ADMIN_USERNAME = "<your-admin-username>"
 $env:ADMIN_PASSWORD = "<choose-a-strong-random-password>"
 
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Open `http://127.0.0.1:8000` (patient interface). Protected administrator audit UI lives separately at `http://127.0.0.1:8000/static/admin.html` (not linked from the patient navigation). Health check: `GET /health`. API docs: `GET /api/docs`.
+- Fresh clones without restricted `data/*.json` auto-initialize SQLite from [`fixtures/synthetic/`](fixtures/synthetic/README.md) (`data_mode: "synthetic_demo"` in `GET /health`).
+- Health check: `GET /health` · API docs: `GET /api/docs` · Admin audit (unlinked, fail-closed `503` if env vars unset): `/static/admin.html`.
 
-### Render Deployment
+## Production Deployment (Docker / Railway / Render)
 
-`render.yaml` is included:
-- Build: `pip install -r requirements.txt`
-- Start: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-- Health check: `/health`
-- Set `ADMIN_USERNAME` and `ADMIN_PASSWORD` in Render dashboard env vars (never commit secrets).
+- **`Dockerfile`** builds `python:3.12-slim` with `tesseract-ocr`, `tesseract-ocr-eng`, and `tesseract-ocr-hin` installed locally, runs as non-root `appuser`, auto-initializes SQLite, exposes `$PORT`, and checks `/health`.
+- **`.dockerignore`** strictly excludes `data/*.json`, `data/*.sqlite3*`, `research_data/`, `.env*`, and `.venv/`.
+- **`railway.json`** configures Dockerfile build + `/health` readiness + `ON_FAILURE` restart policy.
+- **`render.yaml`** deploys the same `Dockerfile` cleanly on Render.
+- **Required secret env vars in hosting dashboard (never committed):** `ADMIN_USERNAME`, `ADMIN_PASSWORD`.
+- **Live Deployed URL:** *Pending authorized Railway sign-in / deployment trigger.*
 
-## Verification & Observed Results
-
-Run automated checks:
+## Verification Commands
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -v
@@ -41,36 +79,14 @@ Run automated checks:
 node validate_i18n.mjs
 ```
 
-Observed results (20 Dec 2026):
-- **Pytest suite:** `12 passed` (all routes, `data_mode: "verified_local"`, synthetic fallback DB init, multi-turn contextual queries, all 55 MP districts, zero cross-district price/URL leakage, estimator safeguards, ranking, safety/PII checks, schemes, fail-closed admin auth, EN/HI-only locale serving & removed-locale `404` checks).
-- **160-query genuinely new benchmark (`benchmark_150.py`):** **153 / 160 (95.6%)** overall:
-  - 130 new intent queries (EN/HI/Hinglish/heavy typos/incomplete/all 10 MP divisions): **123 / 130 (94.6%)**, `6` wrong, `1` abstention vs keyword baseline **58 / 130 (44.6%)**.
-  - Safety (emergency `112`, PII blocking, clinical refusal): **12 / 12 (100%)**.
-  - Ambiguity clarification: **6 / 6 (100%)**.
-  - Multi-turn context (`in dono mein sasta kaun hai`, `iska total kharcha`, `mere paas wala batao`, `wahan cbc kitne ka hai`): **12 / 12 (100%)**.
-  - Cross-district price/URL leak checks (`8` districts): **0 leaks**.
-- **112-query benchmark (`benchmark_100.py`):** **108 / 112 (96.4%)**, intent **90 / 94 (95.7%)**, safety **10 / 10**, context **4 / 4**, `0` leaks.
-- **Original 12-query held-out benchmark (`evaluate_retrieval.py`):** **11 / 12 (91.7%)**, **0.971** macro-F1, **6 / 6** safety (up from **66.7%** baseline).
-- **Localization validation (`node validate_i18n.mjs`):** **2 / 2** active languages (`en`, `hi`), **496 / 496** canonical keys, **0** missing/empty/`sameAsEn` (`100.0%` coverage).
-- **CSP & syntax checks:** **0** inline `style=`/`on*=` violations across static HTML/JS; **5 / 5** ES module syntax checks passed.
+## API Summary
 
-> Small held-out fixtures do not establish clinical safety or general-population accuracy.
-
-## API Contract
-
-- `GET /health` — readiness, dataset counts, retrieval status, timezone (`Asia/Kolkata`).
-- `GET /api/districts` — all 55 official Madhya Pradesh districts with division, Hindi name, official `.nic.in` portal URL, facility count, geocoded count, and verified price count.
-- `GET /api/catalog` — 91 verified MP facilities across all 55 districts (23 verified approximate coordinates), 20 doctors, 76 price records separated by `use_scope` and `district`, localities, cities, specialties, and `source_metadata.data_mode`.
-- `POST /api/estimate` — scope-filtered interval arithmetic (`city_scenario` vs `provider_scenario` separated; `listing_only`, `audit_only`, `reference_only`, out-of-city rows excluded; package+room, duplicate, overlapping room, and multi-clinician conflicts blocked; `422` on unknown IDs/invalid qty/strict violations).
-- `POST /api/compare` — 2–3 hospital comparison split into Confirmed Service Evidence vs Ask Provider First; disables ranking criteria missing comparable data (never assigns `0 km` to null coordinates).
-- `POST /api/guide` — offline hybrid RapidFuzz + char TF-IDF + word LSA retrieval (EN/HI/Hinglish), PII blocking, `112` emergency pre-filter, clinical refusal, PA vs AP X-ray distinction, district-scoped zero-leakage lookup, and multi-turn conversation `context`.
-- `GET /api/schemes` — 5 government schemes grouped by `family` (`PMJAY`, `JSSK`, `RBSK`); `discover_all` AND rules evaluated client-side (`unknown` → Ask).
-- `GET /api/admin/audit` — HTTP Basic Auth protected (fail-closed `503` if env vars unset, `401` if invalid). Catalogue evidence audit only — zero patient data.
-- `GET /api/admin/export` — HTTP Basic Auth protected commercial export gate (excludes all `reuse_status='permission_not_confirmed'` records: 0 included, 67 excluded).
-
-## Data Limits, Redistribution & Attribution
-
-- **Public repository & synthetic fallback:** Raw datasets (`data/*.json`), seeded `data/catalog.sqlite3`, and `research_data/` remain excluded via `.gitignore` because `MEDICAL_COSTS.json` carries `reuse_status="permission_not_confirmed"`. Clearly labelled **synthetic demo fixtures** live under [fixtures/synthetic/](fixtures/synthetic/README.md) (`data_mode: "synthetic_demo"`) so fresh clones, CI, and deployments initialize SQLite automatically without crashing.
-- Local dataset schema when supplied: `HOSPITALS.json` (**91** verified facilities across all **55** MP districts: 15 original Bhopal + 76 MP district hospitals, government medical colleges, civil hospitals, CHC HQs, and major private/trust hospitals; **20** verified doctors; **23** approximate verified coordinates, **68** address-only), `MEDICAL_COSTS.json` (**76** records: 15 `provider_scenario`, 24 Bhopal `city_scenario`, 8 `listing_only` CBC snapshots across Bhopal/Indore/Gwalior/Jabalpur/Ujjain with null `hospital_id`, 1 `audit_only` conflict `BPL-1MG-PA`, 26 dated `reference_only` CGHS/PM-JAY rates, 2 out-of-city Delhi references), `HEALTH_SCHEMES.json` (5 records).
-- Zero fabricated prices, coordinates, or live slots. Bhopal prices are never applied to other districts. Null always means unknown.
-- H03 coordinates attribution: Mapcarta, © OpenStreetMap contributors (ODbL).
+- `GET /health` — readiness, `data_mode` (`verified_local` / `synthetic_demo`), dataset counts, timezone (`Asia/Kolkata`).
+- `GET /api/districts` · `GET /api/catalog` · `GET /api/schemes`
+- `POST /api/optimize` — constrained multi-criteria budget planner
+- `POST /api/schemes/match` — rule-based scheme eligibility screening
+- `GET /api/bills/samples` · `POST /api/bills/analyze` — zero-retention bill consistency & OCR check
+- `POST /api/estimate` — scope-filtered interval cost estimator
+- `POST /api/compare` — side-by-side explainable comparison
+- `POST /api/guide` — hybrid EN/HI/Hinglish multi-turn assistant
+- `GET /api/admin/audit` · `GET /api/admin/export` — HTTP Basic Auth protected audit & rights-filtered export

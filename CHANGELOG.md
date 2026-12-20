@@ -2,6 +2,18 @@
 
 All notable changes to Aarogyam (आरोग्यम) are documented in this file.
 
+## [0.7.0] — 2026-12-20
+### Added
+- **Smart Budget Planner (`app/optimizer.py`, `POST /api/optimize`):** Constrained multi-criteria optimizer using verified cost fit (`0.40`), evidence strength (`0.25`), browser Haversine distance (`0.20`), and facility preference (`0.15`), with dynamic weight redistribution, strict district scoping, package+room double-counting block, remaining/shortfall intervals, comparable unpriced alternatives, additional-expense prompts, non-deducted scheme routes, explainable reasons, and `"Add to Journey"` button.
+- **Personalized Healthcare Journey (`My Plan`):** Chronological vertical timeline with milestone status dots (`Overdue`, `Today`, `Upcoming`, `Done`), `Appointment` category, editable note field, 7-day/overdue reminders strip, optional target budget cap tracking, category spend summary, `.ics` export, **zero-dependency in-memory downloadable PDF report** (`app/pdf_report.py`, `POST /api/plan/report.pdf`), and CSP-safe `@media print` printable summary.
+- **Rule-Based Government Scheme Matching (`app/schemes_engine.py`, `POST /api/schemes/match`):** Evaluates real scheme rules plus residence state, age, household category, care need, and existing cover, returning rule-by-rule `possible_match` / `verify_officially` / `unlikely_by_rule` / `outside_scope` status, exclusions, step-by-step official desk application guidance, and zero auto-deduction.
+- **Zero-Retention Medical Bill Check (`app/bill_analyzer.py`, `GET /api/bills/samples`, `GET /api/bills/samples/{id}.png`, `POST /api/bills/analyze`):** Strictly in-memory parser supporting 3 clearly labelled `[SYNTHETIC]` sample bills (text + PNG), `.txt`/`.csv`/pasted lines, and optional local `pytesseract` + `Pillow` image OCR (gracefully reporting host OCR binary availability; never retaining files or calling external APIs). Flags possible duplicates, arithmetic inconsistencies, generic labels, and same-district published benchmark gaps with neutral phrasing and automatic PII redaction.
+- **Production Deployment & Deliverables:** Added `Dockerfile` (`python:3.12-slim` + `tesseract-ocr-eng` + `tesseract-ocr-hin`, non-root user, `/health` check), `.dockerignore`, `railway.json`, updated `render.yaml`, safe global 500 error handler, Mermaid architecture diagram in `README.md`, [docs/EVALUATION_REPORT.md](docs/EVALUATION_REPORT.md), [docs/DATASET_COVERAGE.md](docs/DATASET_COVERAGE.md), and [docs/PRESENTATION_AND_DEMO.md](docs/PRESENTATION_AND_DEMO.md) (90-second demo script + 8-slide deck + limitations).
+
+### Improved
+- **Asset Performance & Accessibility:** Resized and converted `static/aarogyam-hero.png` (`1.89 MB` → `868 KB` optimized PNG + **`64.9 KB` WebP** via `<picture>`, **29× smaller** LCP asset with explicit width/height and `fetchpriority="high"`).
+- **Localization:** Expanded English & Hindi dictionaries from `496` → **`609` canonical keys** (`node validate_i18n.mjs`: `2/2`, `0` missing, `0` empty, `0` `sameAsEn`, `100.0%`).
+
 ## [0.6.0] — 2026-12-20
 ### Added
 - **Automatic DB init & public synthetic fixtures:** Added clearly labelled `fixtures/synthetic/` (`data_mode: "synthetic_demo"`) so fresh clones/CI/Render start cleanly when restricted `data/*.json` files are absent, surfacing a visible warning banner in synthetic mode.

@@ -52,6 +52,7 @@ const COMPARE_SERVICE_KEYS = [
 
 const PLAN_KIND_KEYS = {
   Visit: "plan_cat_visit",
+  Appointment: "plan_cat_appt",
   Test: "plan_cat_test",
   Procedure: "plan_cat_proc",
   "Follow-up": "plan_cat_follow",
@@ -64,6 +65,11 @@ const state = {
   activeTab: "home",
   catalog: null,
   schemesData: null,
+  lastSchemeMatch: null,
+  lastOptimizeRes: null,
+  billSamples: [],
+  billOcrAvailable: false,
+  lastBillRes: null,
   selectedCompareIds: [],
   estimatorLines: [],
   lastEstimate: null,
@@ -75,6 +81,7 @@ const state = {
   userCoords: null,
   gpsState: "",
   consentGranted: false,
+  targetBudgetINR: 0,
   planItems: [],
   editingPlanId: "",
   isBooted: false,
@@ -334,13 +341,41 @@ function populateSelectors(preserveSelections = true) {
       .map((sp) => `<option value="${esc(sp)}">${esc(tSpecialty(sp))}</option>`)
       .join("")}</optgroup>`;
   svcSel.value = prevSvc && [...svcSel.options].some((o) => o.value === prevSvc) ? prevSvc : "XR_CHEST_PA";
+
+  // Smart Budget Planner & Bill Analyzer selectors
+  const districts = c.districts || [];
+  for (const id of ["opt-district", "bill-district"]) {
+    const sel = document.getElementById(id);
+    if (!sel) continue;
+    const prevD = preserveSelections ? sel.value : state.district;
+    sel.innerHTML = districts
+      .map((d) => `<option value="${esc(d.name)}">${esc(state.locale === "hi" ? d.name_hi : d.name)}</option>`)
+      .join("");
+    sel.value = districts.some((d) => d.name === prevD) ? prevD : "Bhopal";
+  }
+
+  const optSvc = document.getElementById("opt-service");
+  if (optSvc) {
+    const prevOptSvc = preserveSelections ? optSvc.value : "CBC";
+    const serviceKeys = [...new Set([...COMPARE_SERVICE_KEYS, ...(c.services || []).map((s) => s.service_key)])].sort();
+    optSvc.innerHTML =
+      `<optgroup label="${esc(t("cmp_opt_grp_svc"))}">${serviceKeys
+        .map((k) => `<option value="${esc(k)}">${esc(tService(k, k))}</option>`)
+        .join("")}</optgroup>` +
+      `<optgroup label="${esc(t("cmp_opt_grp_spec"))}">${c.specialties
+        .map((sp) => `<option value="${esc(sp)}">${esc(tSpecialty(sp))}</option>`)
+        .join("")}</optgroup>`;
+    optSvc.value = [...optSvc.options].some((o) => o.value === prevOptSvc) ? prevOptSvc : (serviceKeys[0] || "");
+  }
 }
 
 function updateGpsStatusText() {
-  const el = document.getElementById("hosp-gps-status");
-  if (!el) return;
   const map = { checking: "gps_checking", unavail: "gps_unavail", ok: "gps_ok", denied: "gps_denied" };
-  el.textContent = map[state.gpsState] ? t(map[state.gpsState]) : "";
+  const txt = map[state.gpsState] ? t(map[state.gpsState]) : "";
+  for (const id of ["hosp-gps-status", "opt-gps-status"]) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = txt;
+  }
 }
 
 function renderContextBar() {
@@ -369,6 +404,10 @@ async function applyLocale(code) {
   applyDistrictScope();
   renderHome();
   renderSchemes();
+  if (state.lastOptimizeRes) renderOptimizer(state.lastOptimizeRes);
+  renderBillSampleChips();
+  updateBillOcrBadge();
+  if (state.lastBillRes) renderBillResults(state.lastBillRes);
   populateEstimatorSelect();
   renderEstimate();
   if (state.lastCompare) renderCompare(state.lastCompare);
@@ -447,6 +486,8 @@ function switchTab(tab) {
     sec.classList.toggle("active", sec.id === `view-${tab}`);
   });
   if (tab === "compare" && !state.lastCompare) runCompare();
+  if (tab === "optimizer" && !state.lastOptimizeRes && state.isBooted) runOptimizer();
+  if (tab === "bills") { renderBillSampleChips(); updateBillOcrBadge(); }
   if (tab === "plan") renderPlan();
   if (tab === "home") renderHome();
   window.scrollTo({ top: 0 });
@@ -539,87 +580,437 @@ function renderHome() {
   );
 }
 
-// --- 2. Scheme Portal ---
+// --- 2. Rule-Based Scheme Portal (Live /api/schemes/match) ---
 
-function evalTriple(triple, profile) {
-  const [field, op, expected] = triple;
-  const val = profile[field];
-  if (val === null || val === undefined || val === "") return "unknown";
-  if (op === "eq") return val === expected ? "match" : "no_match";
-  if (op === "gte") return Number(val) >= Number(expected) ? "match" : "no_match";
-  if (op === "lte") return Number(val) <= Number(expected) ? "match" : "no_match";
-  if (op === "in") return Array.isArray(expected) && expected.includes(val) ? "match" : "no_match";
-  return "unknown";
+function schemeStatusMeta(status) {
+  if (status === "possible_match") return { cls: "", txt: t("sch_status_possible") };
+  if (status === "unlikely_by_rule") return { cls: "tag-err", txt: t("sch_status_unlikely") };
+  if (status === "outside_scope") return { cls: "tag-neutral", txt: t("sch_status_outside") };
+  return { cls: "tag-warn", txt: t("sch_status_ask") };
 }
 
-function evalScheme(scheme, profile) {
-  const rules = scheme.discover_all || [];
-  if (!rules.length) return { status: "ask", note: t("sch_note_base") };
-  const res = rules.map((tRule) => evalTriple(tRule, profile));
-  if (res.includes("no_match")) return { status: "no_match", note: t("sch_note_nomatch") };
-  if (res.includes("unknown")) return { status: "ask", note: t("sch_note_ask") };
-  return { status: "match", note: t("sch_note_match") };
-}
-
-function renderSchemeCard(s, profile, regionTag) {
-  const ev = evalScheme(s, profile);
-  const tagCls = ev.status === "match" ? "" : ev.status === "no_match" ? "tag-err" : "tag-warn";
-  const tagTxt = ev.status === "match" ? t("sch_status_match") : ev.status === "no_match" ? t("sch_status_nomatch") : t("sch_status_ask");
+function renderMatchedSchemeCard(s) {
+  const regionTag = s.scope_type === "mp" ? t("tag_mp") : t("tag_national");
+  const st = schemeStatusMeta(s.match_status);
   const exclusionsHtml =
     state.locale === "en" && Array.isArray(s.exclusions) && s.exclusions.length
       ? `<ul class="mt-1 mb-0">${s.exclusions.map((ex) => `<li>${esc(ex)}</li>`).join("")}</ul>`
       : `<p class="mt-1 mb-0">${esc(tScheme(s.scheme_id, "exclusions", (s.exclusions || []).join(" ")))}</p>`;
 
+  const ruleBullets = [
+    ...(s.matched_rules || []).map((r) => `<li class="rule-pass">${esc(state.locale === "hi" ? r.hi : r.en)}</li>`),
+    ...(s.missing_info_rules || []).map((r) => `<li class="rule-miss">${esc(state.locale === "hi" ? r.hi : r.en)}</li>`),
+    ...(s.unmet_rules || []).map((r) => `<li class="rule-fail">${esc(state.locale === "hi" ? r.hi : r.en)}</li>`),
+  ];
+  const steps = state.locale === "hi" ? (s.application_steps_hi || []) : (s.application_steps_en || []);
+  const docsNote = state.locale === "hi" ? s.documents_note_hi : s.documents_note_en;
+
   return `
     <article class="panel" id="scheme-card-${esc(s.scheme_id)}">
       <div class="row mb-2">
         <span class="tag tag-info">${esc(regionTag)}</span>
-        <span class="tag ${tagCls}">${esc(tagTxt)}</span>
+        <span class="tag ${st.cls}">${esc(st.txt)}</span>
       </div>
       <h3>${esc(schemeLabel(s))}</h3>
-      <p class="note-sm mt-1">${esc(ev.note)}</p>
+      ${ruleBullets.length ? `<ul class="rule-list">${ruleBullets.join("")}</ul>` : ""}
       <p class="mt-2"><strong>${esc(t("lbl_eligibility"))}:</strong> ${esc(tScheme(s.scheme_id, "eligibility", s.eligibility))}</p>
       <p class="mt-1"><strong>${esc(t("lbl_benefits"))}:</strong> ${esc(tScheme(s.scheme_id, "coverage", s.coverage))}</p>
       <details class="disclosure mt-2">
         <summary>${esc(t("sum_sch_more"))}</summary>
         <div class="disclosure-body stack-sm">
           <div><strong>${esc(t("lbl_exclusions"))}:</strong>${exclusionsHtml}</div>
-          <div><strong>${esc(t("lbl_next_step"))}:</strong> ${esc(tScheme(s.scheme_id, "next_step", s.next_step))}</div>
+          ${steps.length ? `<div><strong>${esc(t("lbl_apply_steps"))}:</strong><ol class="mt-1 mb-0">${steps.map((step) => `<li>${esc(step)}</li>`).join("")}</ol></div>` : ""}
+          ${docsNote ? `<p class="note-sm mb-0">${esc(docsNote)}</p>` : ""}
           <div class="note-sm">${esc(t("lbl_source_date"))}: ${esc(s.source_date || t("date_unavailable"))} · ${(s.source_urls || [])
             .map((u, i) => `<a href="${safeUrl(u)}" target="_blank" rel="noopener noreferrer">${esc(t("source"))} ${i + 1} ↗</a>`)
             .join(" · ")}</div>
         </div>
       </details>
-      <div class="card-sep">
+      <div class="card-sep row">
         <a class="btn-primary btn-sm" href="${safeUrl(s.verification_url)}" target="_blank" rel="noopener noreferrer">${esc(t("official_verify"))} ↗</a>
+        <span class="note-sm">${esc(t("sch_not_deducted"))}</span>
       </div>
     </article>
   `;
 }
 
-function renderSchemes() {
-  if (!state.schemesData) return;
-  const region = document.getElementById("sch-region").value;
-  const care = document.getElementById("sch-care").value || null;
-  const ageStr = document.getElementById("sch-age").value;
-  const profile = { state: "MP", age_years: ageStr === "" ? null : Number(ageStr), care };
-
-  const all = state.schemesData.schemes;
-  const national = all.filter((s) => !MP_SCHEME_IDS.has(s.scheme_id));
-  const mp = all.filter((s) => MP_SCHEME_IDS.has(s.scheme_id));
-
+function drawSchemeResults(data) {
+  const sumBar = document.getElementById("schemes-summary-bar");
   const natBox = document.getElementById("schemes-national-section");
   const mpBox = document.getElementById("schemes-mp-section");
+  const region = document.getElementById("sch-region").value;
+
+  const sm = data.summary || {};
+  sumBar.innerHTML = `
+    <span class="tag">${esc(t("sch_sum_possible", { n: sm.possible_match || 0 }))}</span>
+    <span class="tag tag-warn">${esc(t("sch_sum_verify", { n: sm.verify_officially || 0 }))}</span>
+    <span class="tag tag-neutral">${esc(t("sch_not_deducted"))}</span>
+  `;
+
+  const national = (data.matches || []).filter((s) => s.scope_type === "national");
+  const mp = (data.matches || []).filter((s) => s.scope_type === "mp");
 
   natBox.innerHTML =
-    region === "mp"
+    region === "mp" || !national.length
       ? ""
-      : `<div class="row mb-2"><h3>${esc(t("nat_schemes_title"))}</h3><span class="tag tag-neutral">${esc(t("pmjay_note"))}</span></div><div class="grid-3">${national.map((s) => renderSchemeCard(s, profile, t("tag_national"))).join("")}</div>`;
+      : `<div class="row mb-2"><h3>${esc(t("nat_schemes_title"))}</h3><span class="tag tag-neutral">${esc(t("pmjay_note"))}</span></div><div class="grid-3">${national.map((s) => renderMatchedSchemeCard(s)).join("")}</div>`;
 
   mpBox.innerHTML =
-    region === "national"
+    region === "national" || !mp.length
       ? ""
-      : `<div class="row mb-2"><h3>${esc(t("mp_schemes_title"))}</h3><span class="tag tag-info">${esc(t("tag_mp"))}</span></div><div class="grid-2">${mp.map((s) => renderSchemeCard(s, profile, t("tag_mp"))).join("")}</div>`;
+      : `<div class="row mb-2"><h3>${esc(t("mp_schemes_title"))}</h3><span class="tag tag-info">${esc(t("tag_mp"))}</span></div><div class="grid-2">${mp.map((s) => renderMatchedSchemeCard(s)).join("")}</div>`;
+}
+
+async function renderSchemes() {
+  if (!state.schemesData) return;
+  const ageStr = document.getElementById("sch-age")?.value || "";
+  const payload = {
+    state: document.getElementById("sch-state")?.value || "MP",
+    age_years: ageStr === "" ? null : Math.max(0, Math.min(120, Number(ageStr))),
+    household_category: document.getElementById("sch-household")?.value || "unknown",
+    care_need: document.getElementById("sch-care")?.value || "",
+    existing_cover: document.getElementById("sch-cover")?.value || "none",
+    region_filter: document.getElementById("sch-region")?.value || "all",
+  };
+  try {
+    const res = await apiFetch("/api/schemes/match", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    state.lastSchemeMatch = res;
+    drawSchemeResults(res);
+  } catch {
+    if (state.lastSchemeMatch) drawSchemeResults(state.lastSchemeMatch);
+  }
+}
+
+// --- 1B. Smart Budget Planner (Live /api/optimize) ---
+
+async function runOptimizer() {
+  const out = document.getElementById("opt-results");
+  if (!out) return;
+  const budget = Number(document.getElementById("opt-budget").value || 0);
+  if (!budget || budget <= 0) {
+    out.innerHTML = `<div class="notice notice-warn">${esc(t("opt_need_budget"))}</div>`;
+    return;
+  }
+  const distRaw = document.getElementById("opt-distance").value;
+  const ageRaw = document.getElementById("opt-age").value;
+  out.innerHTML = `<div class="panel"><p class="mb-0">${esc(t("asst_searching"))}</p></div>`;
+  try {
+    const res = await apiFetch("/api/optimize", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        budget_inr: budget,
+        district: document.getElementById("opt-district").value || state.district,
+        service_key: document.getElementById("opt-service").value || "CBC",
+        max_distance_km: distRaw ? Number(distRaw) : null,
+        facility_preference: document.getElementById("opt-pref").value || "any",
+        room_category: document.getElementById("opt-room").value || "",
+        stay_days: Math.max(1, Math.min(30, Number(document.getElementById("opt-days").value || 1))),
+        coverage_info: document.getElementById("opt-cover").value || "none",
+        age_years: ageRaw === "" ? null : Math.max(0, Math.min(120, Number(ageRaw))),
+        household_category: document.getElementById("opt-household").value || "unknown",
+        distances_km: state.distancesKm,
+      }),
+    });
+    state.lastOptimizeRes = res;
+    renderOptimizer(res);
+  } catch (err) {
+    out.innerHTML = `<div class="notice notice-err">${esc(err.message)}</div>`;
+  }
+}
+
+function renderOptimizer(res) {
+  const out = document.getElementById("opt-results");
+  if (!out) return;
+  const hi = state.locale === "hi";
+  const pe = res.primary_estimate;
+  const safetyNote = hi ? res.clinical_safety_note_hi : res.clinical_safety_note_en;
+
+  const kpiHtml = pe
+    ? `
+      <div class="grid-3">
+        <div class="panel"><small>${esc(t("opt_kpi_budget"))}</small><div class="total-amount tabular">${esc(res.inputs.budget_display)}</div></div>
+        <div class="panel"><small>${esc(t("opt_kpi_est"))}</small><div class="total-amount tabular">${esc(pe.display)}</div><div class="note-sm">${esc(pe.label)}</div></div>
+        <div class="panel">
+          <small>${esc(t("opt_kpi_status"))}</small>
+          <div class="mt-1"><span class="tag ${pe.budget_delta.status === "within_budget" ? "" : pe.budget_delta.status === "shortfall" ? "tag-err" : "tag-warn"}">${esc(t(`opt_status_${pe.budget_delta.status}`))}</span></div>
+          <p class="note-sm mt-1 mb-0">${esc(hi ? pe.budget_delta.display_hi : pe.budget_delta.display_en)}</p>
+        </div>
+      </div>
+    `
+    : `<div class="notice notice-warn"><strong>${esc(t("opt_no_price_title"))}</strong> ${esc(t("opt_no_price_body", { district: districtLabel(res.inputs.district) }))}</div>`;
+
+  const roomBlockedHtml = res.room_blocked_reason
+    ? `<div class="notice notice-warn">${esc(hi ? res.room_blocked_reason.hi : res.room_blocked_reason.en)}</div>`
+    : res.room_addon
+    ? `<div class="notice"><strong>${esc(t("opt_room_included"))}:</strong> ${esc(res.room_addon.room_category)} × ${res.room_addon.days} — <strong class="tabular">${esc(res.room_addon.display_cost)}</strong> <a href="${safeUrl(res.room_addon.source_url)}" target="_blank" rel="noopener noreferrer">${esc(t("source"))} ↗</a></div>`
+    : "";
+
+  const verifiedHtml = (res.verified_options || []).length
+    ? `
+      <div class="panel">
+        <div class="row mb-2">
+          <h3>${esc(t("opt_verified_title"))}</h3>
+          <span class="tag">${esc(t("opt_affordable_count", { n: res.affordable_options.length, total: res.verified_options.length }))}</span>
+        </div>
+        <div class="grid-2">
+          ${res.verified_options
+            .map(
+              (o) => `
+            <article class="panel">
+              <div class="row mb-1">
+                <span class="tag ${o.within_budget ? "" : "tag-warn"}">${esc(o.within_budget ? t("opt_within_tag") : t("opt_over_tag"))}</span>
+                <span class="note-sm tabular">${esc(t("opt_match_pct", { n: Math.round(o.score * 100) }))}</span>
+              </div>
+              <h4>${esc(o.name)}</h4>
+              <div class="total-amount tabular">${esc(o.display_cost)}</div>
+              <progress class="opt-score-bar mt-1" max="100" value="${Math.round(o.score * 100)}">${Math.round(o.score * 100)}%</progress>
+              <p class="note-sm mt-1 mb-0">${esc(hi ? o.budget_delta.display_hi : o.budget_delta.display_en)}</p>
+              <ul class="opt-reason-list">${(hi ? o.reasons_hi : o.reasons_en).map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
+              <div class="card-sep row">
+                <div class="wrap-row">
+                  <a class="link-btn" href="${safeUrl(o.source_url)}" target="_blank" rel="noopener noreferrer">${esc(t("source"))} ↗</a>
+                  ${o.map_search ? `<a class="link-btn" href="${safeUrl(o.map_search)}" target="_blank" rel="noopener noreferrer">${esc(t("open_map"))} ↗</a>` : ""}
+                </div>
+                <button type="button" class="btn-outline btn-sm" data-opt-add="${esc(o.procedure_id)}" data-opt-label="${esc(`${o.name} — ${tService(res.inputs.service_key, res.inputs.service_key)}`)}" data-opt-cost="${esc(o.total_max ?? 0)}">${esc(t("btn_add_journey"))}</button>
+              </div>
+            </article>
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+    `
+    : "";
+
+  const cityBenchHtml = res.city_benchmark
+    ? `
+      <div class="panel">
+        <div class="row">
+          <div>
+            <h3>${esc(t("opt_city_bench_title"))}</h3>
+            <p class="note-sm mb-0">${esc(hi ? res.city_benchmark.note_hi : res.city_benchmark.note_en)} · ${esc(hi ? res.city_benchmark.budget_delta.display_hi : res.city_benchmark.budget_delta.display_en)}</p>
+          </div>
+          <div class="text-end">
+            <strong class="total-amount tabular">${esc(res.city_benchmark.display_cost)}</strong>
+            <div><a class="link-btn" href="${safeUrl(res.city_benchmark.source_url)}" target="_blank" rel="noopener noreferrer">${esc(t("source"))} ↗</a></div>
+          </div>
+        </div>
+      </div>
+    `
+    : "";
+
+  const alts = [...(res.listing_alternatives || []), ...(res.alternative_providers || [])];
+  const altHtml = alts.length
+    ? `
+      <div class="panel">
+        <h3 class="mb-2">${esc(t("opt_alts_title"))}</h3>
+        <div class="grid-2">
+          ${alts
+            .slice(0, 6)
+            .map(
+              (a) => `
+            <div class="panel">
+              <div class="row mb-1"><span class="tag tag-info">${esc(a.option_type === "network_listing" ? t("opt_listing_tag") : t("cmp_ask_tag"))}</span><span class="note-sm">${a.distance_km !== null && a.distance_km !== undefined ? esc(t("approx_km", { km: a.distance_km })) : ""}</span></div>
+              <strong>${esc(a.name)}</strong>
+              <div class="note-sm mt-1">${esc(a.option_type === "network_listing" ? a.display_cost : t("cmp_fee_unk"))}</div>
+              <p class="note-sm mt-1 mb-0">${esc(hi ? a.reason_hi : a.reason_en)}</p>
+              <div class="mt-2"><a class="link-btn" href="${safeUrl(a.source_url)}" target="_blank" rel="noopener noreferrer">${esc(t("source"))} ↗</a></div>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+    `
+    : "";
+
+  const extrasHtml = `
+    <div class="panels-grid">
+      <div class="panel">
+        <h3>${esc(t("opt_extras_title"))}</h3>
+        <ul class="opt-reason-list">${(res.possible_extras || []).map((e) => `<li>${esc(hi ? e.hi : e.en)}</li>`).join("")}</ul>
+      </div>
+      <div class="panel">
+        <h3>${esc(t("opt_schemes_title"))}</h3>
+        <p class="note-sm">${esc(t("opt_no_deduct_hint"))}</p>
+        <div class="stack-sm">
+          ${(res.relevant_schemes || [])
+            .slice(0, 3)
+            .map((s) => `<div class="entry-row"><span><strong>${esc(schemeLabel(s))}</strong></span><a class="link-btn" href="${safeUrl(s.verification_url)}" target="_blank" rel="noopener noreferrer">${esc(t("official_verify"))} ↗</a></div>`)
+            .join("")}
+        </div>
+      </div>
+    </div>
+  `;
+
+  out.innerHTML = `
+    ${kpiHtml}
+    ${roomBlockedHtml}
+    ${verifiedHtml}
+    ${cityBenchHtml}
+    ${altHtml}
+    ${extrasHtml}
+    <div class="notice"><strong>${esc(t("opt_safety_title"))}:</strong> ${esc(safetyNote)}</div>
+  `;
+
+  out.querySelectorAll("[data-opt-add]").forEach((b) =>
+    b.addEventListener("click", () => {
+      state.consentGranted = true;
+      state.planItems.push({
+        id: `opt-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        kind: "Appointment",
+        label: b.dataset.optLabel.slice(0, 80),
+        note: t("opt_journey_note"),
+        dueISO: kolkataTodayISO(),
+        plannedINR: Number(b.dataset.optCost) || 0,
+        actualINR: 0,
+        done: false,
+      });
+      switchTab("plan");
+    })
+  );
+}
+
+// --- 5B. Zero-Retention Medical Bill Analyzer ---
+
+function updateBillOcrBadge() {
+  const el = document.getElementById("bill-ocr-badge");
+  if (!el) return;
+  el.textContent = state.billOcrAvailable ? t("bill_ocr_ready") : t("bill_ocr_text_only");
+  el.className = `tag ${state.billOcrAvailable ? "" : "tag-warn"}`;
+}
+
+function renderBillSampleChips() {
+  const box = document.getElementById("bill-sample-chips");
+  if (!box) return;
+  box.innerHTML = state.billSamples
+    .map(
+      (s) =>
+        `<button type="button" class="chip" data-bill-sample="${esc(s.id)}">${esc(state.locale === "hi" ? s.title_hi : s.title_en)}</button>`
+    )
+    .join("");
+  box.querySelectorAll("[data-bill-sample]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const sample = state.billSamples.find((x) => x.id === b.dataset.billSample);
+      if (sample) {
+        document.getElementById("bill-text").value = sample.text;
+        document.getElementById("bill-district").value = sample.district;
+        document.getElementById("bill-file").value = "";
+        runBillAnalysis(sample.id);
+      }
+    })
+  );
+}
+
+async function runBillAnalysis(sampleId = null) {
+  const out = document.getElementById("bill-results");
+  if (!out) return;
+  const fileInput = document.getElementById("bill-file");
+  const textVal = document.getElementById("bill-text").value.trim();
+  const district = document.getElementById("bill-district").value || state.district;
+  out.innerHTML = `<div class="panel"><p class="mb-0">${esc(t("asst_searching"))}</p></div>`;
+
+  try {
+    let res;
+    if (!sampleId && fileInput.files && fileInput.files.length > 0) {
+      const fd = new FormData();
+      fd.append("file", fileInput.files[0]);
+      fd.append("district", district);
+      if (textVal) fd.append("bill_text", textVal);
+      res = await apiFetch("/api/bills/analyze", { method: "POST", body: fd });
+    } else {
+      res = await apiFetch("/api/bills/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          district,
+          sample_id: sampleId || null,
+          bill_text: sampleId ? "" : textVal,
+        }),
+      });
+    }
+    state.lastBillRes = res;
+    renderBillResults(res);
+  } catch (err) {
+    out.innerHTML = `<div class="notice notice-err">${esc(err.message)}</div>`;
+  }
+}
+
+function renderBillResults(res) {
+  const out = document.getElementById("bill-results");
+  if (!out) return;
+  const hi = state.locale === "hi";
+  const flagLabelMap = {
+    possible_duplicate: t("bill_flag_dup"),
+    arithmetic_mismatch: t("bill_flag_math"),
+    unexplained_expense: t("bill_flag_misc"),
+    benchmark_diff: t("bill_flag_bench"),
+  };
+
+  const kpis = `
+    <div class="grid-3">
+      <div class="panel"><small>${esc(t("bill_kpi_items"))}</small><div class="total-amount tabular">${res.item_count}</div></div>
+      <div class="panel"><small>${esc(t("bill_kpi_sum"))}</small><div class="total-amount tabular">${esc(res.computed_sum_display)}</div>${res.stated_total_display ? `<div class="note-sm">${esc(t("bill_stated_total", { amt: res.stated_total_display }))}</div>` : ""}</div>
+      <div class="panel"><small>${esc(t("bill_kpi_flags"))}</small><div class="total-amount tabular">${res.flag_count}</div></div>
+    </div>
+  `;
+
+  const flagsHtml = (res.flags || []).length
+    ? `
+      <div class="panel">
+        <h3 class="mb-2">${esc(t("bill_flags_title"))}</h3>
+        <div class="stack-sm">
+          ${res.flags
+            .map(
+              (fl) => `
+            <div class="notice ${fl.severity === "warn" ? "notice-warn" : ""}">
+              <div class="row mb-1"><span class="tag ${fl.severity === "warn" ? "tag-warn" : "tag-info"}">${esc(flagLabelMap[fl.type] || fl.type)}</span><strong>${esc(fl.item)}</strong></div>
+              <p class="mb-0">${esc(hi ? fl.message_hi : fl.message_en)} ${fl.source_url ? `<a href="${safeUrl(fl.source_url)}" target="_blank" rel="noopener noreferrer">${esc(t("source"))} ↗</a>` : ""}</p>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+    `
+    : `<div class="notice notice-ok">${esc(t("bill_clean_msg"))}</div>`;
+
+  const tableHtml = (res.items || []).length
+    ? `
+      <div class="panel">
+        <h3 class="mb-2">${esc(t("bill_lines_title"))}</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>${esc(t("th_service"))}</th><th>${esc(t("th_qty"))}</th><th>${esc(t("bill_th_unit"))}</th><th>${esc(t("th_line_total"))}</th><th>${esc(t("bill_th_bench"))}</th></tr></thead>
+            <tbody>
+              ${res.items
+                .map(
+                  (it) => `<tr><td><strong>${esc(it.description)}</strong></td><td class="tabular">${esc(it.qty)}</td><td class="tabular">${fmtINR(it.unit_price)}</td><td class="tabular"><strong>${fmtINR(it.line_total)}</strong></td><td>${it.benchmark_display ? `${esc(it.benchmark_display)} <a href="${safeUrl(it.benchmark_source_url)}" target="_blank" rel="noopener noreferrer">${esc(t("source"))} ↗</a>` : `<span class="note-sm">${esc(t("unknown"))}</span>`}</td></tr>`
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `
+    : "";
+
+  const piiNote = res.redacted_pii_count > 0
+    ? `<div class="notice notice-warn">${esc(t("bill_pii_redacted", { n: res.redacted_pii_count }))}</div>`
+    : "";
+
+  out.innerHTML = `
+    ${kpis}
+    ${piiNote}
+    ${flagsHtml}
+    ${tableHtml}
+    <div class="notice"><strong>${esc(t("bill_disc_title"))}:</strong> ${esc(hi ? res.disclaimer_hi : res.disclaimer_en)} · ${esc(hi ? res.retention_note_hi : res.retention_note_en)}</div>
+  `;
 }
 
 // --- 3. Cost Estimator (strictly scoped to active district!) ---
@@ -1336,51 +1727,123 @@ async function submitGuide(raw, preservePrevCtx = false) {
   }
 }
 
-// --- 7. My Plan ---
+// --- 7. My Plan / Personalized Healthcare Journey ---
+
+function addDaysISO(baseISO, days) {
+  const [y, m, d] = baseISO.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + days));
+  return dt.toISOString().slice(0, 10);
+}
 
 function renderPlan() {
   document.getElementById("plan-consent-panel").classList.toggle("hidden", state.consentGranted);
   document.getElementById("plan-workspace").classList.toggle("hidden", !state.consentGranted);
+  document.getElementById("plan-pdf-btn")?.classList.toggle("hidden", !state.consentGranted);
+  document.getElementById("plan-print-btn")?.classList.toggle("hidden", !state.consentGranted);
   document.getElementById("plan-ics-btn").classList.toggle("hidden", !state.consentGranted);
   document.getElementById("plan-reset-btn").classList.toggle("hidden", !state.consentGranted);
   updatePlanBadge();
   if (!state.consentGranted) return;
 
   const today = kolkataTodayISO();
+  const nextWeek = addDaysISO(today, 7);
   if (!document.getElementById("plan-due").value) document.getElementById("plan-due").value = today;
 
   const planned = state.planItems.reduce((s, x) => s + (Number(x.plannedINR) || 0), 0);
   const paid = state.planItems.reduce((s, x) => s + (Number(x.actualINR) || 0), 0);
   const due = state.planItems.filter((x) => !x.done && x.dueISO <= today).length;
-  const pct = planned > 0 ? Math.min(100, Math.round((paid / planned) * 100)) : 0;
-  const over = paid > planned && planned > 0;
+  const upcomingCount = state.planItems.filter((x) => !x.done && x.dueISO > today && x.dueISO <= nextWeek).length;
+  const targetCap = Number(state.targetBudgetINR || 0);
+  const compareBase = targetCap > 0 ? targetCap : planned;
+  const activeSpend = Math.max(paid, targetCap > 0 ? planned : paid);
+  const pct = compareBase > 0 ? Math.min(100, Math.round((activeSpend / compareBase) * 100)) : 0;
+  const over = compareBase > 0 && activeSpend > compareBase;
 
   document.getElementById("plan-kpis").innerHTML = `
     <div class="panel"><small>${esc(t("kpi_planned"))}</small><div class="total-amount tabular">${fmtINR(planned)}</div></div>
     <div class="panel"><small>${esc(t("kpi_paid"))}</small><div class="total-amount tabular">${fmtINR(paid)}</div></div>
     <div class="panel"><small>${esc(t("kpi_due"))}</small><div class="total-amount tabular">${due}</div></div>
+    <div class="panel"><small>${esc(t("kpi_upcoming_7d"))}</small><div class="total-amount tabular">${upcomingCount}</div></div>
   `;
   const tag = document.getElementById("plan-budget-tag");
   tag.className = `tag ${over ? "tag-err" : ""}`;
-  tag.textContent = over ? t("budget_over", { amt: fmtINR(paid - planned) }) : t("budget_rem", { amt: fmtINR(Math.max(0, planned - paid)) });
+  tag.textContent = over
+    ? t("budget_over", { amt: fmtINR(activeSpend - compareBase) })
+    : t("budget_rem", { amt: fmtINR(Math.max(0, compareBase - activeSpend)) });
   document.getElementById("plan-budget-body").innerHTML = `
-    <div class="row"><span class="note-sm">${esc(t("budget_paid_of", { paid: fmtINR(paid), planned: fmtINR(planned) }))}</span><strong class="tabular">${pct}%</strong></div>
+    <div class="row"><span class="note-sm">${esc(t("budget_paid_of", { paid: fmtINR(paid), planned: fmtINR(compareBase) }))}</span><strong class="tabular">${pct}%</strong></div>
     <progress class="budget-bar ${over ? "over" : ""}" max="100" value="${pct}">${pct}%</progress>
   `;
 
+  // Upcoming reminders strip (next 7 days & overdue)
+  const remindersPanel = document.getElementById("plan-reminders-panel");
+  const dueOrSoon = state.planItems
+    .filter((x) => !x.done && x.dueISO && x.dueISO <= nextWeek)
+    .sort((a, b) => a.dueISO.localeCompare(b.dueISO));
+  remindersPanel.classList.toggle("hidden", !dueOrSoon.length);
+  document.getElementById("plan-reminders-list").innerHTML = dueOrSoon
+    .map(
+      (it) =>
+        `<span class="tag ${it.dueISO < today ? "tag-err" : it.dueISO === today ? "tag-warn" : "tag-info"}">${esc(it.dueISO)} · ${esc(it.label)}</span>`
+    )
+    .join("");
+
+  // Category spend summary
+  const byCat = {};
+  for (const it of state.planItems) {
+    byCat[it.kind] = (byCat[it.kind] || 0) + (Number(it.plannedINR) || 0);
+  }
+  const catSummary = Object.entries(byCat)
+    .map(([k, v]) => `${planKindLabel(k)}: ${fmtINR(v)}`)
+    .join(" · ");
+  document.getElementById("plan-cat-summary").textContent = catSummary;
+
+  // Chronological timeline view
+  const sorted = [...state.planItems].sort((a, b) => (a.dueISO || "").localeCompare(b.dueISO || ""));
+  const timeline = document.getElementById("plan-timeline");
+  if (!sorted.length) {
+    timeline.innerHTML = `<p class="note-sm mb-0">${esc(t("plan_empty"))}</p>`;
+  } else {
+    timeline.innerHTML = sorted
+      .map((it) => {
+        let dotCls = "";
+        let status = t("status_upcoming");
+        let badgeCls = "tag-info";
+        if (it.done) { dotCls = "done"; status = t("status_done"); badgeCls = ""; }
+        else if (it.dueISO < today) { dotCls = "overdue"; status = t("status_overdue"); badgeCls = "tag-err"; }
+        else if (it.dueISO === today) { dotCls = "today"; status = t("status_today"); badgeCls = "tag-warn"; }
+        return `
+          <div class="journey-item">
+            <span class="journey-dot ${dotCls}" aria-hidden="true"></span>
+            <div class="row">
+              <div class="wrap-row">
+                <span class="tag tag-neutral">${esc(planKindLabel(it.kind))}</span>
+                <span class="tag ${badgeCls}">${esc(status)}</span>
+                <strong class="note-sm tabular">${esc(it.dueISO)}</strong>
+              </div>
+              <span class="note-sm tabular">${esc(t("th_planned"))}: <strong>${fmtINR(it.plannedINR)}</strong> · ${esc(t("th_paid"))}: <strong>${fmtINR(it.actualINR)}</strong></span>
+            </div>
+            <div class="mt-1"><strong>${esc(it.label)}</strong></div>
+            ${it.note ? `<p class="note-sm mt-1 mb-0">${esc(it.note)}</p>` : ""}
+          </div>
+        `;
+      })
+      .join("");
+  }
+
   const tbody = document.getElementById("plan-tbody");
-  if (!state.planItems.length) {
+  if (!sorted.length) {
     tbody.innerHTML = `<tr><td colspan="8" class="note-sm">${esc(t("plan_empty"))}</td></tr>`;
     return;
   }
 
-  tbody.innerHTML = state.planItems
+  tbody.innerHTML = sorted
     .map((it) => {
       let cls = "tag-info"; let status = t("status_upcoming");
       if (it.done) { cls = ""; status = t("status_done"); }
       else if (it.dueISO < today) { cls = "tag-err"; status = t("status_overdue"); }
       else if (it.dueISO === today) { cls = "tag-warn"; status = t("status_today"); }
-      return `<tr><td><input type="checkbox" class="check-input" data-plan-done="${esc(it.id)}" ${it.done ? "checked" : ""} aria-label="${esc(t("mark_complete"))}"></td><td><strong>${esc(it.label)}</strong></td><td>${esc(planKindLabel(it.kind))}</td><td class="tabular">${esc(it.dueISO)}</td><td><span class="tag ${cls}">${esc(status)}</span></td><td class="tabular">${fmtINR(it.plannedINR)}</td><td class="tabular">${fmtINR(it.actualINR)}</td><td><div class="wrap-row"><button type="button" class="link-btn" data-plan-edit="${esc(it.id)}">${esc(t("edit"))}</button><button type="button" class="link-btn" data-plan-del="${esc(it.id)}">${esc(t("remove"))}</button></div></td></tr>`;
+      return `<tr><td class="no-print"><input type="checkbox" class="check-input" data-plan-done="${esc(it.id)}" ${it.done ? "checked" : ""} aria-label="${esc(t("mark_complete"))}"></td><td><strong>${esc(it.label)}</strong>${it.note ? `<div class="note-sm">${esc(it.note)}</div>` : ""}</td><td>${esc(planKindLabel(it.kind))}</td><td class="tabular">${esc(it.dueISO)}</td><td><span class="tag ${cls}">${esc(status)}</span></td><td class="tabular">${fmtINR(it.plannedINR)}</td><td class="tabular">${fmtINR(it.actualINR)}</td><td class="no-print"><div class="wrap-row"><button type="button" class="link-btn" data-plan-edit="${esc(it.id)}">${esc(t("edit"))}</button><button type="button" class="link-btn" data-plan-del="${esc(it.id)}">${esc(t("remove"))}</button></div></td></tr>`;
     })
     .join("");
 
@@ -1401,6 +1864,7 @@ function renderPlan() {
       document.getElementById("plan-planned").value = it.plannedINR;
       document.getElementById("plan-kind").value = it.kind;
       document.getElementById("plan-actual").value = it.actualINR;
+      document.getElementById("plan-note").value = it.note || "";
       document.getElementById("plan-form-heading").textContent = t("plan_form_edit");
       document.getElementById("plan-cancel-btn").classList.remove("hidden");
     })
@@ -1411,6 +1875,29 @@ function renderPlan() {
       renderPlan();
     })
   );
+}
+
+async function downloadPlanPdf() {
+  try {
+    const resp = await fetch("/api/plan/report.pdf", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        items: state.planItems,
+        target_budget_inr: Number(state.targetBudgetINR || 0),
+        district: state.district,
+      }),
+    });
+    if (!resp.ok) throw new Error(t("error_generic"));
+    const blob = await resp.blob();
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "aarogyam-care-plan.pdf";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  } catch (err) {
+    alert(err.message || t("error_generic"));
+  }
 }
 
 function exportGenericIcs() {
@@ -1489,14 +1976,34 @@ function bindEvents() {
     submitGuide(q);
   });
 
-  for (const id of ["sch-region", "sch-care", "sch-age"]) {
-    document.getElementById(id).addEventListener(id === "sch-age" ? "input" : "change", renderSchemes);
+  for (const id of ["sch-region", "sch-state", "sch-care", "sch-age", "sch-household", "sch-cover"]) {
+    document.getElementById(id)?.addEventListener(id === "sch-age" ? "input" : "change", renderSchemes);
   }
   document.getElementById("sch-reset").addEventListener("click", () => {
     document.getElementById("sch-region").value = "all";
+    document.getElementById("sch-state").value = "MP";
     document.getElementById("sch-care").value = "";
     document.getElementById("sch-age").value = "";
+    document.getElementById("sch-household").value = "unknown";
+    document.getElementById("sch-cover").value = "none";
     renderSchemes();
+  });
+
+  document.getElementById("opt-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    runOptimizer();
+  });
+  document.getElementById("opt-gps-btn")?.addEventListener("click", requestGps);
+
+  document.getElementById("bill-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    runBillAnalysis(null);
+  });
+  document.getElementById("bill-clear-btn")?.addEventListener("click", () => {
+    document.getElementById("bill-text").value = "";
+    document.getElementById("bill-file").value = "";
+    document.getElementById("bill-results").innerHTML = "";
+    state.lastBillRes = null;
   });
 
   document.getElementById("est-filter").addEventListener("input", populateEstimatorSelect);
@@ -1573,10 +2080,17 @@ function bindEvents() {
   });
 
   document.getElementById("plan-consent-btn").addEventListener("click", () => { state.consentGranted = true; renderPlan(); });
+  document.getElementById("plan-pdf-btn")?.addEventListener("click", downloadPlanPdf);
+  document.getElementById("plan-print-btn")?.addEventListener("click", () => window.print());
+  document.getElementById("plan-target-budget")?.addEventListener("input", (e) => {
+    state.targetBudgetINR = Math.max(0, Number(e.target.value || 0));
+    renderPlan();
+  });
   document.getElementById("plan-ics-btn").addEventListener("click", exportGenericIcs);
   document.getElementById("plan-reset-btn").addEventListener("click", () => {
-    state.consentGranted = false; state.planItems = []; state.editingPlanId = "";
+    state.consentGranted = false; state.planItems = []; state.editingPlanId = ""; state.targetBudgetINR = 0;
     document.getElementById("plan-edit-id").value = "";
+    document.getElementById("plan-target-budget").value = "";
     document.getElementById("plan-form").reset();
     document.getElementById("plan-form-heading").textContent = t("plan_form_add");
     document.getElementById("plan-cancel-btn").classList.add("hidden");
@@ -1596,6 +2110,7 @@ function bindEvents() {
       id: editId || `p-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       kind: document.getElementById("plan-kind").value,
       label: document.getElementById("plan-label").value.trim(),
+      note: document.getElementById("plan-note").value.trim(),
       dueISO: document.getElementById("plan-due").value,
       plannedINR: Number(document.getElementById("plan-planned").value || 0),
       actualINR: Number(document.getElementById("plan-actual").value || 0),
@@ -1624,11 +2139,19 @@ async function init() {
   await applyLocale(initialCode);
 
   try {
-    const [catalog, schemesData] = await Promise.all([apiFetch("/api/catalog"), apiFetch("/api/schemes")]);
+    const [catalog, schemesData, billSamplesData] = await Promise.all([
+      apiFetch("/api/catalog"),
+      apiFetch("/api/schemes"),
+      apiFetch("/api/bills/samples"),
+    ]);
     state.catalog = catalog;
     state.schemesData = schemesData;
+    state.billSamples = billSamplesData.samples || [];
+    state.billOcrAvailable = Boolean(billSamplesData.ocr_engine_available);
     document.getElementById("synthetic-banner")?.classList.toggle("hidden", !catalog.source_metadata?.is_synthetic);
     populateSelectors(false);
+    renderBillSampleChips();
+    updateBillOcrBadge();
     state.isBooted = true;
     await applyLocale(state.locale);
   } catch {

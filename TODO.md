@@ -1,15 +1,16 @@
 # TODO — Aarogyam (आरोग्यम)
 
 ## High Priority (Next)
-- [ ] Run real browser visual & interaction QA at `360px`, `768px`, `1024px`, and `1366px` widths (Chrome remote debugging or Playwright), verifying Hindi Devanagari wrapping, RTL alignment (`ur`, `ks`, `sd`), and full keyboard Tab navigation.
-- [ ] Compress `static/aarogyam-hero.png` (`1.89 MB`) to optimized WebP/PNG (~150–250 KB) for faster low-bandwidth Tier 2/3 mobile loading while keeping crisp visual quality.
-- [ ] Obtain explicit redistribution/licensing clearance before committing or exporting any third-party pricing/facility datasets publicly; add a synthetic sample dataset generator if public CI tests should run without local `data/*.json`.
-- [ ] Add GitHub Actions CI running syntax checks, CSP hygiene checks, and pytest (using synthetic fixture JSON when private `data/*.json` is absent).
+- [ ] Sign into Railway and deploy the production `Dockerfile` container (`railway.json`), setting `ADMIN_USERNAME` and `ADMIN_PASSWORD` env vars, then verify the live deployed URL end-to-end.
+- [ ] Obtain explicit redistribution/licensing clearance before committing or exporting any third-party pricing/facility datasets publicly.
+- [ ] Add GitHub Actions CI running syntax checks, CSP hygiene checks, `validate_i18n.mjs`, and `pytest` (using `fixtures/synthetic/`).
 
-## Completed in v0.5.0
-- [x] Simplified UI localization to clean English (`en`) and Hindi (`hi`) (475 keys each, zero mixed-language chrome, `localStorage` persistence, Hinglish query support).
-- [x] Expanded searchable facility coverage across all 55 official Madhya Pradesh districts (`83` facilities, `16` verified geocoded, `74` strictly district-scoped price rows).
-- [x] Upgraded assistant to offline hybrid RapidFuzz + char TF-IDF + word LSA semantic similarity with multi-turn follow-up context and `benchmark_100.py` (`108/112` unseen queries, `0` cross-district leaks).
+## Completed in v0.7.0
+- [x] Smart Budget Planner (`app/optimizer.py`, `POST /api/optimize`) with constrained multi-criteria scoring, budget remaining/shortfall intervals, distance/preference constraints, package+room guard, and `"Add to Journey"`.
+- [x] Personalized Healthcare Journey (`My Plan`): chronological vertical timeline, editable notes & `Appointment` phase, 7-day reminders strip, target cap tracker, and printable `@media print` summary.
+- [x] Rule-based government scheme matcher (`app/schemes_engine.py`, `POST /api/schemes/match`) with household/age/state/care/cover screening and step-by-step official desk application guidance.
+- [x] Zero-retention Medical Bill Analyzer (`app/bill_analyzer.py`, `/api/bills/samples`, `/api/bills/analyze`) with 3 `[SYNTHETIC]` samples, PII redaction, optional local Tesseract OCR, duplicate/math/generic/benchmark flags, and neutral phrasing.
+- [x] Optimized hero illustration (`1.89 MB` PNG → **`64.9 KB` WebP** via `<picture>`), `608 / 608` EN/HI keys (`100.0%`), `Dockerfile`, `.dockerignore`, `railway.json`, updated `render.yaml`, and deliverable docs (`docs/EVALUATION_REPORT.md`, `docs/DATASET_COVERAGE.md`, `docs/PRESENTATION_AND_DEMO.md`).
 
 ## Completed in v0.6.0
 - [x] Automatic DB initialization with clearly labelled `fixtures/synthetic/` fallback for public clones, CI, and Render deployments (`data_mode: "synthetic_demo"`).
