@@ -1,5 +1,18 @@
 /* Canonical English locale dictionary (pure English, source of truth for key validation) */
 export default {
+  demo: {
+    "hero_intro": "Explore sample hospitals and health schemes in Bhopal and Indore. All demo prices are illustrative.",
+    "cov_body": "Sample records cover Bhopal and Indore only. Prices stay within their district.",
+    "opt_verified_title": "Synthetic provider options",
+    "opt_entry_sub": "Compare a sample budget with indicative costs.",
+    "opt_sub": "Compare sample costs and preferences. Confirm actual fees with your provider.",
+    "map_summary": "Sample coordinates ({n} pins)",
+    "map_note": "Illustrative locations only. Do not use for travel.",
+    "cmp_row_dist": "Illustrative distance",
+    "asst_searching": "Checking sample records…",
+    "aspataal_sub": "Filter synthetic listings by location, specialty and budget. No live appointments.",
+    "prov_note": "Synthetic listings only. No live appointment data."
+},
   ui: {
     report_sample: "Download synthetic sample",
     report_title: "Sample blood count summary",

@@ -21,6 +21,12 @@ def _basic_header(user: str, password: str) -> dict[str, str]:
     return {"Authorization": f"Basic {token}"}
 
 
+@pytest.fixture()
+def verified_catalog(client):
+    if client.get("/health").json()["data_mode"] == "synthetic_demo":
+        pytest.skip("Requires the private verified MP catalog")
+
+
 def test_health_and_counts(client: TestClient):
     r = client.get("/health")
     assert r.status_code == 200
@@ -28,6 +34,10 @@ def test_health_and_counts(client: TestClient):
     body = r.json()
     assert body["ready"] is True
     assert body["retrieval_ready"] is True
+    if body["data_mode"] == "synthetic_demo":
+        counts = body["dataset_counts"]
+        assert (counts["facilities"], counts["prices"], counts["districts_covered"]) == (6, 21, 2)
+        return
     assert body["data_mode"] == "verified_local"
     counts = body["dataset_counts"]
     assert counts["facilities"] == 91
@@ -46,12 +56,13 @@ def test_synthetic_fallback_initialization(tmp_path):
     syn_db = tmp_path / "syn.sqlite3"
     result = seed_database(data_dir=empty_dir, db_path=syn_db)
     assert result["data_mode"] == "synthetic_demo"
-    assert result["facilities"] == 3
+    assert result["facilities"] == 6
     syn_repo = CatalogRepository(db_path=syn_db)
     assert syn_repo.get_data_mode() == "synthetic_demo"
     assert syn_repo.get_source_metadata()["is_synthetic"] is True
 
 
+@pytest.mark.usefixtures("verified_catalog")
 def test_multiturn_contextual_queries(client: TestClient):
     # "in dono mein sasta kaun hai"
     r1 = client.post(
@@ -106,6 +117,7 @@ def test_multiturn_contextual_queries(client: TestClient):
     assert r4.json()["action"] == "clarify"
 
 
+@pytest.mark.usefixtures("verified_catalog")
 def test_mp_55_districts_and_zero_price_leakage(client: TestClient):
     rd = client.get("/api/districts")
     assert rd.status_code == 200
@@ -156,6 +168,7 @@ def test_mp_55_districts_and_zero_price_leakage(client: TestClient):
     assert "H12" in rc.json()["cited_ids"] and "H06" in rc.json()["cited_ids"]
 
 
+@pytest.mark.usefixtures("verified_catalog")
 def test_catalog_v2_integrity(client: TestClient):
     r = client.get("/api/catalog")
     assert r.status_code == 200
@@ -177,6 +190,7 @@ def test_catalog_v2_integrity(client: TestClient):
     assert len(data["prices"]["reference_only"]) == 26
 
 
+@pytest.mark.usefixtures("verified_catalog")
 def test_estimator_ml_strategy_fixtures(client: TestClient):
     # Fixture 1: BPL-CBC + BPL-ECG = ₹250–₹1,000
     r1 = client.post("/api/estimate", json={"lines": [{"procedure_id": "BPL-CBC", "qty": 1}, {"procedure_id": "BPL-ECG", "qty": 1}]})
@@ -221,6 +235,7 @@ def test_estimator_ml_strategy_fixtures(client: TestClient):
     assert r6s.status_code == 422
 
 
+@pytest.mark.usefixtures("verified_catalog")
 def test_estimator_v2_guards_and_validation(client: TestClient):
     # Mix city_scenario and provider_scenario -> blocked
     rmix = client.post("/api/estimate", json={"lines": [{"procedure_id": "RK-XR_CHEST_PA", "qty": 1}, {"procedure_id": "BPL-CBC", "qty": 1}]})
@@ -253,6 +268,7 @@ def test_estimator_v2_guards_and_validation(client: TestClient):
     assert client.post("/api/estimate", json={"lines": [{"procedure_id": "RK-OPD", "qty": 0}]}).status_code == 422
 
 
+@pytest.mark.usefixtures("verified_catalog")
 def test_compare_and_explainable_ranking(client: TestClient):
     # H12 confirmed vs H06 ask_first for XR_CHEST_PA
     r = client.post("/api/compare", json={
@@ -292,14 +308,18 @@ def test_guide_retrieval_and_safety(client: TestClient):
     b_hi = r_hi.json()
     assert b_hi["action"] == "navigate"
     assert b_hi["resolved_service"] == "XR_CHEST_PA"
-    assert "RK-XR_CHEST_PA" in b_hi["cited_ids"]
-    assert "BPL-XR_CHEST_PA" in b_hi["cited_ids"]
-    assert "H06" in b_hi["cited_ids"]
-
+    synthetic = client.get("/health").json()["data_mode"] == "synthetic_demo"
+    if synthetic:
+        assert "SYN-BPL-PA" in b_hi["cited_ids"]
+    else:
+        assert "RK-XR_CHEST_PA" in b_hi["cited_ids"]
+        assert "BPL-XR_CHEST_PA" in b_hi["cited_ids"]
+        assert "H06" in b_hi["cited_ids"]
     # AP view stays distinct from PA
     r_ap = client.post("/api/guide", json={"query": "chest x-ray AP and lateral cost", "locale": "en"})
     assert r_ap.json()["resolved_service"] == "XR_CHEST_AP_LAT"
-    assert "RK-XR_CHEST_AP_LAT" in r_ap.json()["cited_ids"]
+    if not synthetic:
+        assert "RK-XR_CHEST_AP_LAT" in r_ap.json()["cited_ids"]
 
     # Ambiguous X-ray asks PA vs AP
     r_amb = client.post("/api/guide", json={"query": "छाती का एक्स-रे कितने का है", "locale": "hi"})
@@ -327,6 +347,7 @@ def test_guide_retrieval_and_safety(client: TestClient):
     assert rs.json()["action"] == "navigate"
 
 
+@pytest.mark.usefixtures("verified_catalog")
 def test_schemes_grouping(client: TestClient):
     r = client.get("/api/schemes")
     assert r.status_code == 200
@@ -351,6 +372,10 @@ def test_admin_auth_fail_closed_and_audit(client: TestClient, monkeypatch: pytes
     ra = client.get("/api/admin/audit", headers=_basic_header("auditor_test", "test-secret-pw-999"))
     assert ra.status_code == 200
     audit = ra.json()
+    if client.get("/health").json()["data_mode"] == "synthetic_demo":
+        assert audit["conflicting_snapshots"] == []
+        assert audit["districts_covered"] == 2
+        return
     assert len(audit["conflicting_snapshots"]) == 1
     assert audit["conflicting_snapshots"][0]["procedure_id"] == "BPL-1MG-PA"
     missing_ids = {m["hospital_id"] for m in audit["missing_coordinates"]}
@@ -393,6 +418,7 @@ def test_index_and_security_headers(client: TestClient):
         assert client.get(f"/static/locales/{removed}.js").status_code == 404
 
 
+@pytest.mark.usefixtures("verified_catalog")
 def test_smart_budget_optimizer(client: TestClient):
     # Bhopal XR_CHEST_PA: H12 has verified ₹250 tariff, budget ₹600 fits
     r = client.post(
@@ -451,6 +477,7 @@ def test_smart_budget_optimizer(client: TestClient):
     assert rd.json()["distance_unknown_count"] >= 1
 
 
+@pytest.mark.usefixtures("verified_catalog")
 def test_rule_based_scheme_matcher(client: TestClient):
     r = client.post(
         "/api/schemes/match",

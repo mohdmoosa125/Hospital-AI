@@ -5,6 +5,7 @@
 
 import {
   LANGUAGES,
+  setSyntheticMode,
   expandSearchTerm,
   getSavedLocale,
   loadLocale,
@@ -343,7 +344,7 @@ function populateSelectors(preserveSelections = true) {
     `<optgroup label="${esc(t("cmp_opt_grp_spec"))}">${c.specialties
       .map((sp) => `<option value="${esc(sp)}">${esc(tSpecialty(sp))}</option>`)
       .join("")}</optgroup>`;
-  svcSel.value = prevSvc && [...svcSel.options].some((o) => o.value === prevSvc) ? prevSvc : "XR_CHEST_PA";
+  svcSel.value = prevSvc && [...svcSel.options].some((o) => o.value === prevSvc) ? prevSvc : (c.source_metadata?.is_synthetic ? "OPD" : "XR_CHEST_PA");
 
   // Smart Budget Planner & Bill Analyzer selectors
   const districts = c.districts || [];
@@ -2153,6 +2154,7 @@ async function init() {
     state.schemesData = schemesData;
     state.billSamples = billSamplesData.samples || [];
     state.billOcrAvailable = Boolean(billSamplesData.ocr_engine_available);
+    setSyntheticMode(catalog.source_metadata?.is_synthetic);
     document.getElementById("synthetic-banner")?.classList.toggle("hidden", !catalog.source_metadata?.is_synthetic);
     populateSelectors(false);
     renderBillSampleChips();

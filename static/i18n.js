@@ -156,10 +156,15 @@ function formatVars(str, vars) {
   return str.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : `{${k}}`));
 }
 
+let synthetic = false;
+export function setSyntheticMode(enabled) {
+  synthetic = Boolean(enabled);
+}
+
 export function t(path, vars) {
   const dict = _cache.get(_currentCode) || _enDict;
   const fullPath = path.includes(".") ? path : `ui.${path}`;
-  let val = lookup(dict, fullPath);
+  let val = (synthetic ? lookup(dict, "demo." + path) : undefined) ?? lookup(dict, fullPath);
   if (val === undefined) val = lookup(_enDict, fullPath);
   if (val === undefined) return path;
   return formatVars(String(val), vars);
