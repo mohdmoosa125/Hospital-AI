@@ -65,9 +65,10 @@ $env:ADMIN_PASSWORD = "<choose-a-strong-random-password>"
 - **`Dockerfile`** builds `python:3.12-slim` with `tesseract-ocr`, `tesseract-ocr-eng`, and `tesseract-ocr-hin` installed locally, runs as non-root `appuser`, auto-initializes SQLite, exposes `$PORT`, and checks `/health`.
 - **`.dockerignore`** strictly excludes `data/*.json`, `data/*.sqlite3*`, `research_data/`, `.env*`, and `.venv/`.
 - **`railway.json`** configures Dockerfile build + `/health` readiness + `ON_FAILURE` restart policy.
-- **`render.yaml`** deploys the same `Dockerfile` cleanly on Render.
+- **`render.yaml`** deploys the same `Dockerfile` cleanly on **Render Free Web Service** (`runtime: docker`, `plan: free`, `branch: main`, `autoDeploy: true`, `SQLITE_DB_PATH=/tmp/aarogyam/catalog.sqlite3`, `healthCheckPath: /health`).
+- **Persistence & Read-Only Hosts:** SQLite resolves `SQLITE_DB_PATH` → `data/catalog.sqlite3` → OS temp dir (`/tmp/aarogyam/catalog.sqlite3`) and initializes lazily if cold. Render Free uses ephemeral disk storage (and spins down after inactivity), so SQLite automatically re-seeds from `fixtures/synthetic/` on every startup (public repo omits restricted third-party `data/*.json`). The UI displays a visible synthetic-demo banner whenever `data_mode == "synthetic_demo"`.
 - **Required secret env vars in hosting dashboard (never committed):** `ADMIN_USERNAME`, `ADMIN_PASSWORD`.
-- **Live Deployed URL:** *Pending authorized Railway sign-in / deployment trigger.*
+- **Live Deployed URL:** *Deploying via Render Free Web Service.*
 
 ## Verification Commands
 

@@ -327,8 +327,11 @@ function populateSelectors(preserveSelections = true) {
     if (prev && [...sel.options].some((o) => o.value === prev)) sel.value = prev;
   }
   if (!state.isBooted) {
-    document.getElementById("cmp-h1").value = "H12";
-    document.getElementById("cmp-h2").value = "H06";
+    const h1 = document.getElementById("cmp-h1");
+    const h2 = document.getElementById("cmp-h2");
+    const has = (sel, val) => [...sel.options].some((o) => o.value === val);
+    h1.value = has(h1, "H12") ? "H12" : (c.facilities[0]?.hospital_id || "");
+    h2.value = has(h2, "H06") ? "H06" : (c.facilities[1]?.hospital_id || "");
   }
 
   const svcSel = document.getElementById("cmp-service");

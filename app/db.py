@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
+import tempfile
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
@@ -14,9 +16,39 @@ from app.mp_districts import MP_DISTRICTS, infer_district_from_text
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 SYNTHETIC_DIR = BASE_DIR / "fixtures" / "synthetic"
-DB_PATH = BASE_DIR / "data" / "catalog.sqlite3"
 REQUIRED_JSON_FILES = ("HOSPITALS.json", "MEDICAL_COSTS.json", "HEALTH_SCHEMES.json")
 CURRENT_DATA_MODE = "verified_local"
+
+
+def _is_dir_writable(path: Path) -> bool:
+    try:
+        path.mkdir(parents=True, exist_ok=True)
+        probe = path / ".write_probe"
+        probe.write_text("ok", encoding="utf-8")
+        probe.unlink()
+        return True
+    except OSError:
+        return False
+
+
+def resolve_db_path(explicit_path: Path | None = None) -> Path:
+    """Resolve writable SQLite path (env var -> data/ -> OS temp dir for read-only hosts)."""
+    if explicit_path is not None:
+        return explicit_path
+    env_path = os.environ.get("SQLITE_DB_PATH")
+    if env_path:
+        target = Path(env_path)
+        if _is_dir_writable(target.parent):
+            return target
+    local_default = DATA_DIR / "catalog.sqlite3"
+    if _is_dir_writable(local_default.parent):
+        return local_default
+    fallback = Path(tempfile.gettempdir()) / "aarogyam" / "catalog.sqlite3"
+    fallback.parent.mkdir(parents=True, exist_ok=True)
+    return fallback
+
+
+DB_PATH = resolve_db_path()
 
 ALLOWED_USE_SCOPES = {
     "city_scenario",
@@ -134,12 +166,19 @@ def resolve_seed_dir(data_dir: Path = DATA_DIR) -> tuple[Path, str]:
     )
 
 
-def seed_database(data_dir: Path = DATA_DIR, db_path: Path = DB_PATH) -> dict[str, Any]:
-    """Validate JSON datasets and seed a fresh SQLite database transactionally (auto-creates parent dir)."""
-    global CURRENT_DATA_MODE
-    seed_dir, data_mode = resolve_seed_dir(data_dir)
+def seed_database(data_dir: Path | None = None, db_path: Path | None = None) -> dict[str, Any]:
+    """Validate JSON datasets and seed a fresh SQLite database transactionally (falls back to temp dir if read-only)."""
+    global CURRENT_DATA_MODE, DB_PATH
+    actual_data_dir = data_dir if data_dir is not None else DATA_DIR
+    actual_db_path = db_path if db_path is not None else resolve_db_path()
+    seed_dir, data_mode = resolve_seed_dir(actual_data_dir)
     CURRENT_DATA_MODE = data_mode
-    db_path.parent.mkdir(parents=True, exist_ok=True)
+
+    if not _is_dir_writable(actual_db_path.parent):
+        actual_db_path = Path(tempfile.gettempdir()) / "aarogyam" / "catalog.sqlite3"
+        actual_db_path.parent.mkdir(parents=True, exist_ok=True)
+    if db_path is None:
+        DB_PATH = actual_db_path
 
     hospitals = json.loads((seed_dir / "HOSPITALS.json").read_text(encoding="utf-8"))
     costs = json.loads((seed_dir / "MEDICAL_COSTS.json").read_text(encoding="utf-8"))
@@ -147,7 +186,7 @@ def seed_database(data_dir: Path = DATA_DIR, db_path: Path = DB_PATH) -> dict[st
 
     _validate_records(hospitals, costs, schemes)
 
-    tmp_path = db_path.with_suffix(".sqlite3.tmp")
+    tmp_path = actual_db_path.with_suffix(".sqlite3.tmp")
     if tmp_path.exists():
         tmp_path.unlink()
 
@@ -352,7 +391,7 @@ def seed_database(data_dir: Path = DATA_DIR, db_path: Path = DB_PATH) -> dict[st
     finally:
         conn.close()
 
-    tmp_path.replace(db_path)
+    tmp_path.replace(actual_db_path)
 
     return {
         "facilities": len(hospitals),
@@ -361,24 +400,29 @@ def seed_database(data_dir: Path = DATA_DIR, db_path: Path = DB_PATH) -> dict[st
         "schemes": len(schemes),
         "cards": len(APPROVED_CARDS),
         "data_mode": data_mode,
+        "db_path": str(actual_db_path),
     }
 
 
-def open_readonly(db_path: Path = DB_PATH) -> sqlite3.Connection:
+def open_readonly(db_path: Path | None = None) -> sqlite3.Connection:
     """Open the seeded SQLite database strictly in read-only URI mode."""
-    uri = f"file:{db_path.resolve().as_posix()}?mode=ro"
+    target = db_path if db_path is not None else DB_PATH
+    uri = f"file:{target.resolve().as_posix()}?mode=ro"
     conn = sqlite3.connect(uri, uri=True, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     return conn
 
 
 class CatalogRepository:
-    """Read-only repository backed by the seeded SQLite catalogue."""
+    """Read-only repository backed by the seeded SQLite catalogue (lazy-initializes if cold)."""
 
-    def __init__(self, db_path: Path = DB_PATH) -> None:
-        self.db_path = db_path
+    def __init__(self, db_path: Path | None = None) -> None:
+        self.db_path = db_path if db_path is not None else resolve_db_path()
 
     def _conn(self) -> sqlite3.Connection:
+        if not self.db_path.is_file():
+            info = seed_database(db_path=self.db_path)
+            self.db_path = Path(info["db_path"])
         return open_readonly(self.db_path)
 
     def get_counts(self) -> dict[str, int]:

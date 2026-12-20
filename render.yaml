@@ -1,10 +1,17 @@
 services:
   - type: web
     name: aarogyam
-    env: docker
+    runtime: docker
+    plan: free
+    branch: main
+    autoDeploy: true
     dockerfilePath: ./Dockerfile
     healthCheckPath: /health
     envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: SQLITE_DB_PATH
+        value: /tmp/aarogyam/catalog.sqlite3
       - key: ADMIN_USERNAME
         sync: false
       - key: ADMIN_PASSWORD
