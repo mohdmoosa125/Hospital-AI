@@ -371,6 +371,8 @@ def compare_hospitals(
                     "source_url": p["source_url"],
                     "source_date": p.get("source_date") or "Date unavailable",
                     "scope_note": p.get("scope_note"),
+                      "checked_on": p.get("checked_on"),
+                      "confidence": "synthetic" if p.get("verification_status") == "synthetic_demo" else "unrated",
                 }
             )
 

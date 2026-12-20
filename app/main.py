@@ -25,6 +25,8 @@ from app.bill_analyzer import (
 )
 from app.pdf_report import generate_care_plan_pdf
 from app.cards import PREFERENCE_FLIP_FIXTURES
+from app.reports import router as reports
+from app.orchestrator import navigate
 from app.db import CatalogRepository, resolve_db_path, seed_database
 from app.estimator import BHOPAL_LOCATION, compute_estimate
 from app.optimizer import optimize_budget
@@ -338,7 +340,7 @@ def guide(req: GuideRequest) -> dict[str, Any]:
     cleaned = req.query.strip()
     if not cleaned:
         raise HTTPException(status_code=422, detail="Query cannot be empty.")
-    return retriever.query(
+    result = retriever.query(
         cleaned,
         locale=req.locale,
         previous_intent=req.previous_intent,
@@ -353,6 +355,8 @@ def guide(req: GuideRequest) -> dict[str, Any]:
         schemes=repo.get_schemes(),
         cards=repo.get_cards(),
     )
+
+    return navigate(req, result, repo)
 
 
 @app.get("/api/schemes")
@@ -721,6 +725,7 @@ def admin_commercial_export(_user: str = Depends(require_admin)) -> dict[str, An
 
 # --- Static assets & SPA root ---
 
+app.include_router(reports)
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 

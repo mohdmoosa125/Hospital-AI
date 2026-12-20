@@ -130,6 +130,7 @@ def _evidence_meta(record: dict[str, Any]) -> dict[str, Any]:
         "source_date": record.get("source_date"),
         "source_date_display": record.get("source_date") or "Date unavailable",
         "checked_on": record.get("checked_on"),
+        "confidence": "synthetic" if record.get("verification_status") == "synthetic_demo" else "unrated",
         "verification_status": record.get("verification_status"),
         "use_scope": record.get("use_scope"),
         "reuse_status": record.get("reuse_status"),
