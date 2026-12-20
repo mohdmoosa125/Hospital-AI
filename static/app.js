@@ -399,6 +399,7 @@ function renderContextBar() {
 async function applyLocale(code) {
   const { code: safeCode } = await loadLocale(code);
   state.locale = safeCode;
+  endVoice();
   document.documentElement.lang = safeCode;
   document.documentElement.dir = "ltr";
   document.getElementById("lang-select").value = safeCode;
@@ -480,6 +481,7 @@ function applyDistrictScope() {
 }
 
 function switchTab(tab) {
+  if (tab !== "assistant") endVoice();
   state.activeTab = tab;
   document.querySelectorAll("nav.nav-list button").forEach((btn) => {
     const active = btn.dataset.tab === tab;
@@ -1728,6 +1730,7 @@ async function submitGuide(raw, preservePrevCtx = false) {
     renderContextBar();
     state.lastGuideRes = res;
     renderGuideResult(res);
+    return res;
   } catch (err) {
     out.innerHTML = `<div class="notice notice-err">${esc(err.message)}</div>`;
   }
@@ -1923,7 +1926,72 @@ function exportGenericIcs() {
 
 // --- Boot & Event Binding ---
 
+let endVoice = () => {};
+function bindVoice() {
+  const start = document.getElementById("voice-input");
+  const stop = document.getElementById("voice-stop");
+  const status = document.getElementById("voice-status");
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const synth = window.speechSynthesis;
+  const supported = Boolean(Recognition && synth && window.SpeechSynthesisUtterance);
+  let active = false;
+  let session = 0;
+  let recognition;
+  function finish(message = "") {
+    active = false;
+    session++;
+    recognition?.abort();
+    recognition = null;
+    synth?.cancel();
+    start.disabled = !supported;
+    stop.disabled = true;
+    status.textContent = message;
+  }
+  function listen(id) {
+    if (!active || id !== session) return;
+    const mic = new Recognition();
+    recognition = mic;
+    mic.lang = state.locale === "hi" ? "hi-IN" : "en-IN";
+    let words = "";
+    mic.onresult = event => { words = event.results[0][0].transcript.trim(); };
+    mic.onerror = () => { if (id === session) finish(t("voice_error")); };
+    mic.onend = async () => {
+      if (id !== session) return;
+      recognition = null;
+      if (!words || words.length > 300) return finish(t("voice_error"));
+      status.textContent = t("asst_searching");
+      const result = await submitGuide(words);
+      if (id !== session) return;
+      if (!result) return finish();
+      const reply = new SpeechSynthesisUtterance(localizeGuideMessage(result));
+      reply.lang = mic.lang;
+      status.textContent = t("voice_read");
+      reply.onerror = () => { if (id === session) finish(t("voice_error")); };
+      reply.onend = () => {
+        if (id !== session) return;
+        if (["emergency", "block_pii"].includes(result.action)) finish();
+        else listen(id);
+      };
+      synth.speak(reply);
+    };
+    status.textContent = t("voice_listening");
+    try { mic.start(); } catch { finish(t("voice_error")); }
+  }
+  endVoice = () => finish(supported ? "" : t("voice_unavailable"));
+  start.onclick = () => {
+    active = true;
+    start.disabled = true;
+    stop.disabled = false;
+    listen(++session);
+  };
+  stop.onclick = endVoice;
+  document.addEventListener("visibilitychange", () => { if (document.hidden) endVoice(); });
+  window.addEventListener("pagehide", endVoice);
+  endVoice();
+}
+
 function bindEvents() {
+  bindVoice();
   document.getElementById("lang-select").innerHTML = LANGUAGES.map((l) => `<option value="${esc(l.code)}">${esc(l.name)}</option>`).join("");
   document.getElementById("lang-select").addEventListener("change", (e) => applyLocale(e.target.value));
 

@@ -17,3 +17,24 @@ research_data/
 *.key
 .vscode/
 .idea/
+
+# Private local inputs and generated outputs
+data/**
+!data/README.md
+.aws/
+.ssh/
+credentials*.json
+service-account*.json
+*.p12
+*.pfx
+*.sqlite
+*.db
+*.db-*
+uploads/
+recordings/
+private/
+*.wav
+*.webm
+*.m4a
+*.zip
+_bmad-output/

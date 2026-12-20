@@ -15,6 +15,6 @@
 | 11 | Updated estimator and ranker evidence. Verified totals and rankings. |
 | 12 | Connected static/app.js, index.html and locales to existing controls. |
 | 13 | Corrected synthetic claims, source labels and hardcoded X-ray selection. Locale and viewport checks passed. |
-| 14 | Expanded fixtures/synthetic JSON. Six facilities and 21 prices seeded. |
+| 14 | Expanded fixtures/synthetic JSON. Ten facilities and 29 prices seeded. |
 | 15 | Added tests/test_poc.py, pytest.ini and qa/journey.py. Results in TEST_REPORT. |
 | 16 | Prepared local demo and guides. See KNOWN_LIMITATIONS for outstanding production and broader scope items. No remote publish. |

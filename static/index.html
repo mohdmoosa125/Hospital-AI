@@ -747,6 +747,13 @@
           <input type="text" id="asst-input" maxlength="300" data-t-ph="ph_asst" placeholder="e.g., Chest PA X-ray cost in Bhopal / CBC test / Eye specialist" required>
           <button type="submit" class="btn-primary" data-t="btn_ask">Ask</button>
         </form>
+        <div class="wrap-row mt-2">
+          <button type="button" class="btn-outline btn-sm" id="voice-input" data-t="voice_input">Start voice conversation</button>
+  
+          <button type="button" class="btn-outline btn-sm" id="voice-stop" data-t="voice_stop" disabled>Stop</button>
+        </div>
+        <p class="note-sm" data-t="voice_hint">Your browser may process audio online. Speak a sample question. Each turn is sent automatically until you press Stop.</p>
+        <p class="note-sm" id="voice-status" role="status"></p>
         <div class="chips">
           <button type="button" class="chip" data-asst-chip="1" data-asst-q-en="bhopl me sbse ssta hosptl konsa h" data-asst-q-hi="भोपाल में सबसे सस्ता अस्पताल कौन सा है" data-t="asst_chip_1">Cheapest hospital in Bhopal</button>
           <button type="button" class="chip" data-asst-chip="2" data-asst-q-en="indor me cbc tst ka khrcha ktna" data-asst-q-hi="इंदौर में CBC जाँच का खर्च कितना है" data-t="asst_chip_2">Indore CBC test cost</button>

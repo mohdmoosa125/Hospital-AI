@@ -88,7 +88,7 @@ def test_catalog_scoping(client):
     assert len(catalog["districts"]) == 55
     for city in ("Bhopal", "Indore"):
         rows = [f for f in catalog["facilities"] if f["district"] == city]
-        assert len(rows) == 3 and all("SYNTHETIC" in f["hospital_name"] for f in rows)
+        assert len(rows) == (7 if city == "Bhopal" else 3) and all("SYNTHETIC" in f["hospital_name"] for f in rows)
     invalid = dict(location="Indore, Madhya Pradesh", strict=True, lines=[dict(procedure_id="SYN-BPL-CBC")])
     assert client.post("/api/estimate", json=invalid).status_code == 422
     assert client.post("/api/estimate", json={"lines":[{"procedure_id":"SYN-BPL-CBC","qty":0}]}).status_code == 422

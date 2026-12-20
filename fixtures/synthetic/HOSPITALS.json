@@ -186,5 +186,113 @@
     "verification_status": "synthetic_demo",
     "doctors": null,
     "map_search": "https://www.google.com/maps/search/?api=1&query=Indore"
+  },
+  {
+    "hospital_id": "SYN-BPL-04",
+    "hospital_name": "Demo Bairagarh Clinic [SYNTHETIC]",
+    "category": "hospital",
+    "district": "Bhopal",
+    "city": "Bhopal",
+    "division": "Bhopal",
+    "state": "Madhya Pradesh",
+    "locality": "Bairagarh",
+    "address": "Sample Lane, Bairagarh, Bhopal [SYNTHETIC]",
+    "latitude": null,
+    "longitude": null,
+    "coordinate_status": "address_only",
+    "specialties": [
+      "General Medicine",
+      "Pathology"
+    ],
+    "facilities": [
+      "OPD",
+      "Laboratory"
+    ],
+    "official_website": "https://example.org/demo/SYN-BPL-04",
+    "source_url": "https://example.org/demo/SYN-BPL-04",
+    "verification_status": "synthetic_demo",
+    "doctors": null,
+    "map_search": null
+  },
+  {
+    "hospital_id": "SYN-BPL-05",
+    "hospital_name": "Demo Ayodhya Nagar Clinic [SYNTHETIC]",
+    "category": "hospital",
+    "district": "Bhopal",
+    "city": "Bhopal",
+    "division": "Bhopal",
+    "state": "Madhya Pradesh",
+    "locality": "Ayodhya Nagar",
+    "address": "Sample Lane, Ayodhya Nagar, Bhopal [SYNTHETIC]",
+    "latitude": null,
+    "longitude": null,
+    "coordinate_status": "address_only",
+    "specialties": [
+      "Orthopaedics",
+      "Pathology"
+    ],
+    "facilities": [
+      "OPD",
+      "Laboratory"
+    ],
+    "official_website": "https://example.org/demo/SYN-BPL-05",
+    "source_url": "https://example.org/demo/SYN-BPL-05",
+    "verification_status": "synthetic_demo",
+    "doctors": null,
+    "map_search": null
+  },
+  {
+    "hospital_id": "SYN-BPL-06",
+    "hospital_name": "Demo Shahpura Clinic [SYNTHETIC]",
+    "category": "hospital",
+    "district": "Bhopal",
+    "city": "Bhopal",
+    "division": "Bhopal",
+    "state": "Madhya Pradesh",
+    "locality": "Shahpura",
+    "address": "Sample Lane, Shahpura, Bhopal [SYNTHETIC]",
+    "latitude": null,
+    "longitude": null,
+    "coordinate_status": "address_only",
+    "specialties": [
+      "Paediatrics",
+      "Pathology"
+    ],
+    "facilities": [
+      "OPD",
+      "Laboratory"
+    ],
+    "official_website": "https://example.org/demo/SYN-BPL-06",
+    "source_url": "https://example.org/demo/SYN-BPL-06",
+    "verification_status": "synthetic_demo",
+    "doctors": null,
+    "map_search": null
+  },
+  {
+    "hospital_id": "SYN-BPL-07",
+    "hospital_name": "Demo Govindpura Clinic [SYNTHETIC]",
+    "category": "hospital",
+    "district": "Bhopal",
+    "city": "Bhopal",
+    "division": "Bhopal",
+    "state": "Madhya Pradesh",
+    "locality": "Govindpura",
+    "address": "Sample Lane, Govindpura, Bhopal [SYNTHETIC]",
+    "latitude": null,
+    "longitude": null,
+    "coordinate_status": "address_only",
+    "specialties": [
+      "Ophthalmology",
+      "Pathology"
+    ],
+    "facilities": [
+      "OPD",
+      "Laboratory"
+    ],
+    "official_website": "https://example.org/demo/SYN-BPL-07",
+    "source_url": "https://example.org/demo/SYN-BPL-07",
+    "verification_status": "synthetic_demo",
+    "doctors": null,
+    "map_search": null
   }
 ]

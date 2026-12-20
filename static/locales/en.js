@@ -14,6 +14,13 @@ export default {
     "prov_note": "Synthetic listings only. No live appointment data."
 },
   ui: {
+    voice_input: "Start voice conversation",
+    voice_read: "Read reply",
+    voice_stop: "Stop",
+    voice_hint: "Your browser may process audio online. Speak a sample question. Each turn is sent automatically until you press Stop.",
+    voice_listening: "Listening…",
+    voice_unavailable: "Dictation unavailable. Type your question.",
+    voice_error: "Microphone unavailable or no speech detected. Try again or type.",
     report_sample: "Download synthetic sample",
     report_title: "Sample blood count summary",
     report_file: "Synthetic CBC PDF · up to 4 pages / 2 MB",

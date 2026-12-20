@@ -36,7 +36,7 @@ def test_health_and_counts(client: TestClient):
     assert body["retrieval_ready"] is True
     if body["data_mode"] == "synthetic_demo":
         counts = body["dataset_counts"]
-        assert (counts["facilities"], counts["prices"], counts["districts_covered"]) == (6, 21, 2)
+        assert (counts["facilities"], counts["prices"], counts["districts_covered"]) == (10, 29, 2)
         return
     assert body["data_mode"] == "verified_local"
     counts = body["dataset_counts"]
@@ -56,7 +56,7 @@ def test_synthetic_fallback_initialization(tmp_path):
     syn_db = tmp_path / "syn.sqlite3"
     result = seed_database(data_dir=empty_dir, db_path=syn_db)
     assert result["data_mode"] == "synthetic_demo"
-    assert result["facilities"] == 6
+    assert result["facilities"] == 10
     syn_repo = CatalogRepository(db_path=syn_db)
     assert syn_repo.get_data_mode() == "synthetic_demo"
     assert syn_repo.get_source_metadata()["is_synthetic"] is True
