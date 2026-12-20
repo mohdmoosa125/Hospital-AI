@@ -30,3 +30,5 @@ Prepared using the installed BMAD Product Manager guidance and Method PRD templa
 Home provides a microphone in search and a Voice Assistant button that expands the inline conversation. Spoken replies and transcripts appear on Home. The Assistant tab offers a microphone inside its question field. Verify mobile header overflow and both voice entry points in qa/voice.py.
 
 Hospital results display expandable names and service-specific prices. Selecting a result sets the hospital for the next voice or text question. Missing provider fees stay unknown. The page-wide synthetic notice remains visible.
+
+Bhopal hospital discovery must return named public-source records. Show locality before location consent, rank mapped facilities by straight-line distance after consent, and cite published MRI evidence and dated rates for the selected provider. Preserve unknown service status when evidence is missing.

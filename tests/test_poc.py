@@ -22,7 +22,7 @@ def test_navigation(client, monkeypatch):
     def ask(query, **kwargs):
         return client.post("/api/guide", json=dict(query=query, **kwargs)).json()
     r = ask("I have knee pain when walking. Find an appropriate specialist in Bhopal.")
-    assert r["resolved_specialty"] == "Orthopaedics" and "₹500" in r["approved_text"]
+    assert r["resolved_specialty"] == "Orthopaedics" and "Bansal Hospital" in r["approved_text"]
     assert "Indore" not in r["approved_text"]
     assert ask("knee pain")["action"] == "clarify"
     assert "Indore" in ask("Indore", previous_specialty="Orthopaedics")["approved_text"]
@@ -111,3 +111,16 @@ def test_gateway_selection(monkeypatch, status, answer):
     monkeypatch.setattr(gateway.httpx.Client, "post", completion)
     expected = ("B","openrouter") if status == 200 and answer == "1" else ("A","deterministic_demo")
     assert gateway.choose("blood_count", ["A", "B"]) == expected
+
+def test_public_bhopal_directory(client):
+    def ask(q, **context):
+        return client.post("/api/guide", json=dict(query=q, **context)).json()
+    listing = ask("Find hospital near me", previous_district="Bhopal")
+    assert "Hamidia Hospital" in listing["approved_text"]
+    assert "SYNTHETIC" not in str(listing)
+    assert ask("Hospitals near Shahpura")["hospital_cards"][0]["name"] == "Bansal Hospital"
+    ranked = ask("Find hospital near me", distances_km={"BPL-national":1.2,"BPL-bansal":4.2})
+    assert ranked["hospital_cards"][0]["id"] == "BPL-national"
+    jp = ask("brain MRI price in this hospital", previous_hospitals=["BPL-jp"], previous_intent="bhopal_directory")
+    assert "₹1,338" in jp["approved_text"] and "2025" in jp["approved_text"]
+    assert "unconfirmed" in ask("MRI at National Hospital")["approved_text"]

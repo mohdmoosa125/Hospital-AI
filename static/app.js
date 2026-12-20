@@ -1557,8 +1557,9 @@ function renderHospitals() {
     .join("");
 }
 
-function requestGps() {
+function requestGps(onSuccess, onFailure) {
   if (!navigator.geolocation) {
+    if (typeof onFailure === "function") onFailure();
     state.gpsState = "unavail";
     updateGpsStatusText();
     return;
@@ -1575,13 +1576,18 @@ function requestGps() {
           dists[f.hospital_id] = haversineKm(latitude, longitude, f.latitude, f.longitude);
         }
       }
+      for (const [id, [lat, lon]] of Object.entries(state.catalog.directory_coords || {})) {
+        dists["BPL-" + id] = haversineKm(latitude, longitude, lat, lon);
+      }
       state.distancesKm = dists;
+      if (typeof onSuccess === "function") onSuccess();
       state.gpsState = "ok";
       document.getElementById("hosp-sort").value = "distance";
       updateGpsStatusText();
       renderHospitals();
     },
     () => {
+      if (typeof onFailure === "function") onFailure();
       state.gpsState = "denied";
       updateGpsStatusText();
     },
@@ -1600,8 +1606,24 @@ function localizeGuideMessage(res) {
   return stripInternalIds(res.approved_text);
 }
 
-function showHospitalCards(container, cards) {
+function showHospitalCards(container, cards, result = {}) {
   container.replaceChildren();
+  if (result.directory_note) {
+    const note = document.createElement("p");
+    note.textContent = result.directory_note;
+    container.append(note);
+  }
+  if (result.location_prompt) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn-outline btn-sm";
+    button.textContent = t("btn_use_gps");
+    button.onclick = () => requestGps(async () => {
+      const refreshed = await submitGuide(state.lastGuideQuery);
+      if (container.id === "home-reply" && refreshed?.hospital_cards) showHospitalCards(container, refreshed.hospital_cards, refreshed);
+    }, () => { button.textContent = state.locale === "hi" ? "अपना इलाका बताएं" : "Location unavailable. Tell me your locality."; });
+    container.append(button);
+  }
   let opened;
   for (const card of cards) {
     const details = document.createElement("details");
@@ -1614,6 +1636,14 @@ function showHospitalCards(container, cards) {
       const line = document.createElement("p");
       line.textContent = text;
       details.append(line);
+    }
+    for (const url of card.links || []) {
+      const link = document.createElement("a");
+      link.href = safeUrl(url);
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = new URL(url).hostname + " ↗";
+      details.append(link, document.createElement("br"));
     }
     details.addEventListener("toggle", () => {
       if (!details.open) return;
@@ -1703,7 +1733,7 @@ function renderGuideResult(res) {
 
   if (res.hospital_cards?.length) {
     const list = document.createElement("div");
-    showHospitalCards(list, res.hospital_cards);
+    showHospitalCards(list, res.hospital_cards, res);
     const jump = out.querySelector("#asst-jump-btn");
     out.replaceChildren(list);
     if (jump) out.append(jump);
@@ -2012,7 +2042,7 @@ function bindVoice() {
       if (!result) return finish();
       const reply = new SpeechSynthesisUtterance(localizeGuideMessage(result));
       if (surface === home) {
-        if (result.hospital_cards?.length) showHospitalCards(el("home-reply"), result.hospital_cards);
+        if (result.hospital_cards?.length) showHospitalCards(el("home-reply"), result.hospital_cards, result);
         else el("home-reply").textContent = reply.text;
       }
       reply.lang = mic.lang;

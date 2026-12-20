@@ -17,9 +17,9 @@ with sync_playwright() as pw:
         tab("assistant")
         page.fill("#asst-input", "knee pain in Bhopal" if lang == "en" else "भोपाल घुटने में दर्द")
         page.press("#asst-input","Enter")
-        expect(page.locator("#asst-result")).to_contain_text("₹500")
-        page.click("#asst-jump-btn")
-        expect(page.locator("#hosp-specialty")).to_have_value("Orthopaedics")
+        expect(page.locator("#asst-result")).to_contain_text("Bansal Hospital")
+        page.locator("#asst-result summary").first.click()
+        expect(page.locator("#asst-result details[open]")).to_be_visible()
         tab("estimator")
         for key, total in [("OPD", "500"), ("CBC","750"), ("FOLLOW_UP","950")]:
             page.select_option("#est-select","SYN-BPL-01-" + key)

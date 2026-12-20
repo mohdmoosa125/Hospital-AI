@@ -1,6 +1,7 @@
 """Coordinate safe navigation with the existing hybrid guide and price catalog."""
 import re
 
+from app.bhopal_directory import lookup
 from app.retrieval import normalize_text, resolve_district
 
 
@@ -12,6 +13,9 @@ def navigate(req, result, repo):
     text = normalize_text(req.query)
     knee = re.search(r"\bknee\b|घुटन|ghutn", text)
     district = resolve_district(text)
+    public = lookup(req, result, district)
+    if public:
+        return public
     facilities = repo.get_facilities()
     price_question = re.search(r"price|cost|fee|charge|kitn|kharch|दाम|शुल्क|खर्च|कीमत|कितन", text)
     if price_question and not knee:

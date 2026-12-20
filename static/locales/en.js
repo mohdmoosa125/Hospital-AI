@@ -291,7 +291,7 @@ export default {
     cmp_rec_title: "Plain-language recommendation",
     cmp_rec_priced: "Among hospitals with published fees for this service, {name} lists the lowest published fee ({fee}). Confirm inclusions before visiting.",
     cmp_rec_unknown: "No single hospital can be declared cheapest because one or more selected facilities lack published fees. Unknown costs never count as zero.",
-    synth_banner: "Running on synthetic demo fixtures (not real hospitals or prices). Add verified local JSON files in data/ for real data.",
+    synth_banner: "Bhopal hospital lookup uses public sources. Budget and comparison examples use illustrative records.",
 
     opt_entry_title: "Smart Budget Planner",
     opt_entry_sub: "Match your budget, location, distance and care type against verified options and scheme routes.",

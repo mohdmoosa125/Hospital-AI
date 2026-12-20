@@ -23,13 +23,13 @@ with sync_playwright() as pw:
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.click("#home-voice")
     page.click("#hero-mic")
-    page.evaluate("()=>{mic.onresult({results:[[{transcript:'knee pain in Bhopal'}]]});mic.onend()}")
-    expect(page.locator("#home-reply")).to_contain_text("₹500")
-    page.locator("#home-reply summary").first.click()
+    page.evaluate("()=>{mic.onresult({results:[[{transcript:'Find hospital near me'}]]});mic.onend()}")
+    expect(page.locator("#home-reply")).to_contain_text("Hamidia Hospital")
+    page.locator("#home-reply summary").filter(has_text="Jai Prakash").click()
     page.evaluate("replies.at(-1).onend()")
-    page.evaluate("()=>{mic.onresult({results:[[{transcript:'CBC price in this hospital'}]]});mic.onend()}")
+    page.evaluate("()=>{mic.onresult({results:[[{transcript:'brain MRI price in this hospital'}]]});mic.onend()}")
     expect(page.locator("#home-reply summary")).to_have_count(1)
-    expect(page.locator("#home-reply summary")).to_contain_text("₹250")
+    expect(page.locator("#home-reply summary")).to_contain_text("₹1,338")
     page.click("#home-stop")
     page.evaluate("()=>{turns.length=0;replies.length=0}")
     page.click("#nav-assistant")
@@ -41,7 +41,7 @@ with sync_playwright() as pw:
         assert page.evaluate("replies.at(-1).text.length") > 0
         page.evaluate("replies.at(-1).onend()")
     assert page.evaluate("turns.length") == 3
-    expect(page.locator("#asst-result")).to_contain_text("₹500")
+    expect(page.locator("#asst-result")).to_contain_text("Bansal Hospital")
     page.click("#voice-stop")
     page.evaluate("replies.at(-1).onend()")
     assert page.evaluate("turns.length") == 3

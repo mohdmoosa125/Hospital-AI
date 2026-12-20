@@ -26,6 +26,7 @@ from app.bill_analyzer import (
 from app.pdf_report import generate_care_plan_pdf
 from app.cards import PREFERENCE_FLIP_FIXTURES
 from app.reports import router as reports
+from app.bhopal_directory import COORDS
 from app.orchestrator import navigate
 from app.db import CatalogRepository, resolve_db_path, seed_database
 from app.estimator import BHOPAL_LOCATION, compute_estimate
@@ -283,6 +284,7 @@ def get_catalog() -> dict[str, Any]:
         "localities": localities,
         "localities_by_district": localities_by_district,
         "categories": categories,
+        "directory_coords": COORDS,
         "source_metadata": repo.get_source_metadata(),
     }
 
