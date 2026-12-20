@@ -7,8 +7,10 @@
 - [ ] Add GitHub Actions CI running syntax checks, CSP hygiene checks, and pytest (using synthetic fixture JSON when private `data/*.json` is absent).
 
 ## Multilingual Expansion
-- [ ] Commission human linguistic and clinical review for Hindi (`hi`) official/medical phrasing and full translations beyond navigation labels for the remaining 21 Eighth Schedule languages (`as`, `bn`, `brx`, `doi`, `gu`, `kn`, `ks`, `kok`, `mai`, `ml`, `mni`, `mr`, `ne`, `or`, `pa`, `sa`, `sat`, `sd`, `ta`, `te`, `ur`).
-- [ ] Expand regional-script search aliases and TF-IDF bilingual intent examples (with honest untouched held-out benchmark tracking).
+- [x] Full 23-language UI/dictionary localization (`en` + 22 Eighth Schedule languages, 459 keys each, RTL for `ur`/`ks`/`sd`, `localStorage` locale-code persistence, automated `validate_i18n.mjs` check).
+- [ ] Commission human linguistic and clinical review for all 22 Indian-language translations (especially concise regional scheme summaries and medical terminology) before live deployment.
+- [ ] Localize remaining backend-generated secondary EN/HI-only prose (`questions_to_ask`, `scope_note`, `warnings`, `ranker` criterion detail notes) into all 21 additional scheduled languages.
+- [ ] Expand regional-script search aliases and TF-IDF retrieval training examples beyond EN/HI/Hinglish (with honest untouched held-out benchmark tracking).
 
 ## Data & Coverage Expansion
 - [ ] Verify missing coordinates for 4 Bhopal facilities (`H09`, `H10`, `H12`, `H13`) and resolve `BPL-1MG-PA` conflicting snapshot.

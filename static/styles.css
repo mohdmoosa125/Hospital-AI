@@ -43,7 +43,45 @@
   --radius-sm: 8px;
   --shadow: 0 4px 14px rgba(20, 61, 86, 0.04);
   --shadow-hover: 0 7px 20px rgba(16, 70, 59, 0.09);
-  --font: "Open Sans", "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Gujarati", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Gurmukhi", "Noto Sans Oriya", "Noto Sans Ol Chiki", "Noto Nastaliq Urdu", system-ui, -apple-system, Arial, sans-serif;
+  --font: "Open Sans", "Inter", "Segoe UI", "Nirmala UI", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Gujarati", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Gurmukhi", "Noto Sans Oriya", "Noto Sans Ol Chiki", "Noto Nastaliq Urdu", system-ui, -apple-system, Arial, sans-serif;
+}
+
+/* Regional system font stacks & shaping-friendly line heights (CSP-safe, zero external CDNs) */
+:lang(hi), :lang(mr), :lang(ne), :lang(mai), :lang(doi), :lang(kok), :lang(sa), :lang(brx) {
+  --font: "Nirmala UI", "Noto Sans Devanagari", "Kohinoor Devanagari", "Mangal", system-ui, sans-serif;
+}
+:lang(bn), :lang(as) {
+  --font: "Nirmala UI", "Noto Sans Bengali", "Vrinda", system-ui, sans-serif;
+}
+:lang(mni) {
+  --font: "Nirmala UI", "Noto Sans Meetei Mayek", "Noto Sans Bengali", system-ui, sans-serif;
+}
+:lang(gu) {
+  --font: "Nirmala UI", "Noto Sans Gujarati", "Shruti", system-ui, sans-serif;
+}
+:lang(pa) {
+  --font: "Nirmala UI", "Noto Sans Gurmukhi", "Raavi", system-ui, sans-serif;
+}
+:lang(or) {
+  --font: "Nirmala UI", "Noto Sans Oriya", "Kalinga", system-ui, sans-serif;
+}
+:lang(ta) {
+  --font: "Nirmala UI", "Noto Sans Tamil", "Latha", system-ui, sans-serif;
+}
+:lang(te) {
+  --font: "Nirmala UI", "Noto Sans Telugu", "Gautami", system-ui, sans-serif;
+}
+:lang(kn) {
+  --font: "Nirmala UI", "Noto Sans Kannada", "Tunga", system-ui, sans-serif;
+}
+:lang(ml) {
+  --font: "Nirmala UI", "Noto Sans Malayalam", "Kartika", system-ui, sans-serif;
+}
+:lang(sat) {
+  --font: "Nirmala UI", "Noto Sans Ol Chiki", "Segoe UI", system-ui, sans-serif;
+}
+:lang(ur), :lang(ks), :lang(sd) {
+  --font: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Noto Naskh Arabic", "Segoe UI", "Tahoma", "Arial", sans-serif;
 }
 
 /* Accessible font-size controls (CSP-safe class toggles) */
@@ -63,8 +101,25 @@ body {
   line-height: 1.55;
   color: var(--navy-text);
   background: var(--bg);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
+
+/* Preserve script ligatures & vertical breathing room for Indic and Nastaliq scripts */
+html:not([lang="en"]) body { line-height: 1.68; }
+html:is([lang="ur"], [lang="ks"], [lang="sd"]) body { line-height: 1.85; }
+html:not([lang="en"]) .brand,
+html:not([lang="en"]) .hero h1,
+html:not([lang="en"]) .panel h2,
+html:not([lang="en"]) .section-head h2,
+html:not([lang="en"]) .total-amount {
+  letter-spacing: normal;
+}
+html:not([lang="en"]) .kicker {
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+[dir="rtl"] .rtl-flip { display: inline-block; transform: scaleX(-1); }
 
 button, select, input, textarea, a {
   font: inherit;
@@ -120,7 +175,7 @@ svg.ico {
 .skip-link {
   position: absolute;
   top: -60px;
-  left: 12px;
+  inset-inline-start: 12px;
   background: var(--navy);
   color: #fff;
   padding: 10px 16px;
@@ -308,16 +363,6 @@ nav.nav-list button.active::after {
   background: var(--saffron-bar);
 }
 
-/* Fallback Banner */
-.fallback-banner {
-  background: #fff3dc;
-  color: #6b4100;
-  font-size: 0.8rem;
-  padding: 7px 14px;
-  text-align: center;
-  border-bottom: 1px solid #edd099;
-}
-
 /* Views */
 .view { display: none; }
 .view.active { display: block; }
@@ -390,7 +435,8 @@ nav.nav-list button.active::after {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 6px 6px 6px 14px;
+  padding: 6px;
+  padding-inline-start: 14px;
   border: 1px solid var(--mint-border);
   border-radius: 11px;
   background: #ffffff;
@@ -448,8 +494,8 @@ nav.nav-list button.active::after {
 .service-card:nth-child(2) .service-badge { background: var(--badge-2-bg); color: var(--badge-2-fg); }
 .service-card:nth-child(3) .service-badge { background: var(--badge-3-bg); color: var(--badge-3-fg); }
 .service-card:nth-child(4) .service-badge { background: var(--badge-4-bg); color: var(--badge-4-fg); }
-.service-card b { display: block; font-size: 1rem; color: var(--navy-heading); line-height: 1.3; }
-.service-card small { display: block; font-weight: 400; font-size: 0.8rem; margin-top: 2px; color: var(--muted); }
+.service-card b { display: block; font-size: 1rem; color: var(--navy-heading); line-height: 1.38; overflow-wrap: anywhere; }
+.service-card small { display: block; font-weight: 400; font-size: 0.8rem; margin-top: 2px; color: var(--muted); overflow-wrap: anywhere; }
 
 /* Dashboard Two-Column Panels */
 .panels-grid {
@@ -495,8 +541,9 @@ nav.nav-list button.active::after {
 }
 .entry-row:last-child { border-bottom: 0; }
 .entry-row:hover .entry-title { color: var(--teal); }
-.entry-title { font-weight: 600; color: var(--navy-text); display: block; }
-.entry-sub { display: block; font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-top: 2px; }
+.entry-title { font-weight: 600; color: var(--navy-text); display: block; overflow-wrap: anywhere; }
+.entry-sub { display: block; font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
+.entry-row > strong { flex-shrink: 0; white-space: nowrap; }
 .entry-icon {
   width: 38px;
   height: 38px;
@@ -543,7 +590,9 @@ nav.nav-list button.active::after {
   padding: 3px 8px;
   font-size: 0.75rem;
   font-weight: 600;
-  white-space: nowrap;
+  line-height: 1.35;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 .tag-warn { background: var(--warn-bg); color: var(--warn-fg); }
 .tag-err { background: var(--err-bg); color: var(--err-fg); }
@@ -586,7 +635,8 @@ textarea.field {
   border: 1px solid var(--mint-border);
   border-radius: 10px;
   background: #fff;
-  padding: 5px 5px 5px 12px;
+  padding: 5px;
+  padding-inline-start: 12px;
 }
 .inline-search input { border: 0; flex: 1; min-width: 0; padding: 7px 4px; background: transparent; }
 .inline-search input:focus-visible { outline: none; }
@@ -771,9 +821,10 @@ footer.site-footer {
   .hero h1, .hero-intro, .hero-search { width: 100%; max-width: none; }
   .hero h1 { font-size: 1.9rem; letter-spacing: -0.02em; }
   .hero-intro { margin-bottom: 14px; font-size: 0.9rem; }
-  .hero-search { padding: 5px 5px 5px 10px; gap: 6px; }
+  .hero-search { padding: 5px; padding-inline-start: 10px; gap: 6px; }
   .hero-search input { font-size: 0.86rem; }
   .hero-search .btn-primary { padding: 9px 14px; font-size: 0.84rem; }
+  .btn-primary, .btn-outline, .btn-navy, .btn-danger, .btn-sm { max-width: 100%; white-space: normal; text-align: center; }
   .hero-art {
     display: block;
     position: relative;

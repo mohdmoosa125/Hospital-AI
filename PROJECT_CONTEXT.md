@@ -7,7 +7,8 @@
 
 ## Architecture (Single Origin)
 - **Backend:** Python + FastAPI + Pydantic + SQLite (validated and seeded transactionally from local JSON at startup, then opened strictly read-only URI mode) + scikit-learn (`TfidfVectorizer` char n-gram `2–5`, `sublinear_tf=True`).
-- **Frontend:** Vanilla HTML/CSS/ES modules (`static/index.html`, `static/styles.css`, `static/i18n.js`, `static/app.js`, `static/aarogyam-hero.png`). Zero JS build step, strict CSP (`default-src 'self'; script-src 'self'; style-src 'self'`).
+- **Frontend:** Vanilla HTML/CSS/ES modules (`static/index.html`, `static/styles.css`, `static/i18n.js`, `static/locales/*.js` for 23 languages, `static/app.js`, `static/aarogyam-hero.png`). Zero JS build step, zero external translation APIs or CDN fonts, strict CSP (`default-src 'self'; script-src 'self'; style-src 'self'`).
+- **Localization (`static/i18n.js` + `static/locales/*.js`):** 459 canonical keys across `en` + all 22 Eighth Schedule languages (`ur`, `sd`, `ks` RTL), lazy ES module `import()`, `localStorage` saves locale code only (`aarogyam_lang`), validated with `node validate_i18n.mjs`. Hospital proper names, street addresses, doctor names, official PDF codes, URLs, and numeric ₹ figures remain verbatim for medical accuracy. Concise regional scheme summaries and secondary backend-generated EN/HI strings (`scope_note`, `questions_to_ask`, raw ranker criterion notes) await human clinical/linguistic review.
 - **Protected Admin View:** Standalone `static/admin.html` + `static/admin.js` (not linked from patient UI). Requires `ADMIN_USERNAME` and `ADMIN_PASSWORD` env vars (fail-closed `503` when unset, `401` when invalid). Zero patient logs or queries stored.
 
 ## Key Safeguards

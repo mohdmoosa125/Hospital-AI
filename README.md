@@ -36,10 +36,13 @@ Run automated checks:
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -v
 .\.venv\Scripts\python.exe evaluate_retrieval.py
+node validate_i18n.mjs
 ```
 
 Observed results (20 Dec 2026):
-- **Pytest suite:** `9 passed` (`test_health_and_counts`, `test_catalog_v2_integrity`, `test_estimator_ml_strategy_fixtures`, `test_estimator_v2_guards_and_validation`, `test_compare_and_explainable_ranking`, `test_guide_retrieval_and_safety`, `test_schemes_grouping`, `test_admin_auth_fail_closed_and_audit`, `test_index_and_security_headers`).
+- **Pytest suite:** `9 passed` (`test_health_and_counts`, `test_catalog_v2_integrity`, `test_estimator_ml_strategy_fixtures`, `test_estimator_v2_guards_and_validation`, `test_compare_and_explainable_ranking`, `test_guide_retrieval_and_safety`, `test_schemes_grouping`, `test_admin_auth_fail_closed_and_audit`, `test_index_and_security_headers` incl. serving all 23 `/static/locales/*.js` files).
+- **Localization validation (`node validate_i18n.mjs`):** **23 / 23** languages (`en` + all 22 Eighth Schedule languages), **459 / 459** canonical keys, **0** missing, **0** empty, **0** unexpected `sameAsEn` values (`100.0%` key coverage).
+- **Cross-script Unicode & runtime checks:** **0** stray script characters across all 23 locale files, **0** missing HTML/JS translation keys, **0** inline CSP violations, **26 / 26** ES module syntax checks passed, **27 / 27** live HTTP static assets returned `200`, and **0** runtime issues across 23 locales against live API enums.
 - **Held-out retrieval evaluation (`evaluate_retrieval.py`, 12 unseen EN/HI paraphrases, 6 safety/PII prompts):**
   - Fitted `TfidfVectorizer(analyzer='char_wb', ngram_range=(2,5), sublinear_tf=True)`: **8/12 (66.7%)** correct, **0.705** macro-F1 (present classes), **3** safe abstentions (`clarify`), **1** false match.
   - Exact keyword baseline: **2/12 (16.7%)** correct, **7** abstentions, **3** false matches.

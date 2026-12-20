@@ -258,3 +258,15 @@ def test_index_and_security_headers(client: TestClient):
     assert "Protected Evidence Audit" in ra.text
     assert client.get("/static/aarogyam-hero.png").status_code == 200
     assert client.get("/static/i18n.js").status_code == 200
+    assert "fallback-banner" not in r.text
+    assert 'data-t="nav_schemes"' in r.text
+
+    locale_codes = [
+        "en", "hi", "as", "bn", "brx", "doi", "gu", "kn", "ks", "kok",
+        "mai", "ml", "mni", "mr", "ne", "or", "pa", "sa", "sat", "sd",
+        "ta", "te", "ur",
+    ]
+    for code in locale_codes:
+        rl = client.get(f"/static/locales/{code}.js")
+        assert rl.status_code == 200, f"Locale {code} failed to load"
+        assert "export default" in rl.text
