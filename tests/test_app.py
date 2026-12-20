@@ -62,6 +62,7 @@ def test_mp_55_districts_and_zero_price_leakage(client: TestClient):
     assert body["resolved_district"] == "Indore"
     assert "IND-LAL-CBC" in body["cited_ids"]
     assert not any(cid.startswith("BPL-") or cid.startswith("RK-") for cid in body["cited_ids"])
+    assert not any("bhopal" in u.lower() or "rkhospital" in u.lower() for u in body["source_urls"])
 
     # Rewa CBC guide returns zero Bhopal prices
     rr = client.post("/api/guide", json={"query": "rewa me cbc ka khrcha", "locale": "en"})

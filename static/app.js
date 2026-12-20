@@ -1111,7 +1111,12 @@ function renderGuideResult(res) {
       if (c.type === "scheme") cardTitle = tScheme(c.id, "title", cardTitle);
       else if (c.type === "provider_scenario" || c.type === "city_scenario" || c.type === "listing_only") {
         const rec = priceById(c.id);
-        if (rec) cardTitle = procLabel(rec);
+        if (rec) {
+          cardTitle = procLabel(rec);
+          if (rec.provider_name && !cardTitle.includes(rec.provider_name)) {
+            cardTitle = `${cardTitle} — ${rec.provider_name}`;
+          }
+        }
       }
 
       const cardNote = c.type === "scheme" ? tScheme(c.id, "coverage", "") : state.locale === "en" ? c.note || "" : "";

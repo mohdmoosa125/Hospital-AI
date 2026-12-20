@@ -903,7 +903,8 @@ class GuideRetriever:
         card = next((c for c in cards if c["intent"] == top_intent and c["locale"] == eff_locale), None)
         base_text = card["approved_text"] if card else INTENT_LABELS[top_intent][eff_locale]
         cited_ids: list[str] = [card["card_id"]] if card else []
-        source_urls: list[str] = [card["source_url"]] if card else []
+        card_source_url = card["source_url"] if card else None
+        source_urls: list[str] = []
         evidence_cards: list[dict[str, Any]] = []
         target_tab = card.get("target_id") if card else None
         out_hospitals: list[str] = list(mentioned_hospitals)
@@ -1049,6 +1050,11 @@ class GuideRetriever:
                     "source_url": s["verification_url"], "note": s["next_step"],
                 })
             target_tab = "schemes"
+
+        if not source_urls and card_source_url and active_district.lower() == "bhopal":
+            source_urls = [card_source_url]
+        elif not source_urls and d_info and d_info.get("nic_url"):
+            source_urls = [d_info["nic_url"]]
 
         return {
             "action": "navigate",
