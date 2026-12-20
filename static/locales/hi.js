@@ -1,6 +1,18 @@
 /* Complete Hindi (हिन्दी) locale dictionary — pure Hindi, preserving official acronyms & URLs */
 export default {
   ui: {
+    report_sample: "काल्पनिक नमूना डाउनलोड करें",
+    report_title: "नमूना रक्त जाँच का सारांश",
+    report_file: "काल्पनिक CBC PDF · अधिकतम 4 पृष्ठ / 2 MB",
+    report_consent: "मैं केवल काल्पनिक नमूने के प्रसंस्करण की सहमति देता हूँ। मरीज़ की जानकारी नहीं है।",
+    report_run: "सारांश बनाएँ",
+    report_clear: "हटाएँ",
+    report_ai: "OpenRouter से शब्द चयन",
+    report_local: "स्थानीय डेमो · नियम आधारित उत्तर",
+    report_demo: "काल्पनिक · अपुष्ट",
+    report_review: "हर मान की मूल रिपोर्ट से डॉक्टर के साथ पुष्टि करें। यह निदान नहीं है।",
+    report_error: "Hb, WBC, RBC या प्लेटलेट के साथ पढ़ने योग्य नमूना CBC PDF दें। स्कैन के लिए स्थानीय OCR चाहिए।",
+    report_page: "पृष्ठ",
     page_title: "आरोग्यम | स्वास्थ्य सेवा मार्गदर्शक",
     skip_link: "मुख्य सामग्री पर जाएँ",
     pilot_bar: "भारत · स्वतंत्र जन-सूचना मंच",

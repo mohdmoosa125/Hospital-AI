@@ -688,6 +688,18 @@
         <strong data-t="bill_priv_title">Zero-retention privacy:</strong> <span data-t="bill_priv_body">Uploaded files and bill text are processed in memory only — never stored, logged or sent to external services.</span>
       </div>
 
+      <details class="panel mb-3">
+        <summary data-t="report_title">Sample blood count summary</summary>
+        <form id="report-form" class="mt-2">
+          <label class="field-label" for="report-file" data-t="report_file">Sample CBC PDF · up to 4 pages / 2 MB</label>
+          <a href="/static/sample-cbc.pdf" download data-t="report_sample">Download synthetic sample</a>
+          <input class="field" id="report-file" type="file" accept="application/pdf" required>
+          <p><label><input type="checkbox" required> <span data-t="report_consent">I consent to processing a synthetic sample only. No patient data.</span></label></p>
+          <button class="btn-primary btn-sm" data-t="report_run">Summarize</button>
+          <button type="reset" class="btn-outline btn-sm" data-t="report_clear">Clear</button>
+          <div role="status" id="report-output" class="mt-2"></div>
+        </form>
+      </details>
       <form class="panel mb-3" id="bill-form">
         <div class="row mb-2">
           <h3 data-t="bill_samples_title">Try a labelled synthetic sample bill</h3>

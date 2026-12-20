@@ -1250,7 +1250,7 @@ function renderEstimate() {
                   <td class="tabular"><strong>${esc(it.line_display)}</strong></td>
                   <td>
                     <span class="tag ${it.evidence.badge_key === "provider_tariff" ? "" : "tag-info"}">${esc(tBadge(it.evidence.badge_key, it.evidence.badge_label))}</span>
-                    <div class="note-sm mt-1">${esc(it.evidence.source_date_display || t("date_unavailable"))} · <a href="${safeUrl(it.evidence.source_url)}" target="_blank" rel="noopener noreferrer">${esc(t("source"))} ↗</a></div>
+                    <div class="note-sm mt-1">${it.evidence.confidence === "synthetic" ? esc(t("report_demo")) + " · " + esc(it.evidence.checked_on || "") + " · " : ""}${esc(it.evidence.source_date_display || t("date_unavailable"))} · <a href="${safeUrl(it.evidence.source_url)}" target="_blank" rel="noopener noreferrer">${esc(t("source"))} ↗</a></div>
                   </td>
                   <td><button type="button" class="link-btn" data-est-rem="${esc(it.procedure_id)}">${esc(t("remove"))}</button></td>
                 </tr>
@@ -1376,7 +1376,7 @@ function renderCompare(res) {
   const rows = [
     [t("cmp_row_fee"), allCols.map((c) =>
       c.price_options.length
-        ? c.price_options.map((p) => `<div class="tabular"><strong>${esc(fmtUnitCostDisplay(p.display_cost, p.unit))}</strong>${c.price_options.length > 1 ? `<div class="note-sm">${esc(procLabel(p))}</div>` : ""}</div>`).join("")
+        ? c.price_options.map((p) => `<div class="tabular"><strong>${esc(fmtUnitCostDisplay(p.display_cost, p.unit))}</strong>${p.confidence === "synthetic" ? `<div class="note-sm">${esc(t("report_demo"))} · ${esc(p.checked_on || "")}</div>` : ""}${c.price_options.length > 1 ? `<div class="note-sm">${esc(procLabel(p))}</div>` : ""}</div>`).join("")
         : `<span class="tag tag-warn">${esc(t("cmp_fee_unk"))}</span>`
     )],
     [t("cmp_row_status"), allCols.map((c) => c.evidence_group === "confirmed" ? `<span class="tag">${esc(t("cmp_conf_tag"))}</span>` : `<span class="tag tag-warn">${esc(t("cmp_ask_tag"))}</span>`)],
@@ -1661,7 +1661,8 @@ function renderGuideResult(res) {
     <div class="panel">
       <div class="notice ${cls}">
         <strong>${esc(heading)}</strong>
-        <p class="mt-1 mb-0">${esc(localizeGuideMessage(res))}</p>
+        <p class="mt-1 mb-0">${esc(localizeGuideMessage(res)).replaceAll("\n","<br>")}</p>
+          <small>${esc(t(res.mode === "openrouter" ? "report_ai" : "report_local"))}</small>
         ${res.action === "emergency" ? `<div class="mt-2"><a class="btn-danger btn-sm" href="tel:112">${esc(t("emerg_call"))}</a></div>` : ""}
       </div>
       ${corrHtml}
@@ -1681,7 +1682,8 @@ function renderGuideResult(res) {
       applyDistrictScope();
     }
     if (tab === "estimator" && svc === "XR_CHEST_PA" && dist === "Bhopal") {
-      state.estimatorLines = [{ procedure_id: "RK-OPD", qty: 1 }, { procedure_id: "RK-XR_CHEST_PA", qty: 1 }];
+      const xr = state.catalog.prices.provider_scenario.find(p => p.district === dist && p.service_key === svc);
+        state.estimatorLines = xr ? [{ procedure_id: xr.procedure_id, qty: 1 }] : [];
       runEstimate();
     } else if (tab === "compare" && state.chatContext.hospitals.length >= 2) {
       document.getElementById("cmp-h1").value = state.chatContext.hospitals[0];
@@ -2163,3 +2165,41 @@ async function init() {
 }
 
 init();
+
+const reportForm = document.getElementById("report-form");
+const reportOutput = document.getElementById("report-output");
+let reportRequest;
+reportForm.addEventListener("reset", () => {
+  reportRequest?.abort();
+  reportOutput.replaceChildren();
+});
+reportForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const file = document.getElementById("report-file").files[0];
+  const button = reportForm.querySelector(".btn-primary");
+  reportRequest = new AbortController();
+  button.disabled = true;
+  reportOutput.textContent = t("asst_searching");
+  try {
+    if (!file || file.size > 2097152) throw new Error();
+    const response = await fetch("/api/medical-documents/summarize?locale=" + state.locale, {
+      method: "POST", body: file, signal: reportRequest.signal,
+      headers: {"Content-Type":"application/pdf", "X-Sample-Consent":"yes"}
+    });
+    if (!response.ok) throw new Error();
+    const data = await response.json();
+    reportOutput.textContent = data.title + " · " + t(data.mode === "openrouter" ? "report_ai" : "report_local");
+    for (const row of data.rows) {
+      const item = document.createElement("p");
+      const value = document.createElement("strong");
+      value.textContent = row.term + " " + row.value;
+      item.append(value, " — " + row.meaning + " · " + t("report_page") + " " + row.page);
+      reportOutput.append(item);
+    }
+    reportOutput.append(t("report_review"));
+  } catch (error) {
+    if (error.name !== "AbortError") reportOutput.textContent = t("report_error");
+  } finally {
+    button.disabled = false;
+  }
+});

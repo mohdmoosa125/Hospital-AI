@@ -12,13 +12,28 @@
     "latitude": 23.2156,
     "longitude": 77.4304,
     "coordinate_status": "synthetic_demo",
-    "specialties": ["General Medicine", "Cardiology", "Ophthalmology", "Paediatrics"],
-    "facilities": ["OPD", "IPD", "Laboratory", "Digital X-ray"],
+    "specialties": [
+      "General Medicine",
+      "Cardiology",
+      "Ophthalmology",
+      "Paediatrics",
+      "Orthopaedics"
+    ],
+    "facilities": [
+      "OPD",
+      "IPD",
+      "Laboratory",
+      "Digital X-ray"
+    ],
     "official_website": "https://example.org/demo-bhopal",
     "source_url": "https://example.org/demo-bhopal",
     "verification_status": "synthetic_demo",
     "doctors": [
-      {"name": "Dr. A. Sample [SYNTHETIC]", "specialty": "Cardiology", "source_url": "https://example.org/demo-bhopal"}
+      {
+        "name": "Dr. A. Sample [SYNTHETIC]",
+        "specialty": "Cardiology",
+        "source_url": "https://example.org/demo-bhopal"
+      }
     ],
     "map_search": "https://www.google.com/maps/search/?api=1&query=Bhopal+Madhya+Pradesh"
   },
@@ -35,8 +50,18 @@
     "latitude": 23.2332,
     "longitude": 77.4343,
     "coordinate_status": "synthetic_demo",
-    "specialties": ["Radiology", "Pathology", "Internal Medicine"],
-    "facilities": ["OPD", "Laboratory", "Digital X-ray", "Ultrasound"],
+    "specialties": [
+      "Radiology",
+      "Pathology",
+      "Internal Medicine",
+      "Orthopaedics"
+    ],
+    "facilities": [
+      "OPD",
+      "Laboratory",
+      "Digital X-ray",
+      "Ultrasound"
+    ],
     "official_website": "https://example.org/demo-clinic",
     "source_url": "https://example.org/demo-clinic",
     "verification_status": "synthetic_demo",
@@ -56,12 +81,110 @@
     "latitude": 22.7533,
     "longitude": 75.8937,
     "coordinate_status": "synthetic_demo",
-    "specialties": ["Cardiology", "Orthopaedics", "Neurology"],
-    "facilities": ["OPD", "IPD", "Laboratory"],
+    "specialties": [
+      "Cardiology",
+      "Orthopaedics",
+      "Neurology"
+    ],
+    "facilities": [
+      "OPD",
+      "IPD",
+      "Laboratory"
+    ],
     "official_website": "https://example.org/demo-indore",
     "source_url": "https://example.org/demo-indore",
     "verification_status": "synthetic_demo",
     "doctors": null,
     "map_search": "https://www.google.com/maps/search/?api=1&query=Vijay+Nagar+Indore"
+  },
+  {
+    "hospital_id": "SYN-BPL-03",
+    "hospital_name": "Demo Kolar Hospital [SYNTHETIC]",
+    "category": "hospital",
+    "district": "Bhopal",
+    "city": "Bhopal",
+    "division": "Bhopal",
+    "state": "Madhya Pradesh",
+    "locality": "Kolar",
+    "address": "Sample Street, Kolar, Bhopal [SYNTHETIC]",
+    "latitude": 23.17,
+    "longitude": 77.42,
+    "coordinate_status": "synthetic_demo",
+    "specialties": [
+      "General Medicine",
+      "Cardiology",
+      "Ophthalmology",
+      "Paediatrics",
+      "Orthopaedics"
+    ],
+    "facilities": [
+      "OPD",
+      "IPD",
+      "Laboratory",
+      "Digital X-ray"
+    ],
+    "official_website": "https://example.org/BPL-03",
+    "source_url": "https://example.org/BPL-03",
+    "verification_status": "synthetic_demo",
+    "doctors": null,
+    "map_search": "https://www.google.com/maps/search/?api=1&query=Bhopal"
+  },
+  {
+    "hospital_id": "SYN-IND-02",
+    "hospital_name": "Demo Palasia Hospital [SYNTHETIC]",
+    "category": "hospital",
+    "district": "Indore",
+    "city": "Indore",
+    "division": "Indore",
+    "state": "Madhya Pradesh",
+    "locality": "Palasia",
+    "address": "Sample Street, Palasia, Indore [SYNTHETIC]",
+    "latitude": 22.72,
+    "longitude": 75.89,
+    "coordinate_status": "synthetic_demo",
+    "specialties": [
+      "Cardiology",
+      "Orthopaedics",
+      "Neurology"
+    ],
+    "facilities": [
+      "OPD",
+      "IPD",
+      "Laboratory"
+    ],
+    "official_website": "https://example.org/IND-02",
+    "source_url": "https://example.org/IND-02",
+    "verification_status": "synthetic_demo",
+    "doctors": null,
+    "map_search": "https://www.google.com/maps/search/?api=1&query=Indore"
+  },
+  {
+    "hospital_id": "SYN-IND-03",
+    "hospital_name": "Demo Rajendra Nagar Hospital [SYNTHETIC]",
+    "category": "hospital",
+    "district": "Indore",
+    "city": "Indore",
+    "division": "Indore",
+    "state": "Madhya Pradesh",
+    "locality": "Rajendra Nagar",
+    "address": "Sample Street, Rajendra Nagar, Indore [SYNTHETIC]",
+    "latitude": 22.67,
+    "longitude": 75.83,
+    "coordinate_status": "synthetic_demo",
+    "specialties": [
+      "Cardiology",
+      "Orthopaedics",
+      "Neurology"
+    ],
+    "facilities": [
+      "OPD",
+      "IPD",
+      "Laboratory"
+    ],
+    "official_website": "https://example.org/IND-03",
+    "source_url": "https://example.org/IND-03",
+    "verification_status": "synthetic_demo",
+    "doctors": null,
+    "map_search": "https://www.google.com/maps/search/?api=1&query=Indore"
   }
 ]

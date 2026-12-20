@@ -1,6 +1,18 @@
 /* Canonical English locale dictionary (pure English, source of truth for key validation) */
 export default {
   ui: {
+    report_sample: "Download synthetic sample",
+    report_title: "Sample blood count summary",
+    report_file: "Synthetic CBC PDF · up to 4 pages / 2 MB",
+    report_consent: "I consent to processing a synthetic sample only. No patient data.",
+    report_run: "Summarize",
+    report_clear: "Clear",
+    report_ai: "OpenRouter wording selection",
+    report_local: "Local demo · deterministic response",
+    report_demo: "Synthetic · unverified",
+    report_review: "Check every value against the original with a clinician. No diagnosis.",
+    report_error: "Use a readable sample CBC PDF with Hb, WBC, RBC or platelets. Scans need local OCR.",
+    report_page: "Page",
     page_title: "Aarogyam | Health Services Navigator",
     skip_link: "Skip to main content",
     pilot_bar: "India · Independent public-information platform",
