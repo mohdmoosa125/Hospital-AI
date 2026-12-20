@@ -147,6 +147,11 @@ class GuideRequest(BaseModel):
     query: str = Field(..., min_length=1, max_length=300)
     locale: Literal["en", "hi"] = "en"
     previous_intent: str | None = Field(default=None, max_length=40)
+    previous_district: str | None = Field(default=None, max_length=64)
+    previous_service: str | None = Field(default=None, max_length=64)
+    previous_specialty: str | None = Field(default=None, max_length=64)
+    previous_hospitals: list[str] = Field(default_factory=list, max_length=5)
+    distances_km: dict[str, float] = Field(default_factory=dict)
 
 
 # --- Public API routes ---
@@ -168,13 +173,25 @@ def get_catalog() -> dict[str, Any]:
     facilities = repo.get_facilities()
     doctors = repo.get_doctors()
     prices = repo.get_prices()
+    districts = repo.get_district_summaries()
 
     specialties = sorted({s for f in facilities for s in (f.get("specialties") or [])})
     localities = sorted({f["locality"] for f in facilities if f.get("locality")})
+    localities_by_district: dict[str, list[str]] = {}
+    for f in facilities:
+        if f.get("locality") and f.get("district"):
+            localities_by_district.setdefault(f["district"], [])
+            if f["locality"] not in localities_by_district[f["district"]]:
+                localities_by_district[f["district"]].append(f["locality"])
+    for d in localities_by_district:
+        localities_by_district[d].sort()
+    cities = sorted({f["city"] for f in facilities if f.get("city")})
     categories = sorted({f["category"] for f in facilities})
     services_map: dict[str, dict[str, Any]] = {}
     for p in prices:
-        if p["location"] != BHOPAL_LOCATION:
+        if p.get("use_scope") == "audit_only" or p.get("location", "").endswith("Delhi"):
+            continue
+        if p.get("district") is None and p["location"] != BHOPAL_LOCATION:
             continue
         sk = p["service_key"]
         if sk not in services_map:
@@ -188,6 +205,8 @@ def get_catalog() -> dict[str, Any]:
             services_map[sk]["scopes"].append(p["use_scope"])
 
     return {
+        "districts": districts,
+        "cities": cities,
         "facilities": facilities,
         "doctors": doctors,
         "prices": {
@@ -195,14 +214,24 @@ def get_catalog() -> dict[str, Any]:
             "city_scenario": [p for p in prices if p["use_scope"] == "city_scenario"],
             "listing_only": [p for p in prices if p["use_scope"] == "listing_only"],
             "reference_only": [p for p in prices if p["use_scope"] == "reference_only" and p["location"] == BHOPAL_LOCATION],
-            "out_of_city_reference": [p for p in prices if p["location"] != BHOPAL_LOCATION],
+            "out_of_city_reference": [p for p in prices if p["location"] != BHOPAL_LOCATION and p.get("district") is None],
             "audit_only_ids": [p["procedure_id"] for p in prices if p["use_scope"] == "audit_only"],
         },
         "services": sorted(services_map.values(), key=lambda x: x["service_key"]),
         "specialties": specialties,
         "localities": localities,
+        "localities_by_district": localities_by_district,
         "categories": categories,
         "source_metadata": repo.get_source_metadata(),
+    }
+
+
+@app.get("/api/districts")
+def get_districts() -> dict[str, Any]:
+    districts = repo.get_district_summaries()
+    return {
+        "count": len(districts),
+        "districts": districts,
     }
 
 
@@ -253,6 +282,11 @@ def guide(req: GuideRequest) -> dict[str, Any]:
         cleaned,
         locale=req.locale,
         previous_intent=req.previous_intent,
+        previous_district=req.previous_district,
+        previous_service=req.previous_service,
+        previous_specialty=req.previous_specialty,
+        previous_hospitals=req.previous_hospitals,
+        distances_km=req.distances_km,
         facilities=repo.get_facilities(),
         prices=repo.get_prices(),
         schemes=repo.get_schemes(),
@@ -408,6 +442,7 @@ def admin_audit(_user: str = Depends(require_admin)) -> dict[str, Any]:
         "unlinked_rates_count": len(unlinked_rows),
         "out_of_city_records": out_of_city,
         "rights_summary": rights_summary,
+        "districts_covered": len([d for d in repo.get_district_summaries() if d["facility_count"] > 0]),
         "retrieval_evaluation": retrieval_eval,
         "preference_flip_checks": pref_results,
         "source_links": {

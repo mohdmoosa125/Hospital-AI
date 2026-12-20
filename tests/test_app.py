@@ -29,30 +29,80 @@ def test_health_and_counts(client: TestClient):
     assert body["ready"] is True
     assert body["retrieval_ready"] is True
     counts = body["dataset_counts"]
-    assert counts["facilities"] == 15
+    assert counts["facilities"] == 83
     assert counts["doctors"] == 9
-    assert counts["prices"] == 67
+    assert counts["prices"] == 74
     assert counts["schemes"] == 5
-    assert counts["geocoded_facilities"] == 11
+    assert counts["geocoded_facilities"] == 16
+    assert counts["districts_covered"] == 55
+
+
+def test_mp_55_districts_and_zero_price_leakage(client: TestClient):
+    rd = client.get("/api/districts")
+    assert rd.status_code == 200
+    districts = rd.json()["districts"]
+    assert rd.json()["count"] == 55
+    assert all(d["facility_count"] >= 1 for d in districts)
+    names = {d["name"] for d in districts}
+    assert {"Bhopal", "Indore", "Jabalpur", "Gwalior", "Maihar", "Mauganj", "Pandhurna"}.issubset(names)
+
+    # Indore estimate MUST reject Bhopal prices
+    re = client.post(
+        "/api/estimate",
+        json={"lines": [{"procedure_id": "BPL-CBC", "qty": 1}], "location": "Indore, Madhya Pradesh"},
+    )
+    assert re.status_code == 200
+    assert re.json()["subtotal"] is None
+    assert re.json()["excluded_lines"][0]["reason_code"] == "location_mismatch"
+
+    # Indore CBC guide returns Indore listings only (never Bhopal!)
+    rg = client.post("/api/guide", json={"query": "indor me cbc tst ka khrcha ktna", "locale": "en"})
+    assert rg.status_code == 200
+    body = rg.json()
+    assert body["resolved_district"] == "Indore"
+    assert "IND-LAL-CBC" in body["cited_ids"]
+    assert not any(cid.startswith("BPL-") or cid.startswith("RK-") for cid in body["cited_ids"])
+
+    # Rewa CBC guide returns zero Bhopal prices
+    rr = client.post("/api/guide", json={"query": "rewa me cbc ka khrcha", "locale": "en"})
+    assert rr.status_code == 200
+    rbody = rr.json()
+    assert rbody["resolved_district"] == "Rewa"
+    assert not any(cid.startswith("BPL-") or cid.startswith("RK-") for cid in rbody["cited_ids"])
+
+    # Contextual Hindi follow-up comparing previous hospitals
+    rc = client.post(
+        "/api/guide",
+        json={
+            "query": "इन दोनों अस्पतालों में कौन सा सस्ता है?",
+            "locale": "hi",
+            "previous_hospitals": ["H12", "H06"],
+            "previous_service": "XR_CHEST_PA",
+            "previous_district": "Bhopal",
+        },
+    )
+    assert rc.status_code == 200
+    assert rc.json()["intent"] == "compare_providers"
+    assert "H12" in rc.json()["cited_ids"] and "H06" in rc.json()["cited_ids"]
 
 
 def test_catalog_v2_integrity(client: TestClient):
     r = client.get("/api/catalog")
     assert r.status_code == 200
     data = r.json()
-    assert len(data["facilities"]) == 15
+    assert len(data["facilities"]) == 83
     for f in data["facilities"]:
         assert f["map_search"].startswith("https://www.google.com/maps/search/?api=1&query=")
     h03 = next(f for f in data["facilities"] if f["hospital_id"] == "H03")
     assert "OpenStreetMap" in h03["attribution"]
 
-    # Three CBC network snapshots remain unlinked (null hospital_id) & listing_only
+    # CBC network snapshots remain unlinked (null hospital_id) & listing_only (3 Bhopal + 2 Indore + 1 Gwalior)
     cbc = data["prices"]["listing_only"]
-    assert len(cbc) == 3
+    assert len(cbc) == 6
     assert all(p["hospital_id"] is None and p["use_scope"] == "listing_only" for p in cbc)
     assert data["prices"]["audit_only_ids"] == ["BPL-1MG-PA"]
     assert len(data["prices"]["out_of_city_reference"]) == 2
-    assert len(data["prices"]["provider_scenario"]) == 11
+    assert len(data["prices"]["provider_scenario"]) == 15
     assert len(data["prices"]["city_scenario"]) == 24
     assert len(data["prices"]["reference_only"]) == 26
 
@@ -233,7 +283,10 @@ def test_admin_auth_fail_closed_and_audit(client: TestClient, monkeypatch: pytes
     audit = ra.json()
     assert len(audit["conflicting_snapshots"]) == 1
     assert audit["conflicting_snapshots"][0]["procedure_id"] == "BPL-1MG-PA"
-    assert {m["hospital_id"] for m in audit["missing_coordinates"]} == {"H09", "H10", "H12", "H13"}
+    missing_ids = {m["hospital_id"] for m in audit["missing_coordinates"]}
+    assert {"H09", "H10", "H12", "H13"}.issubset(missing_ids)
+    assert len(missing_ids) == 67
+    assert audit["districts_covered"] == 55
     assert audit["retrieval_evaluation"]["safety"]["misses"] == 0
     assert all(p["passed"] for p in audit["preference_flip_checks"])
 
@@ -241,7 +294,7 @@ def test_admin_auth_fail_closed_and_audit(client: TestClient, monkeypatch: pytes
     rexp = client.get("/api/admin/export", headers=_basic_header("auditor_test", "test-secret-pw-999"))
     assert rexp.status_code == 200
     assert rexp.json()["included_count"] == 0
-    assert rexp.json()["excluded_count"] == 67
+    assert rexp.json()["excluded_count"] == 74
 
 
 def test_index_and_security_headers(client: TestClient):
@@ -261,12 +314,10 @@ def test_index_and_security_headers(client: TestClient):
     assert "fallback-banner" not in r.text
     assert 'data-t="nav_schemes"' in r.text
 
-    locale_codes = [
-        "en", "hi", "as", "bn", "brx", "doi", "gu", "kn", "ks", "kok",
-        "mai", "ml", "mni", "mr", "ne", "or", "pa", "sa", "sat", "sd",
-        "ta", "te", "ur",
-    ]
-    for code in locale_codes:
+    # Only English and Hindi locales remain active
+    for code in ("en", "hi"):
         rl = client.get(f"/static/locales/{code}.js")
         assert rl.status_code == 200, f"Locale {code} failed to load"
         assert "export default" in rl.text
+    for removed in ("bn", "ta", "te", "ur", "mr", "sat"):
+        assert client.get(f"/static/locales/{removed}.js").status_code == 404

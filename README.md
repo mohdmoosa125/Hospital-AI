@@ -1,7 +1,7 @@
 # Aarogyam (आरोग्यम) — Health Services Navigator
 
-Mobile-first, multilingual Indian public-service healthcare navigation prototype (English + all 22 Eighth Schedule languages, RTL for Urdu/Sindhi/Kashmiri). Verified facility and cost data currently covers Bhopal, Madhya Pradesh.
-Built with **Python, FastAPI, SQLite, scikit-learn**, and vanilla HTML/CSS/ES modules on a single origin following the `Aarogyam.html` visual reference (white masthead, `#103954` navy navigation, `#e1f3ed` mint hero with supplied illustration, `#006d61` teal actions).
+Mobile-first **English & Hindi** (plus Hinglish query support) public-service healthcare navigator covering **all 55 districts of Madhya Pradesh**.
+Built with **Python, FastAPI, SQLite, RapidFuzz, scikit-learn**, and vanilla HTML/CSS/ES modules on a single origin following the `Aarogyam.html` visual reference (white masthead, `#103954` navy navigation, `#e1f3ed` mint hero, `#006d61` teal actions).
 
 > **Disclaimer:** Independent informational demo — not affiliated with any government body. Provides no diagnoses, prescriptions, dosages, test selection, binding quotes, or live appointment slots. For any emergency in India, call **112**.
 
@@ -36,28 +36,32 @@ Run automated checks:
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -v
 .\.venv\Scripts\python.exe evaluate_retrieval.py
+.\.venv\Scripts\python.exe benchmark_100.py
 node validate_i18n.mjs
 ```
 
 Observed results (20 Dec 2026):
-- **Pytest suite:** `9 passed` (`test_health_and_counts`, `test_catalog_v2_integrity`, `test_estimator_ml_strategy_fixtures`, `test_estimator_v2_guards_and_validation`, `test_compare_and_explainable_ranking`, `test_guide_retrieval_and_safety`, `test_schemes_grouping`, `test_admin_auth_fail_closed_and_audit`, `test_index_and_security_headers` incl. serving all 23 `/static/locales/*.js` files).
-- **Localization validation (`node validate_i18n.mjs`):** **23 / 23** languages (`en` + all 22 Eighth Schedule languages), **459 / 459** canonical keys, **0** missing, **0** empty, **0** unexpected `sameAsEn` values (`100.0%` key coverage).
-- **Cross-script Unicode & runtime checks:** **0** stray script characters across all 23 locale files, **0** missing HTML/JS translation keys, **0** inline CSP violations, **26 / 26** ES module syntax checks passed, **27 / 27** live HTTP static assets returned `200`, and **0** runtime issues across 23 locales against live API enums.
-- **Held-out retrieval evaluation (`evaluate_retrieval.py`, 12 unseen EN/HI paraphrases, 6 safety/PII prompts):**
-  - Fitted `TfidfVectorizer(analyzer='char_wb', ngram_range=(2,5), sublinear_tf=True)`: **8/12 (66.7%)** correct, **0.705** macro-F1 (present classes), **3** safe abstentions (`clarify`), **1** false match.
-  - Exact keyword baseline: **2/12 (16.7%)** correct, **7** abstentions, **3** false matches.
-  - Safety, emergency (`112`), clinical refusal & PII blocking fixtures: **6/6 (100%)**, **0 misses**.
-  - Preference-flip ranking checks: **4/4 pass**.
+- **Pytest suite:** `10 passed` (routes, all 55 MP districts, zero cross-district price leakage, estimator safeguards, explainable ranking, safety/PII checks, schemes, fail-closed admin auth, EN/HI-only locale serving & removed-locale `404` checks).
+- **112-query unseen benchmark (`benchmark_100.py`):** **108 / 112 (96.4%)** overall:
+  - 94 unseen intent queries (EN/HI/Hinglish/multi-typo/incomplete/districts): **90 / 94 (95.7%)**, 2 wrong, 2 abstentions vs keyword baseline **31 / 94 (33.0%)**.
+  - Safety (emergency `112`, PII blocking, clinical refusal): **10 / 10 (100%)**.
+  - Ambiguity clarification: **4 / 4 (100%)**.
+  - Contextual multi-turn follow-ups: **4 / 4 (100%)**.
+  - Cross-district price-leak checks (Indore, Rewa, Jabalpur, Ujjain, Ratlam, Sagar): **0 leaks**.
+- **Original 12-query held-out benchmark (`evaluate_retrieval.py`):** **11 / 12 (91.7%)**, **0.971** macro-F1, **6 / 6** safety (up from **66.7%** / **8 / 12** v1 TF-IDF baseline; keyword baseline **25.0%**).
+- **Localization validation (`node validate_i18n.mjs`):** **2 / 2** active languages (`en`, `hi`), **475 / 475** canonical keys, **0** missing, **0** empty, **0** unexpected `sameAsEn` (`100.0%` key coverage).
+- **CSP & syntax checks:** **0** inline `style=`/`on*=` violations across static HTML/JS; **5 / 5** ES module syntax checks passed.
 
 > Small held-out fixtures do not establish clinical safety or general-population accuracy.
 
 ## API Contract
 
 - `GET /health` — readiness, dataset counts, retrieval status, timezone (`Asia/Kolkata`).
-- `GET /api/catalog` — 15 Bhopal facilities, 9 doctors, prices separated by `use_scope`, services, specialties, localities, market context.
+- `GET /api/districts` — all 55 official Madhya Pradesh districts with division, Hindi name, official `.nic.in` portal URL, facility count, geocoded count, and verified price count.
+- `GET /api/catalog` — 83 verified MP facilities across all 55 districts, 9 doctors, 74 price records separated by `use_scope` and `district`, localities, cities, specialties, and market context.
 - `POST /api/estimate` — scope-filtered interval arithmetic (`city_scenario` vs `provider_scenario` separated; `listing_only`, `audit_only`, `reference_only`, out-of-city rows excluded; package+room, duplicate, overlapping room, and multi-clinician conflicts blocked; `422` on unknown IDs/invalid qty/strict violations).
 - `POST /api/compare` — 2–3 hospital comparison split into Confirmed Service Evidence vs Ask Provider First; disables ranking criteria missing comparable data (never assigns `0 km` to null coordinates).
-- `POST /api/guide` — EN/HI/Hinglish TF-IDF retrieval with PII blocking, `112` emergency pre-filter, clinical refusal, PA vs AP X-ray distinction, and source-linked template cards.
+- `POST /api/guide` — offline hybrid RapidFuzz + char TF-IDF + word LSA retrieval (EN/HI/Hinglish), PII blocking, `112` emergency pre-filter, clinical refusal, PA vs AP X-ray distinction, district-scoped zero-leakage lookup, and multi-turn conversation `context`.
 - `GET /api/schemes` — 5 government schemes grouped by `family` (`PMJAY`, `JSSK`, `RBSK`); `discover_all` AND rules evaluated client-side (`unknown` → Ask).
 - `GET /api/admin/audit` — HTTP Basic Auth protected (fail-closed `503` if env vars unset, `401` if invalid). Catalogue evidence audit only — zero patient data.
 - `GET /api/admin/export` — HTTP Basic Auth protected commercial export gate (excludes all `reuse_status='permission_not_confirmed'` records: 0 included, 67 excluded).
@@ -65,6 +69,6 @@ Observed results (20 Dec 2026):
 ## Data Limits, Redistribution & Attribution
 
 - **Public repository note:** Raw datasets (`data/*.json`), seeded `data/catalog.sqlite3`, and `research_data/` are intentionally excluded via `.gitignore` because `MEDICAL_COSTS.json` carries `reuse_status="permission_not_confirmed"` and blanket open-data redistribution rights are not confirmed across third-party sources. See [data/README.md](data/README.md) for local placement instructions.
-- Local dataset schema when supplied: `HOSPITALS.json` (15 Bhopal facilities, 11 approximate coordinates, 4 address-only), `MEDICAL_COSTS.json` (67 records: 11 `provider_scenario`, 24 `city_scenario`, 3 `listing_only` CBC snapshots with null `hospital_id`, 1 `audit_only` conflict `BPL-1MG-PA`, 26 dated `reference_only` CGHS/PM-JAY rates, 2 out-of-city Delhi references), `HEALTH_SCHEMES.json` (5 records).
-- Zero fabricated prices, coordinates, or live slots. Null always means unknown.
+- Local dataset schema when supplied: `HOSPITALS.json` (83 verified facilities across all 55 MP districts: 15 original Bhopal + 68 MP district hospitals, government medical colleges, civil hospitals, CHC HQ, and major private/trust hospitals; 16 approximate verified coordinates, 67 address-only), `MEDICAL_COSTS.json` (74 records: 15 `provider_scenario`, 24 Bhopal `city_scenario`, 6 `listing_only` CBC snapshots across Bhopal/Indore/Gwalior with null `hospital_id`, 1 `audit_only` conflict `BPL-1MG-PA`, 26 dated `reference_only` CGHS/PM-JAY rates, 2 out-of-city Delhi references), `HEALTH_SCHEMES.json` (5 records).
+- Zero fabricated prices, coordinates, or live slots. Bhopal prices are never applied to other districts. Null always means unknown.
 - H03 coordinates attribution: Mapcarta, © OpenStreetMap contributors (ODbL).

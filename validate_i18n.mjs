@@ -2,11 +2,7 @@ import fs from "fs";
 import path from "path";
 
 const LOCALES_DIR = path.resolve("static/locales");
-const CODES = [
-  "en", "hi", "as", "bn", "brx", "doi", "gu", "kn", "ks", "kok",
-  "mai", "ml", "mni", "mr", "ne", "or", "pa", "sa", "sat", "sd",
-  "ta", "te", "ur",
-];
+const CODES = ["en", "hi"];
 
 function flatten(obj, prefix = "", out = {}) {
   for (const [k, v] of Object.entries(obj)) {

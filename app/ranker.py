@@ -454,11 +454,18 @@ def compare_hospitals(
     for item in confirmed_ranked + ask_first_ranked:
         item.pop("facility", None)
 
-    # Separate city-wide context benchmark for service_key (NEVER assigned to any hospital!)
+    # Separate city-wide context benchmark for service_key — strictly scoped to compared districts (NEVER leak Bhopal ranges to other districts!)
+    compared_districts = {
+        (fac_map[hid].get("district") or "").lower()
+        for hid in unique_ids
+        if fac_map[hid].get("district")
+    }
     city_context = [
         {
             "procedure_id": p["procedure_id"],
             "procedure_name": p["procedure_name"],
+            "district": p.get("district"),
+            "location": p.get("location"),
             "display_cost": format_interval(
                 float(p["typical_cost"]) if p.get("typical_cost") is not None else p.get("minimum_cost"),
                 float(p["typical_cost"]) if p.get("typical_cost") is not None else p.get("maximum_cost"),
@@ -469,7 +476,10 @@ def compare_hospitals(
             "note": "City-wide single-publisher range (separate context — NOT attributed to any hospital above).",
         }
         for p in prices
-        if service_key and p.get("service_key") == service_key and p.get("use_scope") == "city_scenario"
+        if service_key
+        and p.get("service_key") == service_key
+        and p.get("use_scope") == "city_scenario"
+        and (not p.get("district") or p["district"].lower() in compared_districts)
     ]
 
     return {

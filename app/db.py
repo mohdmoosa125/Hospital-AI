@@ -9,6 +9,7 @@ from typing import Any
 from urllib.parse import urlparse
 
 from app.cards import APPROVED_CARDS
+from app.mp_districts import MP_DISTRICTS, infer_district_from_text
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
@@ -140,6 +141,9 @@ def seed_database(data_dir: Path = DATA_DIR, db_path: Path = DB_PATH) -> dict[st
                 hospital_id TEXT PRIMARY KEY,
                 hospital_name TEXT NOT NULL,
                 category TEXT NOT NULL,
+                district TEXT NOT NULL,
+                city TEXT,
+                division TEXT,
                 address TEXT NOT NULL,
                 locality TEXT,
                 latitude REAL,
@@ -169,6 +173,7 @@ def seed_database(data_dir: Path = DATA_DIR, db_path: Path = DB_PATH) -> dict[st
                 use_scope TEXT NOT NULL,
                 unit TEXT NOT NULL,
                 location TEXT NOT NULL,
+                district TEXT,
                 room_category TEXT,
                 minimum_cost REAL,
                 typical_cost REAL,
@@ -201,26 +206,35 @@ def seed_database(data_dir: Path = DATA_DIR, db_path: Path = DB_PATH) -> dict[st
             CREATE INDEX idx_price_hospital_id ON price(hospital_id);
             CREATE INDEX idx_price_category ON price(category);
             CREATE INDEX idx_price_use_scope ON price(use_scope);
+            CREATE INDEX idx_price_district ON price(district);
             CREATE INDEX idx_doctor_hospital_id ON doctor(hospital_id);
             CREATE INDEX idx_facility_category ON facility(category);
+            CREATE INDEX idx_facility_district ON facility(district);
+            CREATE INDEX idx_facility_city ON facility(city);
             """
         )
 
         doctor_count = 0
         for h in hospitals:
-            locality = _extract_locality(h.get("address"))
+            district = h.get("district") or infer_district_from_text(h.get("address")) or "Bhopal"
+            city = h.get("city") or district
+            division = h.get("division") or district
+            locality = h.get("locality") or _extract_locality(h.get("address"))
             conn.execute(
                 """
                 INSERT INTO facility (
-                    hospital_id, hospital_name, category, address, locality,
-                    latitude, longitude, coordinate_status, verification_status,
-                    map_search, payload
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    hospital_id, hospital_name, category, district, city, division,
+                    address, locality, latitude, longitude, coordinate_status,
+                    verification_status, map_search, payload
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     h["hospital_id"],
                     h["hospital_name"],
                     h["category"],
+                    district,
+                    city,
+                    division,
                     h["address"],
                     locality,
                     h.get("latitude"),
@@ -228,7 +242,7 @@ def seed_database(data_dir: Path = DATA_DIR, db_path: Path = DB_PATH) -> dict[st
                     h.get("coordinate_status"),
                     h.get("verification_status"),
                     h.get("map_search"),
-                    json.dumps(h, ensure_ascii=False),
+                    json.dumps({**h, "district": district, "city": city, "division": division, "locality": locality}, ensure_ascii=False),
                 ),
             )
             for idx, doc in enumerate(h.get("doctors") or [], start=1):
@@ -243,14 +257,15 @@ def seed_database(data_dir: Path = DATA_DIR, db_path: Path = DB_PATH) -> dict[st
                 doctor_count += 1
 
         for c in costs:
+            c_district = c.get("district") or infer_district_from_text(c.get("location"))
             conn.execute(
                 """
                 INSERT INTO price (
                     procedure_id, service_key, procedure_name, category, hospital_id,
-                    pricing_type, use_scope, unit, location, room_category,
+                    pricing_type, use_scope, unit, location, district, room_category,
                     minimum_cost, typical_cost, maximum_cost, source_url, source_date,
                     verification_status, reuse_status, payload
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     c["procedure_id"],
@@ -262,6 +277,7 @@ def seed_database(data_dir: Path = DATA_DIR, db_path: Path = DB_PATH) -> dict[st
                     c["use_scope"],
                     c["unit"],
                     c["location"],
+                    c_district,
                     c.get("room_category"),
                     c.get("minimum_cost"),
                     c.get("typical_cost"),
@@ -270,7 +286,7 @@ def seed_database(data_dir: Path = DATA_DIR, db_path: Path = DB_PATH) -> dict[st
                     c.get("source_date"),
                     c.get("verification_status"),
                     c.get("reuse_status"),
-                    json.dumps(c, ensure_ascii=False),
+                    json.dumps({**c, "district": c_district}, ensure_ascii=False),
                 ),
             )
 
@@ -348,6 +364,9 @@ class CatalogRepository:
                 "geocoded_facilities": conn.execute(
                     "SELECT COUNT(*) FROM facility WHERE latitude IS NOT NULL AND longitude IS NOT NULL"
                 ).fetchone()[0],
+                "districts_covered": conn.execute(
+                    "SELECT COUNT(DISTINCT district) FROM facility"
+                ).fetchone()[0],
             }
         finally:
             conn.close()
@@ -356,16 +375,65 @@ class CatalogRepository:
         conn = self._conn()
         try:
             rows = conn.execute(
-                "SELECT hospital_id, locality, payload FROM facility ORDER BY hospital_id"
+                "SELECT hospital_id, district, city, division, locality, payload FROM facility ORDER BY district, hospital_id"
             ).fetchall()
             result: list[dict[str, Any]] = []
             for r in rows:
                 item = json.loads(r["payload"])
+                item["district"] = r["district"]
+                item["city"] = r["city"]
+                item["division"] = r["division"]
                 item["locality"] = r["locality"]
                 if item["hospital_id"] == "H03":
                     item["attribution"] = "© OpenStreetMap contributors (ODbL) via Mapcarta"
                 result.append(item)
             return result
+        finally:
+            conn.close()
+
+    def get_district_summaries(self) -> list[dict[str, Any]]:
+        conn = self._conn()
+        try:
+            fac_rows = conn.execute(
+                """
+                SELECT district,
+                       COUNT(*) AS facility_count,
+                       SUM(CASE WHEN latitude IS NOT NULL AND longitude IS NOT NULL THEN 1 ELSE 0 END) AS geocoded_count
+                FROM facility
+                GROUP BY district
+                """
+            ).fetchall()
+            price_rows = conn.execute(
+                """
+                SELECT district,
+                       COUNT(*) AS price_count,
+                       SUM(CASE WHEN use_scope IN ('provider_scenario', 'city_scenario') THEN 1 ELSE 0 END) AS estimable_count
+                FROM price
+                WHERE district IS NOT NULL AND use_scope != 'audit_only'
+                GROUP BY district
+                """
+            ).fetchall()
+            fmap = {r["district"]: dict(r) for r in fac_rows}
+            pmap = {r["district"]: dict(r) for r in price_rows}
+            out: list[dict[str, Any]] = []
+            for d in MP_DISTRICTS:
+                name = d["name"]
+                fi = fmap.get(name, {})
+                pi = pmap.get(name, {})
+                out.append({
+                    "district_id": d["district_id"],
+                    "name": name,
+                    "name_hi": d["name_hi"],
+                    "division": d["division"],
+                    "division_hi": d["division_hi"],
+                    "location_label": d["location_label"],
+                    "nic_url": d["nic_url"],
+                    "facility_count": int(fi.get("facility_count") or 0),
+                    "geocoded_count": int(fi.get("geocoded_count") or 0),
+                    "price_count": int(pi.get("price_count") or 0),
+                    "estimable_count": int(pi.get("estimable_count") or 0),
+                })
+            return out
         finally:
             conn.close()
 
@@ -414,7 +482,7 @@ class CatalogRepository:
 
     def get_source_metadata(self) -> dict[str, Any]:
         return {
-            "city_scope": "Bhopal, Madhya Pradesh",
+            "city_scope": "All 55 Districts of Madhya Pradesh (verified tariffs primarily in Bhopal; select listings in Indore & Gwalior)",
             "checked_on": "2026-12-20",
             "timezone": "Asia/Kolkata",
             "data_disclaimer": (

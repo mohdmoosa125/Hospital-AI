@@ -43,45 +43,12 @@
   --radius-sm: 8px;
   --shadow: 0 4px 14px rgba(20, 61, 86, 0.04);
   --shadow-hover: 0 7px 20px rgba(16, 70, 59, 0.09);
-  --font: "Open Sans", "Inter", "Segoe UI", "Nirmala UI", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Gujarati", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Gurmukhi", "Noto Sans Oriya", "Noto Sans Ol Chiki", "Noto Nastaliq Urdu", system-ui, -apple-system, Arial, sans-serif;
+  --font: "Open Sans", "Inter", "Segoe UI", "Nirmala UI", "Noto Sans Devanagari", system-ui, -apple-system, Arial, sans-serif;
 }
 
-/* Regional system font stacks & shaping-friendly line heights (CSP-safe, zero external CDNs) */
-:lang(hi), :lang(mr), :lang(ne), :lang(mai), :lang(doi), :lang(kok), :lang(sa), :lang(brx) {
+/* Hindi (Devanagari) system font stack (CSP-safe, zero external CDNs) */
+:lang(hi) {
   --font: "Nirmala UI", "Noto Sans Devanagari", "Kohinoor Devanagari", "Mangal", system-ui, sans-serif;
-}
-:lang(bn), :lang(as) {
-  --font: "Nirmala UI", "Noto Sans Bengali", "Vrinda", system-ui, sans-serif;
-}
-:lang(mni) {
-  --font: "Nirmala UI", "Noto Sans Meetei Mayek", "Noto Sans Bengali", system-ui, sans-serif;
-}
-:lang(gu) {
-  --font: "Nirmala UI", "Noto Sans Gujarati", "Shruti", system-ui, sans-serif;
-}
-:lang(pa) {
-  --font: "Nirmala UI", "Noto Sans Gurmukhi", "Raavi", system-ui, sans-serif;
-}
-:lang(or) {
-  --font: "Nirmala UI", "Noto Sans Oriya", "Kalinga", system-ui, sans-serif;
-}
-:lang(ta) {
-  --font: "Nirmala UI", "Noto Sans Tamil", "Latha", system-ui, sans-serif;
-}
-:lang(te) {
-  --font: "Nirmala UI", "Noto Sans Telugu", "Gautami", system-ui, sans-serif;
-}
-:lang(kn) {
-  --font: "Nirmala UI", "Noto Sans Kannada", "Tunga", system-ui, sans-serif;
-}
-:lang(ml) {
-  --font: "Nirmala UI", "Noto Sans Malayalam", "Kartika", system-ui, sans-serif;
-}
-:lang(sat) {
-  --font: "Nirmala UI", "Noto Sans Ol Chiki", "Segoe UI", system-ui, sans-serif;
-}
-:lang(ur), :lang(ks), :lang(sd) {
-  --font: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Noto Naskh Arabic", "Segoe UI", "Tahoma", "Arial", sans-serif;
 }
 
 /* Accessible font-size controls (CSP-safe class toggles) */
@@ -105,21 +72,19 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Preserve script ligatures & vertical breathing room for Indic and Nastaliq scripts */
-html:not([lang="en"]) body { line-height: 1.68; }
-html:is([lang="ur"], [lang="ks"], [lang="sd"]) body { line-height: 1.85; }
-html:not([lang="en"]) .brand,
-html:not([lang="en"]) .hero h1,
-html:not([lang="en"]) .panel h2,
-html:not([lang="en"]) .section-head h2,
-html:not([lang="en"]) .total-amount {
+/* Preserve Devanagari ligatures & line height */
+html:lang(hi) body { line-height: 1.65; }
+html:lang(hi) .brand,
+html:lang(hi) .hero h1,
+html:lang(hi) .panel h2,
+html:lang(hi) .section-head h2,
+html:lang(hi) .total-amount {
   letter-spacing: normal;
 }
-html:not([lang="en"]) .kicker {
+html:lang(hi) .kicker {
   letter-spacing: 0.02em;
   text-transform: none;
 }
-[dir="rtl"] .rtl-flip { display: inline-block; transform: scaleX(-1); }
 
 button, select, input, textarea, a {
   font: inherit;

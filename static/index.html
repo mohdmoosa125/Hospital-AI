@@ -99,8 +99,8 @@
             <div class="wrap-row mt-2">
               <a class="btn-outline btn-sm" href="https://beneficiary.nha.gov.in/" target="_blank" rel="noopener noreferrer"><span data-t="cov_nha">NHA Beneficiary Portal</span> ↗</a>
               <a class="btn-outline btn-sm" href="https://facility.abdm.gov.in/" target="_blank" rel="noopener noreferrer"><span data-t="cov_abdm">ABDM Facility Registry</span> ↗</a>
-              <a class="btn-outline btn-sm" href="https://www.mha.gov.in/emergency-response-support-system-erss" target="_blank" rel="noopener noreferrer"><span data-t="emergency">Emergency 112</span> ↗</a>
-              <button type="button" class="btn-primary btn-sm" id="switch-bhopal-btn" data-t="cov_switch">Switch back to Bhopal</button>
+              <a class="btn-outline btn-sm" id="cov-nic-link" href="https://mp.gov.in/" target="_blank" rel="noopener noreferrer"><span data-t="dist_nic_link">Official district portal</span> ↗</a>
+              <button type="button" class="btn-primary btn-sm" id="switch-bhopal-btn" data-t="cov_switch">Switch to Bhopal</button>
             </div>
           </div>
         </div>
@@ -435,12 +435,12 @@
         <div class="panel mb-3">
           <div class="form-grid">
             <div class="col-span-2">
-              <label class="field-label" for="hosp-search" data-t="lbl_hosp_search">Search hospital, doctor, locality or service</label>
-              <input type="text" id="hosp-search" class="field" data-t-ph="ph_hosp_search" placeholder="e.g., Ophthalmology, Indrapuri, Digital X-ray, Dr. Raza">
+              <label class="field-label" for="hosp-search" data-t="lbl_hosp_search">Search hospital, doctor, district, locality or service</label>
+              <input type="text" id="hosp-search" class="field" data-t-ph="ph_hosp_search" placeholder="e.g., Ophthalmology, Indore, MY Hospital, Indrapuri, Dr. Raza">
             </div>
             <div>
-              <label class="field-label" for="hosp-locality" data-t="lbl_locality">Locality</label>
-              <select id="hosp-locality" class="field"><option value="" data-t="opt_all_areas">All Bhopal areas</option></select>
+              <label class="field-label" for="hosp-district" data-t="lbl_district">District</label>
+              <select id="hosp-district" class="field"><option value="" data-t="opt_all_districts">All 55 MP districts</option></select>
             </div>
             <div>
               <label class="field-label" for="hosp-specialty" data-t="lbl_specialty">Specialty</label>
@@ -450,8 +450,28 @@
 
           <details class="disclosure mt-2">
             <summary data-t="sum_hosp_more">Facility type &amp; approximate distance</summary>
-            <div class="disclosure-body wrap-row">
-              <select id="hosp-category" class="field field-max-sm" data-t-aria="lbl_category" aria-label="Category"><option value="" data-t="opt_all_types">All types</option></select>
+            <div class="disclosure-body form-grid">
+              <div>
+                <label class="field-label" for="hosp-city" data-t="lbl_city">City</label>
+                <select id="hosp-city" class="field"><option value="" data-t="opt_all_cities">All cities</option></select>
+              </div>
+              <div>
+                <label class="field-label" for="hosp-locality" data-t="lbl_locality">Locality</label>
+                <select id="hosp-locality" class="field"><option value="" data-t="opt_all_areas">All localities</option></select>
+              </div>
+              <div>
+                <label class="field-label" for="hosp-category" data-t="lbl_category">Category</label>
+                <select id="hosp-category" class="field"><option value="" data-t="opt_all_types">All types</option></select>
+              </div>
+              <div>
+                <label class="field-label" for="hosp-sort" data-t="lbl_sort">Sort by</label>
+                <select id="hosp-sort" class="field">
+                  <option value="name" data-t="opt_sort_name">District &amp; name</option>
+                  <option value="distance" data-t="opt_sort_dist">Nearest verified distance</option>
+                </select>
+              </div>
+            </div>
+            <div class="wrap-row mt-2">
               <button type="button" class="btn-outline btn-sm" id="hosp-gps-btn" data-t="btn_use_gps">Use my location (verified coordinates only)</button>
               <button type="button" class="btn-outline btn-sm" id="hosp-reset-btn" data-t="clear_filters">Clear filters</button>
               <span id="hosp-gps-status" class="note-sm"></span>
@@ -492,11 +512,15 @@
           <button type="submit" class="btn-primary" data-t="btn_ask">Ask</button>
         </form>
         <div class="chips">
-          <button type="button" class="chip" data-asst-chip="1" data-asst-q-en="Chest PA X-ray cost in Bhopal" data-asst-q-hi="भोपाल में छाती के PA एक्स-रे का खर्च कितना है?" data-t="asst_chip_1">Chest PA X-ray cost in Bhopal</button>
-          <button type="button" class="chip" data-asst-chip="2" data-asst-q-en="Compare R.K. Hospital and Bhopal Multispeciality for chest X-ray PA" data-asst-q-hi="Compare R.K. Hospital and Bhopal Multispeciality for chest X-ray PA" data-t="asst_chip_2">Compare R.K. Hospital and Bhopal Multispeciality for chest X-ray PA</button>
-          <button type="button" class="chip" data-asst-chip="3" data-asst-q-en="CBC test cost in Bhopal" data-asst-q-hi="CBC test cost in Bhopal" data-t="asst_chip_3">CBC test cost in Bhopal</button>
-          <button type="button" class="chip" data-asst-chip="4" data-asst-q-en="aankh ke doctor ophthalmology department" data-asst-q-hi="aankh ke doctor ophthalmology department" data-t="asst_chip_4">Ophthalmology eye specialist</button>
-          <button type="button" class="chip" data-asst-chip="5" data-asst-q-en="Ayushman Bharat 70+ scheme" data-asst-q-hi="आयुष्मान भारत 70+ योजना की जानकारी" data-t="asst_chip_5">Ayushman Bharat 70+ scheme</button>
+          <button type="button" class="chip" data-asst-chip="1" data-asst-q-en="bhopl me sbse ssta hosptl konsa h" data-asst-q-hi="भोपाल में सबसे सस्ता अस्पताल कौन सा है" data-t="asst_chip_1">Cheapest hospital in Bhopal</button>
+          <button type="button" class="chip" data-asst-chip="2" data-asst-q-en="indor me cbc tst ka khrcha ktna" data-asst-q-hi="इंदौर में CBC जाँच का खर्च कितना है" data-t="asst_chip_2">Indore CBC test cost</button>
+          <button type="button" class="chip" data-asst-chip="3" data-asst-q-en="ayusman card se ilaj hoga kya" data-asst-q-hi="आयुष्मान कार्ड से इलाज होगा क्या" data-t="asst_chip_3">Ayushman card treatment</button>
+          <button type="button" class="chip" data-asst-chip="4" data-asst-q-en="mere pas ka hart hospitl btao" data-asst-q-hi="मेरे पास हृदय अस्पताल बताओ" data-t="asst_chip_4">Heart hospital near me</button>
+          <button type="button" class="chip" data-asst-chip="5" data-asst-q-en="Compare R.K. Hospital and Bhopal Multispeciality for chest X-ray PA" data-asst-q-hi="आर.के. हॉस्पिटल और भोपाल मल्टीस्पेशलिटी की तुलना करें" data-t="asst_chip_5">Compare R.K. and Bhopal Multispeciality</button>
+        </div>
+        <div id="asst-ctx-bar" class="wrap-row mt-2 hidden">
+          <span class="tag tag-info" id="asst-ctx-label"></span>
+          <button type="button" class="link-btn" id="asst-clear-ctx-btn" data-t="asst_clear_ctx">New topic</button>
         </div>
       </div>
 

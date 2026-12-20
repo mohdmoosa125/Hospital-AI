@@ -1,56 +1,20 @@
-/* Aarogyam — Modular Multilingual Locale Registry & Dynamic Loader
-   Supports English + all 22 Eighth Schedule Indian languages (23 total).
-   Adding a new language:
-   1. Create static/locales/<code>.js matching the key structure of static/locales/en.js.
-   2. Add an entry to LANGUAGES below (add to RTL_LOCALES if right-to-left).
-   3. Add regional search aliases in SEARCH_ALIASES if helpful.
-   4. Run: node validate_i18n.mjs to verify 100% key coverage.
-   Note: Locale code ONLY is saved in localStorage. Zero patient data is sent to external translators. */
-
-export const RTL_LOCALES = new Set(["ur", "ks", "sd"]);
+/* Aarogyam — English & Hindi Locale Registry & Dynamic Loader
+   Supports English (en) and Hindi (hi) with Hinglish search aliases.
+   Only the UI locale code is stored in localStorage ('aarogyam_lang'). */
 
 const STORAGE_KEY = "aarogyam_lang";
 
 export const LANGUAGES = [
-  { code: "en", name: "English", rtl: false },
-  { code: "hi", name: "हिन्दी", rtl: false },
-  { code: "as", name: "অসমীয়া", rtl: false },
-  { code: "bn", name: "বাংলা", rtl: false },
-  { code: "brx", name: "बड़ो · Bodo", rtl: false },
-  { code: "doi", name: "डोगरी", rtl: false },
-  { code: "gu", name: "ગુજરાતી", rtl: false },
-  { code: "kn", name: "ಕನ್ನಡ", rtl: false },
-  { code: "ks", name: "کٲشُر", rtl: true },
-  { code: "kok", name: "कोंकणी", rtl: false },
-  { code: "mai", name: "मैथिली", rtl: false },
-  { code: "ml", name: "മലയാളം", rtl: false },
-  { code: "mni", name: "মৈতৈলোন্ · Manipuri", rtl: false },
-  { code: "mr", name: "मराठी", rtl: false },
-  { code: "ne", name: "नेपाली", rtl: false },
-  { code: "or", name: "ଓଡ଼ିଆ", rtl: false },
-  { code: "pa", name: "ਪੰਜਾਬੀ", rtl: false },
-  { code: "sa", name: "संस्कृतम्", rtl: false },
-  { code: "sat", name: "ᱥᱟᱱᱛᱟᱲᱤ · Santali", rtl: false },
-  { code: "sd", name: "سنڌي", rtl: true },
-  { code: "ta", name: "தமிழ்", rtl: false },
-  { code: "te", name: "తెలుగు", rtl: false },
-  { code: "ur", name: "اردو", rtl: true },
+  { code: "en", name: "English" },
+  { code: "hi", name: "हिन्दी" },
 ];
 
-export const CITIES = [
-  { id: "bhopal", labelKey: "ui.city_bhopal", supported: true, state: "MP" },
-  { id: "indore", labelKey: "ui.city_indore", supported: false, state: "MP" },
-  { id: "jabalpur", labelKey: "ui.city_jabalpur", supported: false, state: "MP" },
-  { id: "jaipur", labelKey: "ui.city_jaipur", supported: false, state: "OTHER" },
-  { id: "lucknow", labelKey: "ui.city_lucknow", supported: false, state: "OTHER" },
-  { id: "nagpur", labelKey: "ui.city_nagpur", supported: false, state: "OTHER" },
-  { id: "other", labelKey: "ui.city_other", supported: false, state: "OTHER" },
-];
-
-// Regional-script & Hinglish aliases mapped to canonical catalogue terms (client-side only)
+// Client-side Hindi & Hinglish aliases mapped to canonical catalogue search terms
 export const SEARCH_ALIASES = {
-  // Hindi / Devanagari family (hi, mr, ne, mai, doi, kok, sa, brx)
+  // Hindi (Devanagari)
   "सीबीसी": "cbc",
+  "खून जांच": "cbc",
+  "खून की जांच": "cbc",
   "ईसीजी": "ecg",
   "एचबीए1सी": "hba1c",
   "शुगर": "glucose",
@@ -67,13 +31,11 @@ export const SEARCH_ALIASES = {
   "आँख": "ophthalmology",
   "आंख": "ophthalmology",
   "नेत्र": "ophthalmology",
-  "डोळे": "ophthalmology",
   "हृदय": "cardiology",
   "दिल": "cardiology",
   "हड्डी": "orthopaedics",
-  "हाडे": "orthopaedics",
   "बच्चे": "paediatrics",
-  "बाल": "paediatrics",
+  "शिशु": "paediatrics",
   "महिला": "gynaecology",
   "स्त्री": "gynaecology",
   "त्वचा": "dermatology",
@@ -81,92 +43,51 @@ export const SEARCH_ALIASES = {
   "हर्निया": "hernia",
   "पित्ताशय": "gallbladder",
   "मोतियाबिंद": "cataract",
-  "मोतीबिंदू": "cataract",
   "प्रसव": "delivery",
   "कमरा": "room",
   "बेड": "room",
   "आईसीयू": "icu",
   "ओपीडी": "opd",
   "आयुष्मान": "pm-jay",
-  "भोपाल": "bhopal",
-  "रुग्णालय": "hospital",
   "अस्पताल": "hospital",
-  "चिकित्सालय": "hospital",
+  "भोपाल": "bhopal",
   "इंदौर": "indore",
+  "इन्दौर": "indore",
+  "जबलपुर": "jabalpur",
+  "ग्वालियर": "gwalior",
+  "उज्जैन": "ujjain",
+  "सागर": "sagar",
+  "रीवा": "rewa",
+  "सतना": "satna",
+  "रतलाम": "ratlam",
+  "देवास": "dewas",
+  "शहडोल": "shahdol",
   "इन्द्रपुरी": "indrapuri",
-  // Bengali / Assamese / Manipuri
-  "হাসপাতাল": "hospital",
-  "চিকিৎসালয়": "hospital",
-  "এক্স-রে": "x-ray",
-  "চোখ": "ophthalmology",
-  "চকু": "ophthalmology",
-  "হৃদযন্ত্র": "cardiology",
-  "আল্ট্রাসাউন্ড": "ultrasound",
-  "আয়ুষ্মান": "pm-jay",
-  "হোস্পিতাল": "hospital",
-  "মীত": "ophthalmology",
-  // Gujarati
-  "હોસ્પિટલ": "hospital",
-  "આંખ": "ophthalmology",
-  "એક્સ-રે": "x-ray",
-  "હૃદય": "cardiology",
-  "આયુષ્માન": "pm-jay",
-  // Gurmukhi / Punjabi
-  "ਹਸਪਤਾਲ": "hospital",
-  "ਅੱਖ": "ophthalmology",
-  "ਐਕਸ-ਰੇ": "x-ray",
-  "ਦਿਲ": "cardiology",
-  "ਆਯੁਸ਼ਮਾਨ": "pm-jay",
-  // Odia
-  "ଡାକ୍ତରଖାନା": "hospital",
-  "ଆଖି": "ophthalmology",
-  "ଏକ୍ସ-ରେ": "x-ray",
-  "ହୃଦୟ": "cardiology",
-  // Tamil
-  "மருத்துவமனை": "hospital",
-  "கண்": "ophthalmology",
-  "எக்ஸ்-ரே": "x-ray",
-  "இதயம்": "cardiology",
-  "ஆயுஷ்மான்": "pm-jay",
-  // Telugu
-  "ఆసుపత్రి": "hospital",
-  "కన్ను": "ophthalmology",
-  "ఎక్స్-రే": "x-ray",
-  "గుండె": "cardiology",
-  "ఆయుష్మాన్": "pm-jay",
-  // Kannada
-  "ಆಸ್ಪತ್ರೆ": "hospital",
-  "ಕಣ್ಣು": "ophthalmology",
-  "ಎಕ್ಸ್-ರೇ": "x-ray",
-  "ಹೃದಯ": "cardiology",
-  // Malayalam
-  "ആശുപത്രി": "hospital",
-  "കണ്ണ്": "ophthalmology",
-  "എക്സ്-റേ": "x-ray",
-  "ഹൃദയം": "cardiology",
-  // Santali (Ol Chiki)
-  "ᱦᱟᱥᱯᱟᱛᱟᱞ": "hospital",
-  "ᱢᱮᱫ": "ophthalmology",
-  "ᱮᱠᱥ-ᱨᱮ": "x-ray",
-  // Urdu / Sindhi / Kashmiri (RTL)
-  "ہسپتال": "hospital",
-  "اسپتال": "hospital",
-  "آنکھ": "ophthalmology",
-  "اکھ": "ophthalmology",
-  "ایکس رے": "x-ray",
-  "سی بی سی": "cbc",
-  "ای سی جی": "ecg",
-  "الٹراساؤنڈ": "ultrasound",
-  "دل": "cardiology",
-  "آیوشمان": "pm-jay",
-  // Hinglish
+  // Hinglish / common misspellings
   "aankh": "ophthalmology",
+  "ankh": "ophthalmology",
   "haddi": "orthopaedics",
   "dil": "cardiology",
+  "hart": "cardiology",
+  "hert": "cardiology",
   "bukhar": "medicine",
   "jaanch": "test",
+  "janch": "test",
+  "tst": "test",
   "dawai": "medicine",
   "sarkari": "government",
+  "hosptl": "hospital",
+  "hsptl": "hospital",
+  "hospitl": "hospital",
+  "bhopl": "bhopal",
+  "indor": "indore",
+  "gwalyor": "gwalior",
+  "jblpur": "jabalpur",
+  "ujjn": "ujjain",
+  "ayusman": "pm-jay",
+  "motiabind": "cataract",
+  "motiabnd": "cataract",
+  "suger": "glucose",
 };
 
 const _cache = new Map();
@@ -186,7 +107,7 @@ export function getSavedLocale() {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved && isValidLocale(saved)) return saved;
   } catch {
-    // ignore storage errors (e.g., restricted browser context)
+    // ignore restricted storage
   }
   return "en";
 }
@@ -195,7 +116,7 @@ function saveLocale(code) {
   try {
     localStorage.setItem(STORAGE_KEY, code);
   } catch {
-    // ignore storage errors
+    // ignore restricted storage
   }
 }
 
