@@ -28,3 +28,5 @@ Prepared using the installed BMAD Product Manager guidance and Method PRD templa
 ### Voice entry from Home
 
 Home provides a microphone in search and a Voice Assistant button that expands the inline conversation. Spoken replies and transcripts appear on Home. The Assistant tab offers a microphone inside its question field. Verify mobile header overflow and both voice entry points in qa/voice.py.
+
+Hospital results display expandable names and service-specific prices. Selecting a result sets the hospital for the next voice or text question. Missing provider fees stay unknown. The page-wide synthetic notice remains visible.

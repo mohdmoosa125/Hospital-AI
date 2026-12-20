@@ -1600,6 +1600,32 @@ function localizeGuideMessage(res) {
   return stripInternalIds(res.approved_text);
 }
 
+function showHospitalCards(container, cards) {
+  container.replaceChildren();
+  let opened;
+  for (const card of cards) {
+    const details = document.createElement("details");
+    details.className = "panel mb-2";
+    const summary = document.createElement("summary");
+    summary.textContent = card.name + " · " + card.price;
+    details.append(summary);
+    for (const text of [card.address, card.specialties.join(", "), ...card.fees.map(f => f.service + " · " + f.price)]) {
+      if (!text) continue;
+      const line = document.createElement("p");
+      line.textContent = text;
+      details.append(line);
+    }
+    details.addEventListener("toggle", () => {
+      if (!details.open) return;
+      if (opened && opened !== details) opened.open = false;
+      opened = details;
+      state.chatContext.hospitals = [card.id];
+      renderContextBar();
+    });
+    container.append(details);
+  }
+}
+
 function renderGuideResult(res) {
   const out = document.getElementById("asst-result");
   let cls = "notice-ok";
@@ -1675,6 +1701,13 @@ function renderGuideResult(res) {
     </div>
   `;
 
+  if (res.hospital_cards?.length) {
+    const list = document.createElement("div");
+    showHospitalCards(list, res.hospital_cards);
+    const jump = out.querySelector("#asst-jump-btn");
+    out.replaceChildren(list);
+    if (jump) out.append(jump);
+  }
   document.querySelectorAll("[data-asst-alt]").forEach((b) => b.addEventListener("click", () => submitGuide(b.dataset.asstAlt)));
   document.getElementById("asst-jump-btn")?.addEventListener("click", (e) => {
     const { tab, dist, svc, spec } = e.currentTarget.dataset;
@@ -1978,7 +2011,10 @@ function bindVoice() {
       if (id !== session) return;
       if (!result) return finish();
       const reply = new SpeechSynthesisUtterance(localizeGuideMessage(result));
-      if (surface === home) el("home-reply").textContent = reply.text;
+      if (surface === home) {
+        if (result.hospital_cards?.length) showHospitalCards(el("home-reply"), result.hospital_cards);
+        else el("home-reply").textContent = reply.text;
+      }
       reply.lang = mic.lang;
       surface.status.textContent = t("voice_read");
       reply.onerror = () => { if (id === session) finish(t("voice_error")); };

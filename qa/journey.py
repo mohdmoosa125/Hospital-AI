@@ -17,7 +17,7 @@ with sync_playwright() as pw:
         tab("assistant")
         page.fill("#asst-input", "knee pain in Bhopal" if lang == "en" else "भोपाल घुटने में दर्द")
         page.press("#asst-input","Enter")
-        expect(page.locator("#asst-result")).to_contain_text("SYNTHETIC")
+        expect(page.locator("#asst-result")).to_contain_text("₹500")
         page.click("#asst-jump-btn")
         expect(page.locator("#hosp-specialty")).to_have_value("Orthopaedics")
         tab("estimator")
