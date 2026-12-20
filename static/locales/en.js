@@ -59,7 +59,7 @@ export default {
     nav_compare: "Compare",
     nav_hospitals: "Hospitals",
     nav_bills: "Bill Check",
-    nav_assistant: "Assistant",
+    nav_assistant: "Voice Assistant",
     nav_plan: "My Plan",
     nav_aria: "Primary navigation",
     search_btn: "Search",

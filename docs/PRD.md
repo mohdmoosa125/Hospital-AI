@@ -24,3 +24,7 @@ Voice uses browser recognition and synthesis, existing chat context and existing
 | Local privacy | Git and Docker exclusions, tracked-file review and filename-only credential-pattern checks |
 
 Prepared using the installed BMAD Product Manager guidance and Method PRD template.
+
+### Voice entry from Home
+
+A visible microphone button below Home search and a Voice Assistant navigation tab open the assistant. Start voice conversation activates the microphone after the user sees the browser processing notice. Test the Home entry at mobile and desktop widths.

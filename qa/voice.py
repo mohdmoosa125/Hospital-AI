@@ -14,7 +14,13 @@ with sync_playwright() as pw:
       window.speechSynthesis.cancel=()=>{};
     """)
     page.goto(sys.argv[1], wait_until="networkidle")
-    page.click("#nav-assistant")
+    expect(page.locator("#home-voice")).to_have_accessible_name("Voice Assistant")
+    for width in (390, 1366):
+        page.set_viewport_size({"width":width,"height":850})
+        page.click("#home-voice")
+        expect(page.locator("#voice-input")).to_be_visible()
+        page.click("#nav-home")
+    page.click("#home-voice")
     page.click("#voice-input")
     expect(page.locator("#voice-stop")).to_be_enabled()
     for i, question in enumerate(["knee pain", "Bhopal"]):

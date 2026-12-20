@@ -70,7 +70,7 @@
       <button type="button" data-tab="compare" role="tab" aria-selected="false" id="nav-compare" data-t="nav_compare">Compare</button>
       <button type="button" data-tab="hospitals" role="tab" aria-selected="false" id="nav-hospitals" data-t="nav_hospitals">Hospitals</button>
       <button type="button" data-tab="bills" role="tab" aria-selected="false" id="nav-bills" data-t="nav_bills">Bill Check</button>
-      <button type="button" data-tab="assistant" role="tab" aria-selected="false" id="nav-assistant" data-t="nav_assistant">Assistant</button>
+      <button type="button" data-tab="assistant" role="tab" aria-selected="false" id="nav-assistant" data-t="nav_assistant">Voice Assistant</button>
       <button type="button" data-tab="plan" role="tab" aria-selected="false" id="nav-plan" data-t="nav_plan">My Plan</button>
     </nav>
   </div>
@@ -127,6 +127,10 @@
             <input type="text" id="hero-search-input" maxlength="300" data-t-ph="hero_placeholder" placeholder="Search hospitals, tests, symptoms navigation or schemes">
             <button type="submit" class="btn-primary" id="hero-search-btn" data-t="search_btn">Search</button>
           </form>
+          <button type="button" id="home-voice" class="btn-outline mt-2" data-go="assistant">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5m-4 0h8"/></svg>
+            <span data-t="nav_assistant">Voice Assistant</span>
+          </button>
           <picture>
             <source srcset="/static/aarogyam-hero.webp" type="image/webp">
             <img class="hero-art" src="/static/aarogyam-hero.png" width="1200" height="600" decoding="async" fetchpriority="high" alt="" aria-hidden="true">

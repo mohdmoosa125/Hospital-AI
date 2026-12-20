@@ -59,7 +59,7 @@ export default {
     nav_compare: "तुलना",
     nav_hospitals: "अस्पताल",
     nav_bills: "बिल जाँच",
-    nav_assistant: "सहायक",
+    nav_assistant: "आवाज़ सहायक",
     nav_plan: "मेरी योजना",
     nav_aria: "मुख्य नेविगेशन",
     search_btn: "खोजें",
