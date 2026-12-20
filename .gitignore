@@ -1,0 +1,32 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+
+# Environment variables, credentials & keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.*
+
+# Local databases & unpermitted raw datasets (DO NOT publish without redistribution rights)
+data/*.json
+data/*.sqlite3
+data/*.sqlite3*
+data/*.csv
+research_data/
+
+# Logs, OS & editor artifacts
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

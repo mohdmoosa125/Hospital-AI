@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en" class="fs-md">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Aarogyam | Health Services Navigator</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-t="skip_link">Skip to main content</a>
+
+  <!-- Top Utility Strip: independent pilot label, accessible font controls, contrast & 23-language selector -->
+  <div class="flag-bar">
+    <div class="wrap row">
+      <div class="flex">
+        <span class="stripe" aria-hidden="true"></span>
+        <span id="pilot-label" data-t="pilot_bar">India · Independent public-information platform</span>
+      </div>
+      <div class="flex">
+        <button type="button" class="a11y-btn desktop-only" id="fs-dec" aria-label="Decrease font size">A−</button>
+        <button type="button" class="a11y-btn desktop-only active" id="fs-reset" aria-label="Default font size">A</button>
+        <button type="button" class="a11y-btn desktop-only" id="fs-inc" aria-label="Increase font size">A+</button>
+        <button type="button" class="a11y-btn" id="hc-toggle" aria-label="Toggle high contrast" aria-pressed="false">◐</button>
+        <span aria-hidden="true">|</span>
+        <label for="lang-select" class="sr-only">Language</label>
+        <select id="lang-select" aria-label="Language"></select>
+      </div>
+    </div>
+  </div>
+
+  <!-- White Masthead: Brand mark, City Scope selector, Emergency 112, My Plan -->
+  <header class="masthead">
+    <div class="wrap row">
+      <button type="button" class="brand" id="brand-home-btn">
+        <svg class="logo-svg" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="12" r="8" fill="#f39227"/>
+          <path d="M4 16Q31 17 32 45Q33 17 60 16Q58 48 32 58Q6 48 4 16" fill="#00796a"/>
+          <path d="M1 36Q19 40 32 58Q45 40 63 36Q58 56 32 61Q6 56 1 36" fill="#123d58"/>
+          <path fill="#ffffff" d="M29 30h6v7h7v6h-7v7h-6v-7h-7v-6h7z"/>
+        </svg>
+        <span>
+          <span id="brand-title" data-t="brand_title">Aarogyam</span>
+          <small id="brand-sub" data-t="brand_sub">Health Services Navigator</small>
+        </span>
+      </button>
+
+      <div class="flex masthead-actions">
+        <div class="city-pill">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S4 14 4 9a8 8 0 0 1 16 0q0 5-8 13M12 12a3 3 0 1 0 0-6 3 3 0 1 0 0 6"/></svg>
+          <label for="city-select" class="sr-only">Select city</label>
+          <select id="city-select" aria-label="Select city"></select>
+        </div>
+        <a class="urgent-link" href="tel:112" id="urgent-btn" data-t="emergency">Emergency 112</a>
+        <button type="button" class="btn-outline" id="header-plan-btn">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H4v16h16V5h-4M8 3h8v4H8zM8 13l3 3 5-5"/></svg>
+          <span id="header-plan-label">My Plan</span>
+          <span id="header-plan-count" class="plan-count-pill hidden">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navy Navigation Bar -->
+  <div class="nav-bar">
+    <nav class="wrap nav-list" aria-label="Primary navigation" role="tablist">
+      <button type="button" class="active" data-tab="home" role="tab" aria-selected="true" id="nav-home">Home</button>
+      <button type="button" data-tab="schemes" role="tab" aria-selected="false" id="nav-schemes">Yojana Portal</button>
+      <button type="button" data-tab="estimator" role="tab" aria-selected="false" id="nav-estimator">Kharch Anuman</button>
+      <button type="button" data-tab="compare" role="tab" aria-selected="false" id="nav-compare">Tulna</button>
+      <button type="button" data-tab="hospitals" role="tab" aria-selected="false" id="nav-hospitals">Aspataal</button>
+      <button type="button" data-tab="assistant" role="tab" aria-selected="false" id="nav-assistant">Assistant</button>
+      <button type="button" data-tab="plan" role="tab" aria-selected="false" id="nav-plan">My Plan</button>
+    </nav>
+  </div>
+
+  <!-- Visible English Fallback / Translation Review Notice -->
+  <div id="fallback-banner" class="fallback-banner hidden" role="status"></div>
+
+  <main id="main-content">
+    <!-- Emergency Alert Sheet -->
+    <div id="emergency-banner" class="wrap mt-2 hidden">
+      <div class="notice notice-err row" role="alert">
+        <div>
+          <strong data-t="emerg_title">Emergency Help — Call 112 (India ERSS)</strong>
+          <p class="mt-1 mb-0" data-t="emerg_body">For severe breathing difficulty, sudden vision loss, chest pain, unconsciousness or heavy bleeding, call 112 immediately or go to the nearest emergency department. Routine cost guidance is paused.</p>
+          <div class="wrap-row mt-2">
+            <a href="tel:112" class="btn-danger btn-sm">Call 112</a>
+            <a href="https://www.mha.gov.in/emergency-response-support-system-erss" target="_blank" rel="noopener noreferrer">Official ERSS 112 reference ↗</a>
+          </div>
+        </div>
+        <button type="button" class="btn-outline btn-sm" id="close-emergency">Close</button>
+      </div>
+    </div>
+
+    <!-- Unsupported City Coverage Banner (Hidden when Bhopal is selected) -->
+    <div id="coverage-banner" class="wrap mt-2 hidden">
+      <div class="notice notice-warn" role="status">
+        <div class="row">
+          <div>
+            <strong id="coverage-title">Hospital and price data for this city is not yet available</strong>
+            <p class="mt-1 mb-0" data-t="unsupported_body">Aarogyam aims to serve Tier 2 and Tier 3 cities across India, and currently provides verified facility and cost records for Bhopal only. National health schemes remain available to review below. We never invent local hospitals, distances or prices.</p>
+            <div class="wrap-row mt-2">
+              <a class="btn-outline btn-sm" href="https://beneficiary.nha.gov.in/" target="_blank" rel="noopener noreferrer">NHA Beneficiary Portal ↗</a>
+              <a class="btn-outline btn-sm" href="https://facility.abdm.gov.in/" target="_blank" rel="noopener noreferrer">ABDM Health Facility Registry ↗</a>
+              <a class="btn-outline btn-sm" href="https://www.mha.gov.in/emergency-response-support-system-erss" target="_blank" rel="noopener noreferrer">Emergency 112 ↗</a>
+              <button type="button" class="btn-primary btn-sm" id="switch-bhopal-btn" data-t="unsupported_switch">Switch back to Bhopal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. HOME / DASHBOARD -->
+    <section id="view-home" class="view active" role="tabpanel">
+      <div class="hero">
+        <div class="wrap">
+          <div class="kicker" id="hero-kicker" data-t="hero_kicker">HEALTH SERVICES · INDIA</div>
+          <h1 id="hero-heading"><span data-t="hero_h1_a">Find care.</span> <em data-t="hero_h1_b">Plan your costs.</em></h1>
+          <p class="hero-intro" id="hero-intro" data-t="hero_intro">India-wide scheme discovery with special focus on Tier 2 and Tier 3 cities. Verified hospital listings and cost estimates currently cover Bhopal.</p>
+          <form class="hero-search" id="hero-search-form" role="search">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 16l5 5M10 18a8 8 0 1 0 0-16 8 8 0 1 0 0 16"/></svg>
+            <label for="hero-search-input" class="sr-only" data-t="search_aria">Search healthcare services</label>
+            <input type="text" id="hero-search-input" maxlength="300" placeholder="Search hospitals, tests, symptoms navigation or schemes">
+            <button type="submit" class="btn-primary" id="hero-search-btn">Search</button>
+          </form>
+          <img class="hero-art" src="/static/aarogyam-hero.png" alt="Healthcare worker with senior couple standing near a clinic">
+        </div>
+      </div>
+
+      <div class="wrap">
+        <!-- Four Primary Services Equal Visibility Above the Fold -->
+        <div class="service-grid" id="primary-services">
+          <button type="button" class="service-card" data-go="schemes">
+            <span class="service-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22C2 18 4 10 4 5l8-3 8 3c0 5 2 13-8 17M8 12l3 3 5-6"/></svg>
+            </span>
+            <span>
+              <b id="svc-schemes-title">Yojana Portal</b>
+              <small data-t="card_schemes_sub">Explore financial aid</small>
+            </span>
+          </button>
+
+          <button type="button" class="service-card" data-go="estimator">
+            <span class="service-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM8 8h8M8 12h1m3 0h1m3 0h.1M8 16h1m3 0h1m3 0h.1"/></svg>
+            </span>
+            <span>
+              <b id="svc-estimator-title">Kharch Anuman</b>
+              <small data-t="card_est_sub">Tests &amp; treatment</small>
+            </span>
+          </button>
+
+          <button type="button" class="service-card" data-go="compare">
+            <span class="service-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v16h4M16 4h4v16h-4M12 3v18M6 12h2m8 0h2"/></svg>
+            </span>
+            <span>
+              <b id="svc-compare-title">Tulna</b>
+              <small data-t="card_cmp_sub">Side by side</small>
+            </span>
+          </button>
+
+          <button type="button" class="service-card" data-go="hospitals">
+            <span class="service-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V4h14v17M10 21v-5h4v5M10 9h4m-2-2v4"/></svg>
+            </span>
+            <span>
+              <b id="svc-hospitals-title">Aspataal</b>
+              <small data-t="card_hosp_sub">Find a specialist</small>
+            </span>
+          </button>
+        </div>
+
+        <!-- Primary Two-Column Dashboard Panels (Matching Aarogyam.html) -->
+        <div class="panels-grid">
+          <section class="panel">
+            <div class="row">
+              <h2 data-t="panel_schemes">Health schemes</h2>
+              <button type="button" class="link-btn" data-go="schemes" data-t="view_all">View all →</button>
+            </div>
+            <div id="home-schemes-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="row">
+              <h2 id="home-costs-heading" data-t="panel_costs">Test costs in Bhopal</h2>
+              <button type="button" class="link-btn" data-go="estimator" data-t="estimate_link">Estimate →</button>
+            </div>
+            <div id="home-costs-list"></div>
+            <p class="note-sm mt-2" id="home-costs-note" data-t="price_note">Indicative published ranges. Select a test to view its source and exclusions.</p>
+          </section>
+        </div>
+
+        <!-- Secondary Accessible Entry Points: Bilingual Assistant & My Plan -->
+        <div class="panels-grid">
+          <section class="panel row">
+            <div>
+              <h2 data-t="asst_entry_title">Ask the English / Hindi Navigator</h2>
+              <p class="note-sm mt-1" data-t="asst_entry_sub">Guided retrieval over Bhopal sources, schemes, and specialties. No diagnoses or prescriptions.</p>
+            </div>
+            <button type="button" class="btn-primary btn-sm" data-go="assistant" data-t="asst_entry_btn">Open Assistant</button>
+          </section>
+
+          <section class="panel row">
+            <div>
+              <h2 data-t="plan_entry_title">My Plan &amp; Reminders</h2>
+              <p class="note-sm mt-1" id="home-plan-summary" data-t="plan_entry_sub">Save standalone estimates, track planned vs paid expenses, and set private due reminders.</p>
+            </div>
+            <button type="button" class="btn-outline btn-sm" data-go="plan" data-t="plan_entry_btn">Open My Plan</button>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. YOJANA PORTAL (Live /api/schemes) -->
+    <section id="view-schemes" class="view wrap" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2 data-t="yojana_title">Yojana Portal — Health Assistance Schemes</h2>
+          <p data-t="yojana_sub">National programmes and Madhya Pradesh routes are shown separately. Never guarantees benefits or deducts from hospital bills.</p>
+        </div>
+      </div>
+
+      <div class="panel mb-2">
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="sch-region">Region</label>
+            <select id="sch-region" class="field">
+              <option value="all">India + Madhya Pradesh</option>
+              <option value="national">National schemes only (All India)</option>
+              <option value="mp">Madhya Pradesh state routes</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="sch-care">Care need</label>
+            <select id="sch-care" class="field">
+              <option value="">All care needs</option>
+              <option value="delivery">Pregnancy or delivery</option>
+              <option value="sick_infant">Sick infant (up to 1 year)</option>
+              <option value="child_screening">Child screening &amp; referral</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="sch-age">Age in years (optional)</label>
+            <input type="number" id="sch-age" class="field" min="0" max="120" placeholder="Leave blank if unknown">
+          </div>
+          <div>
+            <button type="button" class="btn-outline btn-sm btn-full" id="sch-reset">Clear filters</button>
+          </div>
+        </div>
+        <p class="note-sm mt-2">Do not enter Aadhaar or ABHA numbers here. Leaving a field blank shows "Verify officially" instead of assuming eligibility.</p>
+      </div>
+
+      <div id="schemes-national-section" class="mb-3"></div>
+      <div id="schemes-mp-section"></div>
+    </section>
+
+    <!-- 3. KHARCH ANUMAN (Live /api/estimate) -->
+    <section id="view-estimator" class="view wrap" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2 data-t="kharch_title">Kharch Anuman — Medical Cost Estimator</h2>
+          <p data-t="kharch_sub">Keep city ranges, named provider fees and government reimbursement schedules strictly separate. Double-counting is blocked automatically.</p>
+        </div>
+      </div>
+
+      <div id="est-unsupported-slot"></div>
+
+      <div class="est-layout" id="est-main-area">
+        <div class="stack-md">
+          <div class="panel">
+            <h3>Add services to your estimate</h3>
+            <div class="form-grid mt-2">
+              <div class="col-span-2">
+                <label class="field-label" for="est-filter">Search services (English, हिन्दी, or regional aliases)</label>
+                <input type="text" id="est-filter" class="field" placeholder="e.g., X-ray, CBC, सीबीसी, cataract, OPD">
+              </div>
+              <div>
+                <label class="field-label" for="est-qty">Quantity</label>
+                <input type="number" id="est-qty" class="field" value="1" min="1" max="365">
+              </div>
+            </div>
+            <div class="mt-2">
+              <label class="field-label" for="est-select">Choose a service or consultation</label>
+              <div class="inline-search">
+                <select id="est-select" class="field select-bare"></select>
+                <button type="button" class="btn-primary" id="est-add-btn">Add item</button>
+              </div>
+            </div>
+
+            <details class="disclosure mt-2">
+              <summary>Optional room stay (standalone stays only — blocked with packages)</summary>
+              <div class="disclosure-body">
+                <div class="form-grid">
+                  <div>
+                    <label class="field-label" for="est-room-type">Room type (Bhopal city range)</label>
+                    <select id="est-room-type" class="field">
+                      <option value="">None / outpatient</option>
+                      <option value="BPL-ROOM">Mixed room class (₹500–₹5,000 / day)</option>
+                      <option value="BPL-PRIVATE">Private ward (₹1,500–₹5,000 / day)</option>
+                      <option value="BPL-ICU">Intensive care / ICU (₹3,000–₹15,000 / day)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="est-room-days">Days</label>
+                    <input type="number" id="est-room-days" class="field" min="1" max="60" value="1">
+                  </div>
+                  <div>
+                    <button type="button" class="btn-outline btn-sm btn-full" id="est-add-room-btn">Add room stay</button>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div id="est-results" class="stack-md"></div>
+
+          <details class="disclosure">
+            <summary>Network lab CBC listings (separate — never included in totals)</summary>
+            <div class="disclosure-body">
+              <p class="note-sm mb-2">These national chain listings do not verify individual Bhopal branch fees. Parameter counts differ where published; no "cheapest" claim is made.</p>
+              <div id="est-cbc-panel" class="grid-3"></div>
+            </div>
+          </details>
+
+          <details class="disclosure">
+            <summary>Government reimbursement schedules (dated reference only)</summary>
+            <div class="disclosure-body">
+              <p class="note-sm mb-2">Published CGHS (2025) and historical PM-JAY (2022) schedules for Bhopal. Never subtracted from personal budgets without official approval.</p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Code</th><th>Service</th><th>Schedule</th><th>Reference</th><th>Date</th><th>Source</th></tr></thead>
+                  <tbody id="est-ref-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <aside class="sticky-panel stack-md">
+          <div class="panel">
+            <small id="est-basis-label">Estimated subtotal</small>
+            <div class="total-amount tabular" id="est-total-value">₹0</div>
+            <p class="note-sm" id="est-total-note">Add a service to see source-backed pricing.</p>
+            <div class="stack-sm mt-3">
+              <button type="button" class="btn-primary btn-full" id="est-save-plan-btn">Save to My Plan</button>
+              <button type="button" class="btn-outline btn-full" id="est-clear-btn">Clear estimate</button>
+            </div>
+          </div>
+          <div class="notice">
+            <strong>Unknown extras to ask about:</strong> Medicines, consumables, repeat tests, transport, follow-up visits and extra stay days are never added automatically.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4. TULNA (Live /api/compare) -->
+    <section id="view-compare" class="view wrap" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2 data-t="tulna_title">Tulna — Compare Facilities Side by Side</h2>
+          <p data-t="tulna_sub">Compare 2 or 3 Bhopal facilities for one service. Unknown fees never count as zero.</p>
+        </div>
+      </div>
+
+      <div id="cmp-unsupported-slot"></div>
+
+      <div id="cmp-main-area">
+        <div class="panel mb-3">
+          <div class="form-grid">
+            <div>
+              <label class="field-label" for="cmp-service">Service or department</label>
+              <select id="cmp-service" class="field"></select>
+            </div>
+            <div>
+              <label class="field-label" for="cmp-h1">Facility 1</label>
+              <select id="cmp-h1" class="field"></select>
+            </div>
+            <div>
+              <label class="field-label" for="cmp-h2">Facility 2</label>
+              <select id="cmp-h2" class="field"></select>
+            </div>
+            <div>
+              <label class="field-label" for="cmp-h3">Facility 3 (optional)</label>
+              <select id="cmp-h3" class="field"><option value="">None</option></select>
+            </div>
+          </div>
+
+          <details class="disclosure mt-2">
+            <summary>Optional preferences (area, budget cap &amp; priority)</summary>
+            <div class="disclosure-body">
+              <div class="form-grid">
+                <div>
+                  <label class="field-label" for="cmp-locality">Preferred locality</label>
+                  <select id="cmp-locality" class="field"><option value="">No preference</option></select>
+                </div>
+                <div>
+                  <label class="field-label" for="cmp-budget">Budget cap (₹)</label>
+                  <input type="number" id="cmp-budget" class="field" min="1" step="50" placeholder="e.g., 500">
+                </div>
+                <div>
+                  <label class="field-label" for="cmp-priority">What matters most</label>
+                  <select id="cmp-priority" class="field">
+                    <option value="balanced">Balanced</option>
+                    <option value="services">Listed services</option>
+                    <option value="area">Preferred area</option>
+                    <option value="budget">Budget fit</option>
+                    <option value="distance">Verified shorter distance</option>
+                  </select>
+                </div>
+              </div>
+              <p class="note-sm mt-2">Preferences missing comparable data across facilities are skipped automatically and explained below.</p>
+            </div>
+          </details>
+
+          <div class="mt-2">
+            <button type="button" class="btn-primary" id="cmp-run-btn">Compare facilities</button>
+          </div>
+        </div>
+
+        <div id="cmp-output" class="stack-md"></div>
+      </div>
+    </section>
+
+    <!-- 5. ASPATAAL (Live /api/catalog) -->
+    <section id="view-hospitals" class="view wrap" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2 data-t="aspataal_title">Aspataal — Bhopal Hospital &amp; Doctor Directory</h2>
+          <p data-t="aspataal_sub">Search by doctor, locality, specialty or service. No invented distances, appointment slots or ratings.</p>
+        </div>
+        <button type="button" class="btn-outline btn-sm" id="hosp-compare-jump">Compare selected (<span id="hosp-cmp-count">0</span>)</button>
+      </div>
+
+      <div id="hosp-unsupported-slot"></div>
+
+      <div id="hosp-main-area">
+        <div class="panel mb-3">
+          <div class="form-grid">
+            <div class="col-span-2">
+              <label class="field-label" for="hosp-search">Search hospital, doctor, locality or service</label>
+              <input type="text" id="hosp-search" class="field" placeholder="e.g., Ophthalmology, आँख, Indrapuri, Digital X-ray, Dr. Raza">
+            </div>
+            <div>
+              <label class="field-label" for="hosp-locality">Locality</label>
+              <select id="hosp-locality" class="field"><option value="">All Bhopal areas</option></select>
+            </div>
+            <div>
+              <label class="field-label" for="hosp-specialty">Specialty</label>
+              <select id="hosp-specialty" class="field"><option value="">All specialties</option></select>
+            </div>
+          </div>
+
+          <details class="disclosure mt-2">
+            <summary>Facility type &amp; approximate distance</summary>
+            <div class="disclosure-body wrap-row">
+              <select id="hosp-category" class="field field-max-sm" aria-label="Facility type"><option value="">All types</option></select>
+              <button type="button" class="btn-outline btn-sm" id="hosp-gps-btn">Use my location (verified coordinates only)</button>
+              <button type="button" class="btn-outline btn-sm" id="hosp-reset-btn">Clear filters</button>
+              <span id="hosp-gps-status" class="note-sm"></span>
+            </div>
+          </details>
+        </div>
+
+        <div id="hosp-list" class="grid-2"></div>
+
+        <details class="disclosure mt-3">
+          <summary>Doctors directory</summary>
+          <div class="disclosure-body">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Doctor</th><th>Specialty</th><th>Facility</th><th>Fee evidence</th><th>Source</th></tr></thead>
+                <tbody id="hosp-doctors-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 6. BILINGUAL CARE ASSISTANT (Live /api/guide) -->
+    <section id="view-assistant" class="view wrap" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2 data-t="asst_title">English / Hindi Care Assistant</h2>
+          <p data-t="asst_sub">Matched against verified navigation cards and linked Bhopal records. No diagnoses, prescriptions or test selection.</p>
+        </div>
+      </div>
+
+      <div class="panel mb-2">
+        <form class="inline-search" id="asst-form">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 16l5 5M10 18a8 8 0 1 0 0-16 8 8 0 1 0 0 16"/></svg>
+          <label for="asst-input" class="sr-only">Ask a question in English, Hindi or Hinglish</label>
+          <input type="text" id="asst-input" maxlength="300" placeholder="e.g., भोपाल में छाती के PA एक्स-रे का खर्च कितना है? / CBC cost / Eye specialist" required>
+          <button type="submit" class="btn-primary">Ask</button>
+        </form>
+        <div class="chips">
+          <button type="button" class="chip" data-asst-q="भोपाल में छाती के PA एक्स-रे का खर्च कितना है?">छाती PA एक्स-रे खर्च</button>
+          <button type="button" class="chip" data-asst-q="Compare R.K. Hospital and Bhopal Multispeciality for chest X-ray PA">Compare chest X-ray options</button>
+          <button type="button" class="chip" data-asst-q="CBC test cost in Bhopal">CBC blood test</button>
+          <button type="button" class="chip" data-asst-q="aankh ke doctor ophthalmology department">Eye care specialists</button>
+          <button type="button" class="chip" data-asst-q="आयुष्मान भारत 70+ योजना की जानकारी">Ayushman 70+ scheme</button>
+        </div>
+      </div>
+
+      <div class="notice mb-2">
+        <strong>Privacy &amp; safety:</strong> Do not enter Aadhaar, ABHA, phone numbers, emails or medical reports. Private inputs are never logged. For medical emergencies, call <strong>112</strong> immediately.
+      </div>
+
+      <div id="asst-result"></div>
+    </section>
+
+    <!-- 7. MY PLAN (Session-only consent-gated Care Plan) -->
+    <section id="view-plan" class="view wrap" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2 data-t="plan_title">My Plan — Care Schedule &amp; Expenses</h2>
+          <p data-t="plan_sub">Stored only inside this browser tab after you opt in. Clears immediately on refresh or Reset.</p>
+        </div>
+        <div class="wrap-row">
+          <button type="button" class="btn-outline btn-sm hidden" id="plan-ics-btn">Export generic reminder (.ics)</button>
+          <button type="button" class="btn-danger btn-sm hidden" id="plan-reset-btn">Clear &amp; reset plan</button>
+        </div>
+      </div>
+
+      <div id="plan-consent-panel" class="panel">
+        <h3>Keep your plan private</h3>
+        <p class="mt-1">No account is created and no personal data leaves your browser. Enable session memory to save services from Kharch Anuman, set due dates, and track planned vs paid costs.</p>
+        <button type="button" class="btn-primary mt-2" id="plan-consent-btn">Start my session plan</button>
+      </div>
+
+      <div id="plan-workspace" class="hidden stack-md">
+        <div id="plan-kpis" class="grid-3"></div>
+        <div class="panel">
+          <div class="row"><h3>Planned vs paid budget</h3><span id="plan-budget-tag" class="tag"></span></div>
+          <div id="plan-budget-body" class="mt-1"></div>
+        </div>
+
+        <div class="panel">
+          <h3 id="plan-form-heading">Add a visit, test or expense</h3>
+          <form id="plan-form" class="mt-2">
+            <input type="hidden" id="plan-edit-id">
+            <div class="form-grid">
+              <div class="col-span-2">
+                <label class="field-label" for="plan-label">Item label (no diagnoses or IDs)</label>
+                <input type="text" id="plan-label" class="field" maxlength="80" placeholder="e.g., Outpatient consultation" required>
+              </div>
+              <div>
+                <label class="field-label" for="plan-due">Due date</label>
+                <input type="date" id="plan-due" class="field" required>
+              </div>
+              <div>
+                <label class="field-label" for="plan-planned">Planned (₹)</label>
+                <input type="number" id="plan-planned" class="field" min="0" step="10" placeholder="0">
+              </div>
+            </div>
+            <details class="disclosure mt-2">
+              <summary>Category &amp; amount already paid</summary>
+              <div class="disclosure-body form-grid">
+                <div>
+                  <label class="field-label" for="plan-kind">Category</label>
+                  <select id="plan-kind" class="field">
+                    <option value="Visit">Visit</option>
+                    <option value="Test">Test</option>
+                    <option value="Procedure">Procedure</option>
+                    <option value="Follow-up">Follow-up</option>
+                    <option value="Expense">Expense</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="plan-actual">Paid (₹)</label>
+                  <input type="number" id="plan-actual" class="field" min="0" step="10" placeholder="0">
+                </div>
+              </div>
+            </details>
+            <div class="wrap-row mt-2">
+              <button type="submit" class="btn-primary">Save item</button>
+              <button type="button" class="btn-outline btn-sm hidden" id="plan-cancel-btn">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h3>Scheduled items &amp; reminders (IST)</h3>
+          <div class="table-wrap mt-2">
+            <table>
+              <thead><tr><th></th><th>Item</th><th>Category</th><th>Due</th><th>Status</th><th>Planned</th><th>Paid</th><th></th></tr></thead>
+              <tbody id="plan-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <div id="footer-copy" data-t="footer_text">Independent prototype · No government affiliation or endorsement · Confirm services, prices and eligibility directly before visiting. Plans clear on refresh.</div>
+    <div class="mt-1">Map attribution: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL) via Mapcarta.</div>
+  </footer>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

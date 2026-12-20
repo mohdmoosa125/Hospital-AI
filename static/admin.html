@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" class="fs-md">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Aarogyam | Protected Evidence Audit</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap row">
+      <div class="brand">
+        <svg class="logo-svg" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="12" r="8" fill="#f39227"/>
+          <path d="M4 16Q31 17 32 45Q33 17 60 16Q58 48 32 58Q6 48 4 16" fill="#00796a"/>
+          <path d="M1 36Q19 40 32 58Q45 40 63 36Q58 56 32 61Q6 56 1 36" fill="#123d58"/>
+          <path fill="#ffffff" d="M29 30h6v7h7v6h-7v7h-6v-7h-7v-6h7z"/>
+        </svg>
+        <span>Aarogyam<small>Protected Technical Evidence Audit</small></span>
+      </div>
+      <a href="/" class="btn-outline btn-sm">Patient View</a>
+    </div>
+  </header>
+
+  <main class="admin-shell">
+    <section id="admin-login-card" class="panel admin-login-box">
+      <h2>Administrator Sign In</h2>
+      <p class="note-sm mt-1">Read-only catalogue audit protected by environment credentials (<span class="mono">ADMIN_USERNAME</span> / <span class="mono">ADMIN_PASSWORD</span>). Administrators never see patient queries or plans.</p>
+      <form id="admin-login-form" class="stack-sm mt-3">
+        <div>
+          <label class="field-label" for="admin-user">Username</label>
+          <input type="text" id="admin-user" class="field" autocomplete="username" required>
+        </div>
+        <div>
+          <label class="field-label" for="admin-pass">Password</label>
+          <input type="password" id="admin-pass" class="field" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn-navy btn-full mt-1">Sign In</button>
+      </form>
+      <div id="admin-error" class="notice notice-err mt-2 hidden"></div>
+    </section>
+
+    <section id="admin-panel" class="hidden stack-md">
+      <div class="row">
+        <div class="notice notice-ok"><strong>Authenticated:</strong> Read-only catalogue audit. No patient data is collected or displayed.</div>
+        <div class="wrap-row">
+          <button type="button" id="admin-check-export" class="btn-outline btn-sm">Test Commercial Export Gate</button>
+          <button type="button" id="admin-logout" class="btn-danger btn-sm">Sign Out</button>
+        </div>
+      </div>
+      <div id="admin-export-result" class="hidden"></div>
+      <div id="admin-content" class="stack-md"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/static/admin.js"></script>
+</body>
+</html>

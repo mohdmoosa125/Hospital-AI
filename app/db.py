@@ -1,0 +1,454 @@
+"""JSON validation, transactional SQLite seeding, and read-only catalogue access."""
+
+from __future__ import annotations
+
+import json
+import sqlite3
+from pathlib import Path
+from typing import Any
+from urllib.parse import urlparse
+
+from app.cards import APPROVED_CARDS
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = BASE_DIR / "data"
+DB_PATH = BASE_DIR / "data" / "catalog.sqlite3"
+
+ALLOWED_USE_SCOPES = {
+    "city_scenario",
+    "provider_scenario",
+    "listing_only",
+    "audit_only",
+    "reference_only",
+}
+
+ALLOWED_SCHEMES = {"http", "https"}
+
+KNOWN_LOCALITIES = [
+    "Saket Nagar",
+    "Raisen Bypass Road",
+    "Tulsi Nagar",
+    "Shivaji Nagar",
+    "Shahpura",
+    "Indrapuri",
+    "Lalghati",
+    "Bairagarh",
+    "Arera Colony",
+    "Kohefiza",
+    "Kolar Road",
+    "Nizamuddin T-Point",
+    "Bawadiya Kalan",
+    "MP Nagar",
+]
+
+
+def _extract_locality(address: str | None) -> str | None:
+    if not address:
+        return None
+    lower = address.lower()
+    for loc in KNOWN_LOCALITIES:
+        if loc.lower() in lower:
+            return loc
+    return None
+
+
+def _is_safe_url(url: str | None) -> bool:
+    if url is None:
+        return True
+    parsed = urlparse(url)
+    return parsed.scheme in ALLOWED_SCHEMES and bool(parsed.netloc)
+
+
+def _validate_records(
+    hospitals: list[dict[str, Any]],
+    costs: list[dict[str, Any]],
+    schemes: list[dict[str, Any]],
+) -> None:
+    # Validate hospitals
+    seen_h: set[str] = set()
+    for h in hospitals:
+        hid = h.get("hospital_id")
+        if not hid or hid in seen_h:
+            raise ValueError(f"Invalid or duplicate hospital_id: {hid}")
+        seen_h.add(hid)
+        lat, lon = h.get("latitude"), h.get("longitude")
+        if (lat is None) != (lon is None):
+            raise ValueError(f"Partial coordinates on {hid}")
+        if lat is not None and not (-90 <= lat <= 90 and -180 <= lon <= 180):
+            raise ValueError(f"Coordinates out of range on {hid}")
+        for field in ("official_website", "source_url", "coordinate_source_url", "map_search"):
+            if not _is_safe_url(h.get(field)):
+                raise ValueError(f"Unsafe URL in {hid}.{field}")
+        for doc in h.get("doctors") or []:
+            if not _is_safe_url(doc.get("source_url")):
+                raise ValueError(f"Unsafe URL in {hid}.doctors")
+
+    # Validate costs
+    seen_p: set[str] = set()
+    for c in costs:
+        pid = c.get("procedure_id")
+        if not pid or pid in seen_p:
+            raise ValueError(f"Invalid or duplicate procedure_id: {pid}")
+        seen_p.add(pid)
+        hid = c.get("hospital_id")
+        if hid is not None and hid not in seen_h:
+            raise ValueError(f"Cost record {pid} references unknown hospital_id: {hid}")
+        scope = c.get("use_scope")
+        if scope not in ALLOWED_USE_SCOPES:
+            raise ValueError(f"Invalid use_scope on {pid}: {scope}")
+        mn, typ, mx = c.get("minimum_cost"), c.get("typical_cost"), c.get("maximum_cost")
+        for val in (mn, typ, mx):
+            if val is not None and (not isinstance(val, (int, float)) or val < 0):
+                raise ValueError(f"Negative or invalid cost on {pid}")
+        if mn is not None and mx is not None and mn > mx:
+            raise ValueError(f"Invalid cost range on {pid}: {mn} > {mx}")
+        if not _is_safe_url(c.get("source_url")):
+            raise ValueError(f"Unsafe source_url on {pid}")
+
+    # Validate schemes
+    seen_s: set[str] = set()
+    for s in schemes:
+        sid = s.get("scheme_id")
+        if not sid or sid in seen_s:
+            raise ValueError(f"Invalid or duplicate scheme_id: {sid}")
+        seen_s.add(sid)
+        if not _is_safe_url(s.get("verification_url")):
+            raise ValueError(f"Unsafe verification_url on {sid}")
+        for u in s.get("source_urls") or []:
+            if not _is_safe_url(u):
+                raise ValueError(f"Unsafe source_url on {sid}")
+
+
+def seed_database(data_dir: Path = DATA_DIR, db_path: Path = DB_PATH) -> dict[str, int]:
+    """Validate JSON datasets and seed a fresh SQLite database transactionally."""
+    hospitals = json.loads((data_dir / "HOSPITALS.json").read_text(encoding="utf-8"))
+    costs = json.loads((data_dir / "MEDICAL_COSTS.json").read_text(encoding="utf-8"))
+    schemes = json.loads((data_dir / "HEALTH_SCHEMES.json").read_text(encoding="utf-8"))
+
+    _validate_records(hospitals, costs, schemes)
+
+    tmp_path = db_path.with_suffix(".sqlite3.tmp")
+    if tmp_path.exists():
+        tmp_path.unlink()
+
+    conn = sqlite3.connect(str(tmp_path))
+    try:
+        conn.execute("PRAGMA foreign_keys = ON;")
+        conn.executescript(
+            """
+            CREATE TABLE facility (
+                hospital_id TEXT PRIMARY KEY,
+                hospital_name TEXT NOT NULL,
+                category TEXT NOT NULL,
+                address TEXT NOT NULL,
+                locality TEXT,
+                latitude REAL,
+                longitude REAL,
+                coordinate_status TEXT,
+                verification_status TEXT,
+                map_search TEXT,
+                payload TEXT NOT NULL
+            );
+
+            CREATE TABLE doctor (
+                doctor_id TEXT PRIMARY KEY,
+                hospital_id TEXT NOT NULL,
+                display_name TEXT NOT NULL,
+                specialty TEXT NOT NULL,
+                source_url TEXT,
+                FOREIGN KEY (hospital_id) REFERENCES facility(hospital_id)
+            );
+
+            CREATE TABLE price (
+                procedure_id TEXT PRIMARY KEY,
+                service_key TEXT NOT NULL,
+                procedure_name TEXT NOT NULL,
+                category TEXT NOT NULL,
+                hospital_id TEXT,
+                pricing_type TEXT NOT NULL,
+                use_scope TEXT NOT NULL,
+                unit TEXT NOT NULL,
+                location TEXT NOT NULL,
+                room_category TEXT,
+                minimum_cost REAL,
+                typical_cost REAL,
+                maximum_cost REAL,
+                source_url TEXT NOT NULL,
+                source_date TEXT,
+                verification_status TEXT,
+                reuse_status TEXT,
+                payload TEXT NOT NULL,
+                FOREIGN KEY (hospital_id) REFERENCES facility(hospital_id)
+            );
+
+            CREATE TABLE scheme (
+                scheme_id TEXT PRIMARY KEY,
+                family TEXT NOT NULL,
+                discover_all TEXT NOT NULL,
+                payload TEXT NOT NULL
+            );
+
+            CREATE TABLE card (
+                card_id TEXT PRIMARY KEY,
+                locale TEXT NOT NULL,
+                intent TEXT NOT NULL,
+                approved_text TEXT NOT NULL,
+                source_url TEXT NOT NULL,
+                target_id TEXT
+            );
+
+            CREATE INDEX idx_price_service_key ON price(service_key);
+            CREATE INDEX idx_price_hospital_id ON price(hospital_id);
+            CREATE INDEX idx_price_category ON price(category);
+            CREATE INDEX idx_price_use_scope ON price(use_scope);
+            CREATE INDEX idx_doctor_hospital_id ON doctor(hospital_id);
+            CREATE INDEX idx_facility_category ON facility(category);
+            """
+        )
+
+        doctor_count = 0
+        for h in hospitals:
+            locality = _extract_locality(h.get("address"))
+            conn.execute(
+                """
+                INSERT INTO facility (
+                    hospital_id, hospital_name, category, address, locality,
+                    latitude, longitude, coordinate_status, verification_status,
+                    map_search, payload
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    h["hospital_id"],
+                    h["hospital_name"],
+                    h["category"],
+                    h["address"],
+                    locality,
+                    h.get("latitude"),
+                    h.get("longitude"),
+                    h.get("coordinate_status"),
+                    h.get("verification_status"),
+                    h.get("map_search"),
+                    json.dumps(h, ensure_ascii=False),
+                ),
+            )
+            for idx, doc in enumerate(h.get("doctors") or [], start=1):
+                doc_id = f"{h['hospital_id']}-D{idx:02d}"
+                conn.execute(
+                    """
+                    INSERT INTO doctor (doctor_id, hospital_id, display_name, specialty, source_url)
+                    VALUES (?, ?, ?, ?, ?)
+                    """,
+                    (doc_id, h["hospital_id"], doc["name"], doc["specialty"], doc.get("source_url")),
+                )
+                doctor_count += 1
+
+        for c in costs:
+            conn.execute(
+                """
+                INSERT INTO price (
+                    procedure_id, service_key, procedure_name, category, hospital_id,
+                    pricing_type, use_scope, unit, location, room_category,
+                    minimum_cost, typical_cost, maximum_cost, source_url, source_date,
+                    verification_status, reuse_status, payload
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    c["procedure_id"],
+                    c["service_key"],
+                    c["procedure_name"],
+                    c["category"],
+                    c.get("hospital_id"),
+                    c["pricing_type"],
+                    c["use_scope"],
+                    c["unit"],
+                    c["location"],
+                    c.get("room_category"),
+                    c.get("minimum_cost"),
+                    c.get("typical_cost"),
+                    c.get("maximum_cost"),
+                    c["source_url"],
+                    c.get("source_date"),
+                    c.get("verification_status"),
+                    c.get("reuse_status"),
+                    json.dumps(c, ensure_ascii=False),
+                ),
+            )
+
+        for s in schemes:
+            conn.execute(
+                """
+                INSERT INTO scheme (scheme_id, family, discover_all, payload)
+                VALUES (?, ?, ?, ?)
+                """,
+                (
+                    s["scheme_id"],
+                    s["family"],
+                    json.dumps(s.get("discover_all") or [], ensure_ascii=False),
+                    json.dumps(s, ensure_ascii=False),
+                ),
+            )
+
+        for card in APPROVED_CARDS:
+            conn.execute(
+                """
+                INSERT INTO card (card_id, locale, intent, approved_text, source_url, target_id)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    card["card_id"],
+                    card["locale"],
+                    card["intent"],
+                    card["approved_text"],
+                    card["source_url"],
+                    card.get("target_id"),
+                ),
+            )
+
+        conn.commit()
+    finally:
+        conn.close()
+
+    tmp_path.replace(db_path)
+
+    return {
+        "facilities": len(hospitals),
+        "doctors": doctor_count,
+        "prices": len(costs),
+        "schemes": len(schemes),
+        "cards": len(APPROVED_CARDS),
+    }
+
+
+def open_readonly(db_path: Path = DB_PATH) -> sqlite3.Connection:
+    """Open the seeded SQLite database strictly in read-only URI mode."""
+    uri = f"file:{db_path.resolve().as_posix()}?mode=ro"
+    conn = sqlite3.connect(uri, uri=True, check_same_thread=False)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+class CatalogRepository:
+    """Read-only repository backed by the seeded SQLite catalogue."""
+
+    def __init__(self, db_path: Path = DB_PATH) -> None:
+        self.db_path = db_path
+
+    def _conn(self) -> sqlite3.Connection:
+        return open_readonly(self.db_path)
+
+    def get_counts(self) -> dict[str, int]:
+        conn = self._conn()
+        try:
+            return {
+                "facilities": conn.execute("SELECT COUNT(*) FROM facility").fetchone()[0],
+                "doctors": conn.execute("SELECT COUNT(*) FROM doctor").fetchone()[0],
+                "prices": conn.execute("SELECT COUNT(*) FROM price").fetchone()[0],
+                "schemes": conn.execute("SELECT COUNT(*) FROM scheme").fetchone()[0],
+                "cards": conn.execute("SELECT COUNT(*) FROM card").fetchone()[0],
+                "geocoded_facilities": conn.execute(
+                    "SELECT COUNT(*) FROM facility WHERE latitude IS NOT NULL AND longitude IS NOT NULL"
+                ).fetchone()[0],
+            }
+        finally:
+            conn.close()
+
+    def get_facilities(self) -> list[dict[str, Any]]:
+        conn = self._conn()
+        try:
+            rows = conn.execute(
+                "SELECT hospital_id, locality, payload FROM facility ORDER BY hospital_id"
+            ).fetchall()
+            result: list[dict[str, Any]] = []
+            for r in rows:
+                item = json.loads(r["payload"])
+                item["locality"] = r["locality"]
+                if item["hospital_id"] == "H03":
+                    item["attribution"] = "© OpenStreetMap contributors (ODbL) via Mapcarta"
+                result.append(item)
+            return result
+        finally:
+            conn.close()
+
+    def get_doctors(self) -> list[dict[str, Any]]:
+        conn = self._conn()
+        try:
+            rows = conn.execute(
+                """
+                SELECT d.doctor_id, d.hospital_id, d.display_name, d.specialty, d.source_url,
+                       f.hospital_name, f.locality
+                FROM doctor d
+                JOIN facility f ON f.hospital_id = d.hospital_id
+                ORDER BY d.doctor_id
+                """
+            ).fetchall()
+            return [dict(r) for r in rows]
+        finally:
+            conn.close()
+
+    def get_prices(self) -> list[dict[str, Any]]:
+        conn = self._conn()
+        try:
+            rows = conn.execute("SELECT payload FROM price ORDER BY rowid").fetchall()
+            return [json.loads(r["payload"]) for r in rows]
+        finally:
+            conn.close()
+
+    def get_price_map(self) -> dict[str, dict[str, Any]]:
+        return {p["procedure_id"]: p for p in self.get_prices()}
+
+    def get_schemes(self) -> list[dict[str, Any]]:
+        conn = self._conn()
+        try:
+            rows = conn.execute("SELECT payload FROM scheme ORDER BY rowid").fetchall()
+            return [json.loads(r["payload"]) for r in rows]
+        finally:
+            conn.close()
+
+    def get_cards(self) -> list[dict[str, Any]]:
+        conn = self._conn()
+        try:
+            rows = conn.execute("SELECT * FROM card ORDER BY card_id").fetchall()
+            return [dict(r) for r in rows]
+        finally:
+            conn.close()
+
+    def get_source_metadata(self) -> dict[str, Any]:
+        return {
+            "city_scope": "Bhopal, Madhya Pradesh",
+            "checked_on": "2026-12-20",
+            "timezone": "Asia/Kolkata",
+            "data_disclaimer": (
+                "Indicative published references only. No live appointment slots, "
+                "final hospital bills, synthetic prices, or confirmed reimbursement rates."
+            ),
+            "osm_attribution": "H03 coordinates via Mapcarta, © OpenStreetMap contributors (ODbL).",
+            "redistribution_note": (
+                "Records marked reuse_status='permission_not_confirmed' are excluded from commercial exports."
+            ),
+            "market_context": [
+                {
+                    "id": "M1",
+                    "stat": "42.7%",
+                    "label": "Household out-of-pocket share of India's total health expenditure (FY 2023–24, MoHFW NHA).",
+                    "url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?Lang=1&PRID=2336478&Reg=3",
+                },
+                {
+                    "id": "M2",
+                    "stat": "₹6,631 vs ₹50,508",
+                    "label": "All-India mean OOP spend per hospitalization excl. childbirth (public vs private, MoSPI NSS 80th round, 2025). Context only, not a price quote.",
+                    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2253752&lang=1&reg=3",
+                },
+                {
+                    "id": "M5",
+                    "stat": "MP: Public ₹4,647 · Charitable ₹34,861 · Private ₹50,601 · All ₹31,161",
+                    "label": "Madhya Pradesh mean OOP spend per hospitalization excl. childbirth (MoSPI 2025 survey, published 2026). State context only.",
+                    "url": "https://mospi.gov.in/uploads/publications_reports/publications_reports1776676412084_2b4f2b5c-2f1c-446b-8fa3-ec8f125b2b66_Final_Report_no_596_Health_%282%29.pdf#page=73",
+                },
+                {
+                    "id": "M3",
+                    "stat": "53%",
+                    "label": "Of 12,000 online respondents lacked full final-bill itemization (LocalCircles, Apr 2024; self-selected sample).",
+                    "url": "https://www.localcircles.com/a/press/page/world-health-day-survey",
+                },
+            ],
+        }
