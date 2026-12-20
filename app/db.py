@@ -13,7 +13,10 @@ from app.mp_districts import MP_DISTRICTS, infer_district_from_text
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
+SYNTHETIC_DIR = BASE_DIR / "fixtures" / "synthetic"
 DB_PATH = BASE_DIR / "data" / "catalog.sqlite3"
+REQUIRED_JSON_FILES = ("HOSPITALS.json", "MEDICAL_COSTS.json", "HEALTH_SCHEMES.json")
+CURRENT_DATA_MODE = "verified_local"
 
 ALLOWED_USE_SCOPES = {
     "city_scenario",
@@ -120,11 +123,27 @@ def _validate_records(
                 raise ValueError(f"Unsafe source_url on {sid}")
 
 
-def seed_database(data_dir: Path = DATA_DIR, db_path: Path = DB_PATH) -> dict[str, int]:
-    """Validate JSON datasets and seed a fresh SQLite database transactionally."""
-    hospitals = json.loads((data_dir / "HOSPITALS.json").read_text(encoding="utf-8"))
-    costs = json.loads((data_dir / "MEDICAL_COSTS.json").read_text(encoding="utf-8"))
-    schemes = json.loads((data_dir / "HEALTH_SCHEMES.json").read_text(encoding="utf-8"))
+def resolve_seed_dir(data_dir: Path = DATA_DIR) -> tuple[Path, str]:
+    """Select verified local datasets when all files exist, else clearly labelled synthetic fixtures."""
+    if all((data_dir / name).is_file() for name in REQUIRED_JSON_FILES):
+        return data_dir, "verified_local"
+    if all((SYNTHETIC_DIR / name).is_file() for name in REQUIRED_JSON_FILES):
+        return SYNTHETIC_DIR, "synthetic_demo"
+    raise FileNotFoundError(
+        f"Missing dataset files in {data_dir} and synthetic fallback {SYNTHETIC_DIR}."
+    )
+
+
+def seed_database(data_dir: Path = DATA_DIR, db_path: Path = DB_PATH) -> dict[str, Any]:
+    """Validate JSON datasets and seed a fresh SQLite database transactionally (auto-creates parent dir)."""
+    global CURRENT_DATA_MODE
+    seed_dir, data_mode = resolve_seed_dir(data_dir)
+    CURRENT_DATA_MODE = data_mode
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+
+    hospitals = json.loads((seed_dir / "HOSPITALS.json").read_text(encoding="utf-8"))
+    costs = json.loads((seed_dir / "MEDICAL_COSTS.json").read_text(encoding="utf-8"))
+    schemes = json.loads((seed_dir / "HEALTH_SCHEMES.json").read_text(encoding="utf-8"))
 
     _validate_records(hospitals, costs, schemes)
 
@@ -200,6 +219,11 @@ def seed_database(data_dir: Path = DATA_DIR, db_path: Path = DB_PATH) -> dict[st
                 approved_text TEXT NOT NULL,
                 source_url TEXT NOT NULL,
                 target_id TEXT
+            );
+
+            CREATE TABLE metadata (
+                key TEXT PRIMARY KEY,
+                value TEXT NOT NULL
             );
 
             CREATE INDEX idx_price_service_key ON price(service_key);
@@ -320,6 +344,10 @@ def seed_database(data_dir: Path = DATA_DIR, db_path: Path = DB_PATH) -> dict[st
                 ),
             )
 
+        conn.execute(
+            "INSERT INTO metadata (key, value) VALUES ('data_mode', ?)",
+            (data_mode,),
+        )
         conn.commit()
     finally:
         conn.close()
@@ -332,6 +360,7 @@ def seed_database(data_dir: Path = DATA_DIR, db_path: Path = DB_PATH) -> dict[st
         "prices": len(costs),
         "schemes": len(schemes),
         "cards": len(APPROVED_CARDS),
+        "data_mode": data_mode,
     }
 
 
@@ -480,9 +509,26 @@ class CatalogRepository:
         finally:
             conn.close()
 
+    def get_data_mode(self) -> str:
+        conn = self._conn()
+        try:
+            row = conn.execute("SELECT value FROM metadata WHERE key = 'data_mode'").fetchone()
+            return str(row["value"]) if row else CURRENT_DATA_MODE
+        except sqlite3.OperationalError:
+            return CURRENT_DATA_MODE
+        finally:
+            conn.close()
+
     def get_source_metadata(self) -> dict[str, Any]:
+        mode = self.get_data_mode()
         return {
-            "city_scope": "All 55 Districts of Madhya Pradesh (verified tariffs primarily in Bhopal; select listings in Indore & Gwalior)",
+            "data_mode": mode,
+            "is_synthetic": mode == "synthetic_demo",
+            "city_scope": (
+                "SYNTHETIC DEMO FIXTURES — not real prices or hospitals"
+                if mode == "synthetic_demo"
+                else "All 55 Districts of Madhya Pradesh (verified tariffs primarily in Bhopal; select listings in Indore, Gwalior, Jabalpur & Ujjain)"
+            ),
             "checked_on": "2026-12-20",
             "timezone": "Asia/Kolkata",
             "data_disclaimer": (

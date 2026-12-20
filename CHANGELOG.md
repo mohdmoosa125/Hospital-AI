@@ -2,6 +2,25 @@
 
 All notable changes to Aarogyam (आरोग्यम) are documented in this file.
 
+## [0.6.0] — 2026-12-20
+### Added
+- **Automatic DB init & public synthetic fixtures:** Added clearly labelled `fixtures/synthetic/` (`data_mode: "synthetic_demo"`) so fresh clones/CI/Render start cleanly when restricted `data/*.json` files are absent, surfacing a visible warning banner in synthetic mode.
+- **Expanded verified MP records (Round 2):** Added 8 verified MP Government Medical Colleges (`BMC Sagar`, `ABVGMC Vidisha`, `GMC Ratlam`, `GMC Khandwa`, `SRVS GMC Shivpuri`, `GMC Datia`, `GMC Chhindwara`, `GMC Satna`), 11 verified doctors (`Shalby Jabalpur`, `BIMR Gwalior`, `Choithram Indore`, `Bombay Hospital Indore`), 7 verified coordinates (`23` total across 11 districts), and 2 verified Dr Lal PathLabs CBC listings (`Jabalpur`, `Ujjain`, code `Z021`, `₹200`). Totals: **91 facilities, 20 doctors, 23 geocoded, 76 prices, 55 / 55 MP districts**.
+- **Interactive offline MP map & filters:** Added CSP-safe SVG coordinate map projecting verified facilities + GPS user pin with clickable/keyboard-focusable pins highlighting matching cards, plus **Facility/Service** and **Max published fee (₹)** budget filters.
+- **Cost Estimator & Comparison polish:** Added **Category**, **Min**, and **Max** columns to itemized estimates and plain-language **recommendation banner** above side-by-side comparisons (never declaring an unpriced hospital cheaper).
+- **Multi-turn assistant memory:** Added `previous_budget_inr` / `budget_cap_inr`, `extract_budget_inr()`, and contextual handlers for `"in dono mein sasta kaun hai"`, `"iska total kharcha"`, and `"mere paas wala batao"` (sorting by Haversine GPS distance when available, clarifying honestly when absent).
+- Added `benchmark_150.py` (160 genuinely new unseen queries disjoint from earlier benchmarks).
+
+### Fixed
+- Fixed district-source URL leak on non-Bhopal queries (`31cce8d`) and displayed provider names on Hindi assistant listing cards.
+- Fixed short Hindi word `"wahan"` fuzzy-matching `"waidhan"` (Singrauli) and prevented MP district name tokens (`Datia`, `Khandwa`, etc.) from triggering false multi-hospital comparisons in `resolve_hospitals()`.
+
+### Verified
+- `benchmark_150.py`: **153 / 160 (95.6%)** — intent **123 / 130 (94.6%)** vs keyword baseline **58 / 130 (44.6%)**; safety **12 / 12**, ambiguity **6 / 6**, context **12 / 12**, cross-district leaks **0 / 8**.
+- `benchmark_100.py`: **108 / 112 (96.4%)** (no regression); `evaluate_retrieval.py`: **11 / 12 (91.7%)**, **0.971** macro-F1, **6 / 6** safety.
+- `pytest -v`: **12 passed** (`14.38s`); `node validate_i18n.mjs`: **2 / 2** (`en`, `hi`), **496 / 496** keys, `100.0%`.
+- Live browser QA (`http://127.0.0.1:8000`): verified `verified_local` mode (no synthetic banner), offline SVG MP map with **23 pinned facilities** and pin→card highlight, budget filter (`₹500` → 3 matching facilities + Clear restore), itemized Cost Estimator (`Category`/`Min`/`Max`, duplicate ECG blocked), Compare plain-language recommendation (never calling unpriced facility cheapest), 4-turn contextual Assistant memory, Hindi Indore CBC cards displaying provider names and Indore-only source links, zero horizontal overflow across `360`/`768`/`1024`/`1366` px, and zero console/network errors.
+
 ## [0.5.0] — 2026-12-20
 ### Changed
 - **Language Optimization:** Removed the 21 additional Eighth Schedule locale files to focus on complete, clean **English (`en`) and Hindi (`hi`)** localization (475 canonical keys each, `localStorage` persistence of `aarogyam_lang`, live EN↔HI assistant re-translation, zero mixed-language chrome, Hinglish query support).

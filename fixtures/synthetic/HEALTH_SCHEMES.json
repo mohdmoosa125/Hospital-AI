@@ -1,0 +1,15 @@
+[
+  {
+    "scheme_id": "PMJAY",
+    "family": "PMJAY",
+    "scheme_name": "Ayushman Bharat PM-JAY [SYNTHETIC DEMO RECORD]",
+    "eligibility": "Verify officially at beneficiary.nha.gov.in (synthetic placeholder).",
+    "coverage": "Demo record only — verify actual rules officially.",
+    "exclusions": ["Synthetic test fixture; not a legal benefit description."],
+    "next_step": "Call 14555 or check beneficiary.nha.gov.in.",
+    "verification_url": "https://beneficiary.nha.gov.in/",
+    "source_urls": ["https://beneficiary.nha.gov.in/"],
+    "source_date": "2026-01-01",
+    "discover_all": []
+  }
+]

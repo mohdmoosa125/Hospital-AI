@@ -24,6 +24,8 @@ const HOME_COST_IDS_BY_DISTRICT = {
   Bhopal: ["BPL-CBC", "BPL-ECG", "BPL-HBA1C", "BPL-LFT"],
   Indore: ["IND-LAL-CBC", "IND-RED-CBC", "IND-BOMBAY-PKG-STD", "IND-BOMBAY-PKG-COMP"],
   Gwalior: ["GWL-SOHAM-OPD", "GWL-SOHAM-ER", "GWL-LAL-CBC"],
+  Jabalpur: ["JBP-LAL-CBC"],
+  Ujjain: ["UJJ-LAL-CBC"],
 };
 const HOME_SCHEME_IDS = ["PMJAY", "PMJAY_70", "JSSK"];
 const MP_SCHEME_IDS = new Set(["MP_NIRAMAYAM", "MP_RBSK"]);
@@ -68,8 +70,9 @@ const state = {
   lastCompare: null,
   lastGuideRes: null,
   lastGuideQuery: "",
-  chatContext: { intent: null, district: "Bhopal", service: null, specialty: null, hospitals: [] },
+  chatContext: { intent: null, district: "Bhopal", service: null, specialty: null, hospitals: [], budget_cap_inr: null },
   distancesKm: {},
+  userCoords: null,
   gpsState: "",
   consentGranted: false,
   planItems: [],
@@ -298,6 +301,8 @@ function populateSelectors(preserveSelections = true) {
   fill("hosp-locality", "opt_all_areas", c.localities || []);
   fill("hosp-specialty", "opt_all_specs", c.specialties, (sp) => tSpecialty(sp));
   fill("hosp-category", "opt_all_types", c.categories, (k) => tCat(k, k));
+  const facTags = [...new Set(c.facilities.flatMap((f) => f.facilities || []))].sort();
+  fill("hosp-service", "opt_all_services", facTags, (fa) => tFacility(fa));
   fill("cmp-locality", "opt_no_pref", c.localities || []);
 
   for (const id of ["cmp-h1", "cmp-h2", "cmp-h3"]) {
@@ -347,6 +352,7 @@ function renderContextBar() {
   if (hasCtx) {
     const parts = [t("asst_ctx_note", { district: districtLabel(state.chatContext.district || state.district) })];
     if (state.chatContext.hospitals.length) parts.push(`${state.chatContext.hospitals.length} ${t("nav_hospitals")}`);
+    if (state.chatContext.budget_cap_inr) parts.push(`≤ ${fmtINR(state.chatContext.budget_cap_inr)}`);
     lbl.textContent = parts.join(" · ");
   }
 }
@@ -709,6 +715,93 @@ async function runEstimate() {
   }
 }
 
+function estCategoryLabel(cat) {
+  const map = {
+    consultation: "cat_consultation",
+    diagnostic: "cat_diagnostic",
+    procedure: "cat_procedure",
+    room: "cat_room",
+    treatment_package: "cat_treatment_package",
+    emergency_base: "cat_emergency_base",
+  };
+  return map[cat] ? t(map[cat]) : cat;
+}
+
+function projectMpCoord(lat, lon) {
+  // Linear projection for MP bounding box (lat 21.0..26.9, lon 74.0..82.8) into 600x360 SVG
+  const x = 40 + ((lon - 74.0) / (82.8 - 74.0)) * 520;
+  const y = 325 - ((lat - 21.0) / (26.9 - 21.0)) * 290;
+  return [Math.max(20, Math.min(580, x)), Math.max(20, Math.min(340, y))];
+}
+
+function renderHospitalMap(filteredFacilities) {
+  const svg = document.getElementById("hosp-map-svg");
+  const summary = document.getElementById("hosp-map-summary");
+  const info = document.getElementById("hosp-map-info");
+  if (!svg || !summary) return;
+
+  const pinned = filteredFacilities.filter((f) => f.latitude !== null && f.longitude !== null);
+  summary.textContent = t("map_summary", { n: pinned.length });
+
+  // Subtle coordinate grid + district anchor labels
+  const gridLines = [];
+  for (let gx = 100; gx < 600; gx += 100) gridLines.push(`<line x1="${gx}" y1="0" x2="${gx}" y2="360" stroke="#d5e4e0" stroke-width="1"/>`);
+  for (let gy = 60; gy < 360; gy += 60) gridLines.push(`<line x1="0" y1="${gy}" x2="600" y2="${gy}" stroke="#d5e4e0" stroke-width="1"/>`);
+
+  const seenDistrictLabels = new Set();
+  const labels = [];
+  const pins = pinned.map((f) => {
+    const [x, y] = projectMpCoord(f.latitude, f.longitude);
+    const hasDist = state.distancesKm[f.hospital_id] !== undefined;
+    const fill = f.category === "government_hospital" ? "#103954" : "#006d61";
+    if (!seenDistrictLabels.has(f.district)) {
+      seenDistrictLabels.add(f.district);
+      labels.push(`<text class="mp-map-label" x="${(x + 9).toFixed(1)}" y="${(y + 4).toFixed(1)}">${esc(districtLabel(f.district))}</text>`);
+    }
+    return `<g class="mp-map-pin" data-pin-id="${esc(f.hospital_id)}" role="button" tabindex="0" aria-label="${esc(f.hospital_name)} (${esc(districtLabel(f.district))})"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${hasDist ? 8 : 6.5}" fill="${fill}" stroke="#ffffff" stroke-width="2"/><title>${esc(f.hospital_name)}</title></g>`;
+  });
+
+  let userPin = "";
+  if (state.userCoords) {
+    const [ux, uy] = projectMpCoord(state.userCoords.lat, state.userCoords.lon);
+    userPin = `<g><circle cx="${ux.toFixed(1)}" cy="${uy.toFixed(1)}" r="10" fill="rgba(238,145,57,0.28)" stroke="#ac5808" stroke-width="2"/><circle cx="${ux.toFixed(1)}" cy="${uy.toFixed(1)}" r="4" fill="#ac5808"/><text class="mp-map-label" x="${(ux + 12).toFixed(1)}" y="${(uy - 6).toFixed(1)}">${esc(t("map_you"))}</text></g>`;
+  }
+
+  svg.innerHTML = `${gridLines.join("")}${pins.join("")}${labels.join("")}${userPin}`;
+
+  const showPin = (hid) => {
+    const f = pinned.find((x) => x.hospital_id === hid);
+    if (!f || !info) return;
+    const d = state.distancesKm[hid];
+    info.innerHTML = `
+      <strong>${esc(f.hospital_name)}</strong>
+      <div class="note-sm mt-1">${esc(districtLabel(f.district))} · ${esc(tCat(f.category, f.category))}${d !== undefined ? ` · ${esc(t("approx_km", { km: d.toFixed(1) }))}` : ""}</div>
+      <p class="note-sm mt-1 mb-0">${esc(f.address)}</p>
+      <div class="wrap-row mt-2">
+        <a class="btn-outline btn-sm" href="${safeUrl(f.map_search)}" target="_blank" rel="noopener noreferrer">${esc(t("open_map"))} ↗</a>
+        <a class="link-btn" href="${safeUrl(f.source_url)}" target="_blank" rel="noopener noreferrer">${esc(t("source"))} ↗</a>
+      </div>
+      <p class="note-sm mt-2 mb-0">${esc(t("map_note"))}</p>
+    `;
+    document.querySelectorAll(".hosp-card-highlight").forEach((el) => el.classList.remove("hosp-card-highlight"));
+    const card = document.getElementById(`hosp-card-${hid}`);
+    if (card) {
+      card.classList.add("hosp-card-highlight");
+      card.scrollIntoView({ behavior: "auto", block: "nearest" });
+    }
+  };
+
+  svg.querySelectorAll("[data-pin-id]").forEach((g) => {
+    g.addEventListener("click", () => showPin(g.dataset.pinId));
+    g.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        showPin(g.dataset.pinId);
+      }
+    });
+  });
+}
+
 function renderEstimate() {
   const valEl = document.getElementById("est-total-value");
   const lblEl = document.getElementById("est-basis-label");
@@ -743,13 +836,14 @@ function renderEstimate() {
         <h3 class="mb-2">${esc(t("est_included_title"))}</h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>${esc(t("th_service"))}</th><th>${esc(t("th_qty"))}</th><th>${esc(t("th_unit_rate"))}</th><th>${esc(t("th_line_total"))}</th><th>${esc(t("th_conf_src"))}</th><th></th></tr></thead>
+            <thead><tr><th>${esc(t("th_service"))}</th><th>${esc(t("th_category"))}</th><th>${esc(t("th_qty"))}</th><th>${esc(t("th_min"))}</th><th>${esc(t("th_max"))}</th><th>${esc(t("th_line_total"))}</th><th>${esc(t("th_conf_src"))}</th><th></th></tr></thead>
             <tbody>
               ${data.items
                 .map(
                   (it) => `
                 <tr>
                   <td><strong>${esc(procLabel(it))}</strong>${state.locale === "en" && it.scope_note ? `<div class="note-sm">${esc(it.scope_note)}</div>` : ""}</td>
+                  <td><span class="tag tag-neutral">${esc(estCategoryLabel(it.category))}</span></td>
                   <td>
                     <div class="qty-box">
                       <button type="button" data-est-dec="${esc(it.procedure_id)}" aria-label="${esc(t("dec_qty"))}">−</button>
@@ -757,7 +851,8 @@ function renderEstimate() {
                       <button type="button" data-est-inc="${esc(it.procedure_id)}" aria-label="${esc(t("inc_qty"))}">+</button>
                     </div>
                   </td>
-                  <td class="tabular">${esc(fmtUnitCostDisplay(it.unit_display, it.unit))}</td>
+                  <td class="tabular">${it.line_min !== null ? esc(fmtINR(it.line_min)) : esc(t("unknown"))}</td>
+                  <td class="tabular">${it.line_max !== null ? esc(fmtINR(it.line_max)) : esc(t("unknown"))}</td>
                   <td class="tabular"><strong>${esc(it.line_display)}</strong></td>
                   <td>
                     <span class="tag ${it.evidence.badge_key === "provider_tariff" ? "" : "tag-info"}">${esc(tBadge(it.evidence.badge_key, it.evidence.badge_label))}</span>
@@ -913,7 +1008,18 @@ function renderCompare(res) {
   }
   const uniqSkipped = [...new Set(skipped)];
 
+  // Plain-language recommendation (never declares an unpriced hospital cheaper!)
+  const allPriced = allCols.length > 0 && allCols.every((c) => c.comparable_upper_inr !== null && c.comparable_upper_inr !== undefined);
+  let recHtml = "";
+  if (allPriced) {
+    const cheapest = [...allCols].sort((a, b) => a.comparable_upper_inr - b.comparable_upper_inr)[0];
+    recHtml = `<div class="notice notice-ok"><strong>${esc(t("cmp_rec_title"))}:</strong> ${esc(t("cmp_rec_priced", { name: cheapest.hospital_name, fee: fmtINR(cheapest.comparable_upper_inr) }))}</div>`;
+  } else {
+    recHtml = `<div class="notice notice-warn"><strong>${esc(t("cmp_rec_title"))}:</strong> ${esc(t("cmp_rec_unknown"))}</div>`;
+  }
+
   document.getElementById("cmp-output").innerHTML = `
+    ${recHtml}
     ${cityStrip}
     <div class="panel"><div class="table-wrap"><table class="compare-table"><thead><tr><th>${esc(t("cmp_th_item"))}</th>${headerCells}</tr></thead><tbody>${rows.map(([label, cells]) => `<tr><td>${esc(label)}</td>${cells.map((v) => `<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>
     ${uniqSkipped.length ? `<div class="notice"><strong>${esc(t("cmp_skipped_title"))}</strong> ${esc(t("cmp_skipped_body"))} ${uniqSkipped.map(esc).join(" · ")}</div>` : ""}
@@ -931,6 +1037,9 @@ function renderHospitals() {
   const loc = document.getElementById("hosp-locality").value;
   const spec = document.getElementById("hosp-specialty").value;
   const cat = document.getElementById("hosp-category").value;
+  const svcTag = document.getElementById("hosp-service")?.value || "";
+  const budgetRaw = document.getElementById("hosp-budget")?.value || "";
+  const budgetMax = budgetRaw ? Number(budgetRaw) : null;
   const sortBy = document.getElementById("hosp-sort").value || "name";
   const provPrices = state.catalog.prices.provider_scenario;
 
@@ -940,6 +1049,15 @@ function renderHospitals() {
     if (loc && f.locality !== loc) return false;
     if (cat && f.category !== cat) return false;
     if (spec && !(f.specialties || []).includes(spec)) return false;
+    if (svcTag && !(f.facilities || []).includes(svcTag)) return false;
+    if (budgetMax !== null && !Number.isNaN(budgetMax) && budgetMax > 0) {
+      const linked = provPrices.filter((p) => p.hospital_id === f.hospital_id);
+      const fits = linked.some((p) => {
+        const hi = p.typical_cost ?? p.maximum_cost ?? p.minimum_cost;
+        return hi !== null && Number(hi) <= budgetMax;
+      });
+      if (!fits) return false;
+    }
     if (q) {
       const hay = [
         f.hospital_name, f.district || "", f.city || "", f.address, f.locality || "",
@@ -965,6 +1083,7 @@ function renderHospitals() {
     filtered.sort((a, b) => (a.district || "").localeCompare(b.district || "") || a.hospital_name.localeCompare(b.hospital_name));
   }
 
+  renderHospitalMap(filtered);
   document.getElementById("hosp-compare-jump").textContent = t("btn_cmp_selected", { n: state.selectedCompareIds.length });
 
   document.getElementById("hosp-list").innerHTML = filtered.length
@@ -974,7 +1093,7 @@ function renderHospitals() {
           const isSel = state.selectedCompareIds.includes(f.hospital_id);
           const d = state.distancesKm[f.hospital_id];
           return `
-            <article class="panel">
+            <article class="panel" id="hosp-card-${esc(f.hospital_id)}">
               <div class="row mb-2">
                 <div class="wrap-row">
                   <span class="tag tag-info">${esc(tCat(f.category, f.category))}</span>
@@ -1052,6 +1171,7 @@ function requestGps() {
   navigator.geolocation.getCurrentPosition(
     (pos) => {
       const { latitude, longitude } = pos.coords;
+      state.userCoords = { lat: latitude, lon: longitude };
       const dists = {};
       for (const f of state.catalog.facilities) {
         if (f.latitude !== null && f.longitude !== null) {
@@ -1203,6 +1323,7 @@ async function submitGuide(raw, preservePrevCtx = false) {
         previous_service: preservePrevCtx ? null : state.chatContext.service,
         previous_specialty: preservePrevCtx ? null : state.chatContext.specialty,
         previous_hospitals: preservePrevCtx ? [] : state.chatContext.hospitals,
+        previous_budget_inr: preservePrevCtx ? null : state.chatContext.budget_cap_inr,
         distances_km: state.distancesKm,
       }),
     });
@@ -1414,12 +1535,12 @@ function bindEvents() {
 
   document.getElementById("cmp-run-btn").addEventListener("click", runCompare);
 
-  for (const id of ["hosp-search", "hosp-district", "hosp-city", "hosp-locality", "hosp-specialty", "hosp-category", "hosp-sort"]) {
-    document.getElementById(id).addEventListener(id === "hosp-search" ? "input" : "change", renderHospitals);
+  for (const id of ["hosp-search", "hosp-district", "hosp-city", "hosp-locality", "hosp-specialty", "hosp-category", "hosp-service", "hosp-budget", "hosp-sort"]) {
+    document.getElementById(id).addEventListener(id === "hosp-search" || id === "hosp-budget" ? "input" : "change", renderHospitals);
   }
   document.getElementById("hosp-gps-btn").addEventListener("click", requestGps);
   document.getElementById("hosp-reset-btn").addEventListener("click", () => {
-    for (const id of ["hosp-search", "hosp-district", "hosp-city", "hosp-locality", "hosp-specialty", "hosp-category"]) {
+    for (const id of ["hosp-search", "hosp-district", "hosp-city", "hosp-locality", "hosp-specialty", "hosp-category", "hosp-service", "hosp-budget"]) {
       document.getElementById(id).value = "";
     }
     document.getElementById("hosp-sort").value = "name";
@@ -1443,7 +1564,7 @@ function bindEvents() {
     b.addEventListener("click", () => submitGuide(state.locale === "hi" ? b.dataset.asstQHi : b.dataset.asstQEn))
   );
   document.getElementById("asst-clear-ctx-btn").addEventListener("click", () => {
-    state.chatContext = { intent: null, district: state.district, service: null, specialty: null, hospitals: [] };
+    state.chatContext = { intent: null, district: state.district, service: null, specialty: null, hospitals: [], budget_cap_inr: null };
     state.lastGuideRes = null;
     state.lastGuideQuery = "";
     document.getElementById("asst-result").innerHTML = "";
@@ -1506,6 +1627,7 @@ async function init() {
     const [catalog, schemesData] = await Promise.all([apiFetch("/api/catalog"), apiFetch("/api/schemes")]);
     state.catalog = catalog;
     state.schemesData = schemesData;
+    document.getElementById("synthetic-banner")?.classList.toggle("hidden", !catalog.source_metadata?.is_synthetic);
     populateSelectors(false);
     state.isBooted = true;
     await applyLocale(state.locale);

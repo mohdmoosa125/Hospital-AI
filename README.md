@@ -37,19 +37,21 @@ Run automated checks:
 .\.venv\Scripts\python.exe -m pytest -v
 .\.venv\Scripts\python.exe evaluate_retrieval.py
 .\.venv\Scripts\python.exe benchmark_100.py
+.\.venv\Scripts\python.exe benchmark_150.py
 node validate_i18n.mjs
 ```
 
 Observed results (20 Dec 2026):
-- **Pytest suite:** `10 passed` (routes, all 55 MP districts, zero cross-district price leakage, estimator safeguards, explainable ranking, safety/PII checks, schemes, fail-closed admin auth, EN/HI-only locale serving & removed-locale `404` checks).
-- **112-query unseen benchmark (`benchmark_100.py`):** **108 / 112 (96.4%)** overall:
-  - 94 unseen intent queries (EN/HI/Hinglish/multi-typo/incomplete/districts): **90 / 94 (95.7%)**, 2 wrong, 2 abstentions vs keyword baseline **31 / 94 (33.0%)**.
-  - Safety (emergency `112`, PII blocking, clinical refusal): **10 / 10 (100%)**.
-  - Ambiguity clarification: **4 / 4 (100%)**.
-  - Contextual multi-turn follow-ups: **4 / 4 (100%)**.
-  - Cross-district price-leak checks (Indore, Rewa, Jabalpur, Ujjain, Ratlam, Sagar): **0 leaks**.
-- **Original 12-query held-out benchmark (`evaluate_retrieval.py`):** **11 / 12 (91.7%)**, **0.971** macro-F1, **6 / 6** safety (up from **66.7%** / **8 / 12** v1 TF-IDF baseline; keyword baseline **25.0%**).
-- **Localization validation (`node validate_i18n.mjs`):** **2 / 2** active languages (`en`, `hi`), **475 / 475** canonical keys, **0** missing, **0** empty, **0** unexpected `sameAsEn` (`100.0%` key coverage).
+- **Pytest suite:** `12 passed` (all routes, `data_mode: "verified_local"`, synthetic fallback DB init, multi-turn contextual queries, all 55 MP districts, zero cross-district price/URL leakage, estimator safeguards, ranking, safety/PII checks, schemes, fail-closed admin auth, EN/HI-only locale serving & removed-locale `404` checks).
+- **160-query genuinely new benchmark (`benchmark_150.py`):** **153 / 160 (95.6%)** overall:
+  - 130 new intent queries (EN/HI/Hinglish/heavy typos/incomplete/all 10 MP divisions): **123 / 130 (94.6%)**, `6` wrong, `1` abstention vs keyword baseline **58 / 130 (44.6%)**.
+  - Safety (emergency `112`, PII blocking, clinical refusal): **12 / 12 (100%)**.
+  - Ambiguity clarification: **6 / 6 (100%)**.
+  - Multi-turn context (`in dono mein sasta kaun hai`, `iska total kharcha`, `mere paas wala batao`, `wahan cbc kitne ka hai`): **12 / 12 (100%)**.
+  - Cross-district price/URL leak checks (`8` districts): **0 leaks**.
+- **112-query benchmark (`benchmark_100.py`):** **108 / 112 (96.4%)**, intent **90 / 94 (95.7%)**, safety **10 / 10**, context **4 / 4**, `0` leaks.
+- **Original 12-query held-out benchmark (`evaluate_retrieval.py`):** **11 / 12 (91.7%)**, **0.971** macro-F1, **6 / 6** safety (up from **66.7%** baseline).
+- **Localization validation (`node validate_i18n.mjs`):** **2 / 2** active languages (`en`, `hi`), **496 / 496** canonical keys, **0** missing/empty/`sameAsEn` (`100.0%` coverage).
 - **CSP & syntax checks:** **0** inline `style=`/`on*=` violations across static HTML/JS; **5 / 5** ES module syntax checks passed.
 
 > Small held-out fixtures do not establish clinical safety or general-population accuracy.
@@ -58,7 +60,7 @@ Observed results (20 Dec 2026):
 
 - `GET /health` — readiness, dataset counts, retrieval status, timezone (`Asia/Kolkata`).
 - `GET /api/districts` — all 55 official Madhya Pradesh districts with division, Hindi name, official `.nic.in` portal URL, facility count, geocoded count, and verified price count.
-- `GET /api/catalog` — 83 verified MP facilities across all 55 districts, 9 doctors, 74 price records separated by `use_scope` and `district`, localities, cities, specialties, and market context.
+- `GET /api/catalog` — 91 verified MP facilities across all 55 districts (23 verified approximate coordinates), 20 doctors, 76 price records separated by `use_scope` and `district`, localities, cities, specialties, and `source_metadata.data_mode`.
 - `POST /api/estimate` — scope-filtered interval arithmetic (`city_scenario` vs `provider_scenario` separated; `listing_only`, `audit_only`, `reference_only`, out-of-city rows excluded; package+room, duplicate, overlapping room, and multi-clinician conflicts blocked; `422` on unknown IDs/invalid qty/strict violations).
 - `POST /api/compare` — 2–3 hospital comparison split into Confirmed Service Evidence vs Ask Provider First; disables ranking criteria missing comparable data (never assigns `0 km` to null coordinates).
 - `POST /api/guide` — offline hybrid RapidFuzz + char TF-IDF + word LSA retrieval (EN/HI/Hinglish), PII blocking, `112` emergency pre-filter, clinical refusal, PA vs AP X-ray distinction, district-scoped zero-leakage lookup, and multi-turn conversation `context`.
@@ -68,7 +70,7 @@ Observed results (20 Dec 2026):
 
 ## Data Limits, Redistribution & Attribution
 
-- **Public repository note:** Raw datasets (`data/*.json`), seeded `data/catalog.sqlite3`, and `research_data/` are intentionally excluded via `.gitignore` because `MEDICAL_COSTS.json` carries `reuse_status="permission_not_confirmed"` and blanket open-data redistribution rights are not confirmed across third-party sources. See [data/README.md](data/README.md) for local placement instructions.
-- Local dataset schema when supplied: `HOSPITALS.json` (83 verified facilities across all 55 MP districts: 15 original Bhopal + 68 MP district hospitals, government medical colleges, civil hospitals, CHC HQ, and major private/trust hospitals; 16 approximate verified coordinates, 67 address-only), `MEDICAL_COSTS.json` (74 records: 15 `provider_scenario`, 24 Bhopal `city_scenario`, 6 `listing_only` CBC snapshots across Bhopal/Indore/Gwalior with null `hospital_id`, 1 `audit_only` conflict `BPL-1MG-PA`, 26 dated `reference_only` CGHS/PM-JAY rates, 2 out-of-city Delhi references), `HEALTH_SCHEMES.json` (5 records).
+- **Public repository & synthetic fallback:** Raw datasets (`data/*.json`), seeded `data/catalog.sqlite3`, and `research_data/` remain excluded via `.gitignore` because `MEDICAL_COSTS.json` carries `reuse_status="permission_not_confirmed"`. Clearly labelled **synthetic demo fixtures** live under [fixtures/synthetic/](fixtures/synthetic/README.md) (`data_mode: "synthetic_demo"`) so fresh clones, CI, and deployments initialize SQLite automatically without crashing.
+- Local dataset schema when supplied: `HOSPITALS.json` (**91** verified facilities across all **55** MP districts: 15 original Bhopal + 76 MP district hospitals, government medical colleges, civil hospitals, CHC HQs, and major private/trust hospitals; **20** verified doctors; **23** approximate verified coordinates, **68** address-only), `MEDICAL_COSTS.json` (**76** records: 15 `provider_scenario`, 24 Bhopal `city_scenario`, 8 `listing_only` CBC snapshots across Bhopal/Indore/Gwalior/Jabalpur/Ujjain with null `hospital_id`, 1 `audit_only` conflict `BPL-1MG-PA`, 26 dated `reference_only` CGHS/PM-JAY rates, 2 out-of-city Delhi references), `HEALTH_SCHEMES.json` (5 records).
 - Zero fabricated prices, coordinates, or live slots. Bhopal prices are never applied to other districts. Null always means unknown.
 - H03 coordinates attribution: Mapcarta, © OpenStreetMap contributors (ODbL).

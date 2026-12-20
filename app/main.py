@@ -151,6 +151,7 @@ class GuideRequest(BaseModel):
     previous_service: str | None = Field(default=None, max_length=64)
     previous_specialty: str | None = Field(default=None, max_length=64)
     previous_hospitals: list[str] = Field(default_factory=list, max_length=5)
+    previous_budget_inr: float | None = Field(default=None, gt=0, le=10_000_000)
     distances_km: dict[str, float] = Field(default_factory=dict)
 
 
@@ -163,6 +164,7 @@ def health() -> dict[str, Any]:
         "status": "ok",
         "ready": bool(retriever and retriever.is_ready and DB_PATH.exists()),
         "retrieval_ready": bool(retriever and retriever.is_ready),
+        "data_mode": repo.get_data_mode() if DB_PATH.exists() else "uninitialized",
         "dataset_counts": counts,
         "timezone": "Asia/Kolkata",
     }
@@ -286,6 +288,7 @@ def guide(req: GuideRequest) -> dict[str, Any]:
         previous_service=req.previous_service,
         previous_specialty=req.previous_specialty,
         previous_hospitals=req.previous_hospitals,
+        previous_budget_inr=req.previous_budget_inr,
         distances_km=req.distances_km,
         facilities=repo.get_facilities(),
         prices=repo.get_prices(),

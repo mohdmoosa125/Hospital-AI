@@ -11,6 +11,12 @@
 - [x] Expanded searchable facility coverage across all 55 official Madhya Pradesh districts (`83` facilities, `16` verified geocoded, `74` strictly district-scoped price rows).
 - [x] Upgraded assistant to offline hybrid RapidFuzz + char TF-IDF + word LSA semantic similarity with multi-turn follow-up context and `benchmark_100.py` (`108/112` unseen queries, `0` cross-district leaks).
 
+## Completed in v0.6.0
+- [x] Automatic DB initialization with clearly labelled `fixtures/synthetic/` fallback for public clones, CI, and Render deployments (`data_mode: "synthetic_demo"`).
+- [x] Expanded verified MP records to **91 facilities, 20 doctors, 23 geocoded (11 districts), 76 price records, 55/55 districts** (added 8 GMCs, 11 doctors, Jabalpur & Ujjain CBC listings).
+- [x] Offline CSP-safe interactive SVG coordinate map, service & budget (`₹`) filters, itemized `Category`/`Min`/`Max` estimate table, and plain-language comparison recommendation banner.
+- [x] Multi-turn contextual memory for `"in dono mein sasta kaun hai"`, `"iska total kharcha"`, `"mere paas wala batao"`, and budget caps; verified with `benchmark_150.py` (`153/160`, `12/12` context, `0` leaks).
+
 ## Language & Review
 - [ ] Commission qualified human clinical/linguistic review of Hindi (`hi`) medical and scheme wording before live deployment.
 

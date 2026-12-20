@@ -742,6 +742,38 @@ footer.site-footer {
   color: var(--muted);
 }
 
+/* Offline CSP-safe Interactive MP Coordinate Map */
+.mp-map-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+.mp-map-svg {
+  width: 100%;
+  height: auto;
+  max-height: 310px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #edf5f3;
+  display: block;
+}
+.mp-map-pin { cursor: pointer; }
+.mp-map-pin:focus-visible { outline: 3px solid #eb972c; }
+.mp-map-pin circle { transition: r 0.12s ease; }
+.mp-map-label { font-size: 11px; fill: var(--navy-heading); font-weight: 700; pointer-events: none; }
+.mp-map-info {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #f8fbfc;
+  padding: 12px 14px;
+  font-size: 0.86rem;
+}
+.hosp-card-highlight { border-color: var(--teal) !important; box-shadow: 0 0 0 2px rgba(0, 109, 97, 0.25); }
+@media (max-width: 760px) {
+  .mp-map-wrap { grid-template-columns: 1fr; }
+}
+
 /* Standalone Admin Console Compatibility */
 .admin-shell { max-width: 1120px; margin: 0 auto; padding: 28px 20px; }
 .admin-login-box { max-width: 440px; margin: 48px auto; }

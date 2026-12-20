@@ -28,13 +28,82 @@ def test_health_and_counts(client: TestClient):
     body = r.json()
     assert body["ready"] is True
     assert body["retrieval_ready"] is True
+    assert body["data_mode"] == "verified_local"
     counts = body["dataset_counts"]
-    assert counts["facilities"] == 83
-    assert counts["doctors"] == 9
-    assert counts["prices"] == 74
+    assert counts["facilities"] == 91
+    assert counts["doctors"] == 20
+    assert counts["prices"] == 76
     assert counts["schemes"] == 5
-    assert counts["geocoded_facilities"] == 16
+    assert counts["geocoded_facilities"] == 23
     assert counts["districts_covered"] == 55
+
+
+def test_synthetic_fallback_initialization(tmp_path):
+    from app.db import CatalogRepository, seed_database
+
+    empty_dir = tmp_path / "empty_data"
+    empty_dir.mkdir()
+    syn_db = tmp_path / "syn.sqlite3"
+    result = seed_database(data_dir=empty_dir, db_path=syn_db)
+    assert result["data_mode"] == "synthetic_demo"
+    assert result["facilities"] == 3
+    syn_repo = CatalogRepository(db_path=syn_db)
+    assert syn_repo.get_data_mode() == "synthetic_demo"
+    assert syn_repo.get_source_metadata()["is_synthetic"] is True
+
+
+def test_multiturn_contextual_queries(client: TestClient):
+    # "in dono mein sasta kaun hai"
+    r1 = client.post(
+        "/api/guide",
+        json={
+            "query": "in dono mein sasta kaun hai",
+            "locale": "en",
+            "previous_hospitals": ["H12", "H06"],
+            "previous_service": "XR_CHEST_PA",
+            "previous_district": "Bhopal",
+        },
+    )
+    assert r1.status_code == 200
+    assert r1.json()["intent"] == "compare_providers"
+    assert "H12" in r1.json()["cited_ids"] and "H06" in r1.json()["cited_ids"]
+
+    # "iska total kharcha" with prior service CBC in Indore -> Indore only!
+    r2 = client.post(
+        "/api/guide",
+        json={
+            "query": "iska total kharcha",
+            "locale": "en",
+            "previous_service": "CBC",
+            "previous_district": "Indore",
+            "previous_budget_inr": 500,
+        },
+    )
+    assert r2.status_code == 200
+    assert r2.json()["intent"] == "cost_estimate"
+    assert "IND-LAL-CBC" in r2.json()["cited_ids"]
+    assert not any(cid.startswith("BPL-") for cid in r2.json()["cited_ids"])
+
+    # "mere paas wala batao" WITH GPS distances picks closest verified coordinate
+    r3 = client.post(
+        "/api/guide",
+        json={
+            "query": "mere paas wala batao",
+            "locale": "en",
+            "previous_hospitals": ["H02", "H04"],
+            "distances_km": {"H02": 9.4, "H04": 2.1},
+        },
+    )
+    assert r3.status_code == 200
+    assert r3.json()["cited_ids"][0] == "H04"
+
+    # "mere paas wala batao" WITHOUT GPS clarifies honestly
+    r4 = client.post(
+        "/api/guide",
+        json={"query": "mere paas wala batao", "locale": "en", "previous_hospitals": ["H02", "H04"]},
+    )
+    assert r4.status_code == 200
+    assert r4.json()["action"] == "clarify"
 
 
 def test_mp_55_districts_and_zero_price_leakage(client: TestClient):
@@ -91,15 +160,15 @@ def test_catalog_v2_integrity(client: TestClient):
     r = client.get("/api/catalog")
     assert r.status_code == 200
     data = r.json()
-    assert len(data["facilities"]) == 83
+    assert len(data["facilities"]) == 91
     for f in data["facilities"]:
         assert f["map_search"].startswith("https://www.google.com/maps/search/?api=1&query=")
     h03 = next(f for f in data["facilities"] if f["hospital_id"] == "H03")
     assert "OpenStreetMap" in h03["attribution"]
 
-    # CBC network snapshots remain unlinked (null hospital_id) & listing_only (3 Bhopal + 2 Indore + 1 Gwalior)
+    # CBC network snapshots remain unlinked (null hospital_id) & listing_only (3 Bhopal + 2 Indore + 1 Gwalior + 1 Jabalpur + 1 Ujjain)
     cbc = data["prices"]["listing_only"]
-    assert len(cbc) == 6
+    assert len(cbc) == 8
     assert all(p["hospital_id"] is None and p["use_scope"] == "listing_only" for p in cbc)
     assert data["prices"]["audit_only_ids"] == ["BPL-1MG-PA"]
     assert len(data["prices"]["out_of_city_reference"]) == 2
@@ -286,7 +355,7 @@ def test_admin_auth_fail_closed_and_audit(client: TestClient, monkeypatch: pytes
     assert audit["conflicting_snapshots"][0]["procedure_id"] == "BPL-1MG-PA"
     missing_ids = {m["hospital_id"] for m in audit["missing_coordinates"]}
     assert {"H09", "H10", "H12", "H13"}.issubset(missing_ids)
-    assert len(missing_ids) == 67
+    assert len(missing_ids) == 68
     assert audit["districts_covered"] == 55
     assert audit["retrieval_evaluation"]["safety"]["misses"] == 0
     assert all(p["passed"] for p in audit["preference_flip_checks"])
@@ -295,7 +364,7 @@ def test_admin_auth_fail_closed_and_audit(client: TestClient, monkeypatch: pytes
     rexp = client.get("/api/admin/export", headers=_basic_header("auditor_test", "test-secret-pw-999"))
     assert rexp.status_code == 200
     assert rexp.json()["included_count"] == 0
-    assert rexp.json()["excluded_count"] == 74
+    assert rexp.json()["excluded_count"] == 76
 
 
 def test_index_and_security_headers(client: TestClient):

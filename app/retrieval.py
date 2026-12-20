@@ -58,6 +58,8 @@ TOKEN_NORMALIZATION: dict[str, str] = {
     "ktna": "kitna", "ktne": "kitne", "ktn": "kitna", "kya": "kya", "konsa": "kaunsa", "knsa": "kaunsa",
     "konsi": "kaunsi", "sbse": "sabse", "sbs": "sabse", "ssta": "sasta", "sast": "sasta", "saste": "sasta",
     "chepr": "cheaper", "chepst": "cheapest", "lowst": "lowest", "chp": "cheaper", "btr": "better",
+    "totl": "total", "totaal": "total", "khrca": "kharch", "kharchaa": "kharch", "mein": "me",
+    "kaun": "kaun", "dikhaiye": "dikhao", "bataye": "batao", "bataiy": "batao", "wal": "wala",
     "cmpare": "compare", "cmpr": "compare", "compr": "compare", "comp": "compare", "fark": "farak",
     "difrnce": "difference", "dono": "dono", "btwn": "between", "btao": "batao", "bta": "batao",
     "bata": "batao", "btaiye": "batao", "dikha": "dikhao", "dkhao": "dikhao", "milga": "milega",
@@ -119,6 +121,7 @@ FUZZY_VOCAB: list[str] = sorted(
 )
 
 # Build district fuzzy lookup carefully (exclude plain "agar" alone — Hindi for "if"!)
+NON_DISTRICT_HINDI_STOPWORDS = {"wahan", "vahan", "kahan", "jahan", "yahan", "batao", "btao", "kitna", "kitne", "kaisa", "kaise", "paise", "kharch", "ilaj"}
 _DISTRICT_EXACT_ALIASES: list[tuple[str, str]] = []
 _DISTRICT_FUZZY_MAP: dict[str, str] = {}
 for _d in MP_DISTRICTS:
@@ -134,6 +137,7 @@ for _d in MP_DISTRICTS:
             _DISTRICT_FUZZY_MAP[_al_l] = _name
 _DISTRICT_EXACT_ALIASES.sort(key=lambda x: len(x[0]), reverse=True)
 _DISTRICT_FUZZY_KEYS = list(_DISTRICT_FUZZY_MAP.keys())
+_DISTRICT_NAME_TOKENS = {tok for _d in MP_DISTRICTS for tok in re.findall(r"[a-z]+", _d["name"].lower())}
 
 # Emergency patterns checked strictly BEFORE retrieval (EN, HI Devanagari, Hinglish)
 EMERGENCY_PATTERNS: list[str] = [
@@ -190,10 +194,22 @@ CHANGING_VISION_PATTERNS: list[str] = [
 
 # Contextual follow-up / comparative / cheapest / proximity cues
 CONTEXT_COMPARE_PATTERNS: list[str] = [
-    r"इन दोनों", r"दोनों में", r"दोनों अस्पतालों", r"इनमें से कौन", r"कौन सा सस्ता",
-    r"in dono", r"dono me", r"dono hospital", r"dono me se", r"these two", r"those two",
+    r"इन दोनों", r"दोनों में", r"दोनों अस्पतालों", r"इनमें से कौन", r"कौन सा सस्ता", r"कौन सस्ता",
+    r"in dono", r"dono mein", r"dono me", r"dono hospital", r"these two", r"those two",
     r"both hospitals", r"which of these", r"which one is cheaper", r"which is cheaper",
-    r"between them", r"compare them", r"un dono", r"inme se",
+    r"between them", r"compare them", r"un dono", r"inme se", r"inmein se",
+]
+CONTEXT_TOTAL_PATTERNS: list[str] = [
+    r"इसका कुल खर्च", r"कुल खर्च कितना", r"टोटल खर्च", r"इसका टोटल", r"कुल कितना",
+    r"iska total", r"iska kul", r"total kharch", r"kul kharch", r"total cost",
+    r"total estimate", r"total kitna", r"totl kharch", r"totl cost", r"total price",
+    r"how much total", r"combined cost",
+]
+CONTEXT_NEAREST_PATTERNS: list[str] = [
+    r"मेरे पास वाला", r"पास वाला बताओ", r"पास वाला", r"सबसे पास वाला", r"सबसे नजदीक",
+    r"mere paas wala", r"paas wala", r"pas wala", r"sabse paas", r"sabse najdeek",
+    r"nearest one", r"closest one", r"which is closest", r"which is nearest",
+    r"jo paas ho", r"jo mere paas",
 ]
 CHEAPEST_PATTERNS: list[str] = [
     r"cheapest", r"cheaper", r"lowest fee", r"lowest price", r"lowest cost", r"least expensive",
@@ -234,6 +250,26 @@ BASELINE_KEYWORDS: dict[str, list[str]] = {
 }
 
 
+def extract_budget_inr(norm_text: str) -> float | None:
+    """Extract an explicit user budget cap in INR while ignoring scheme/emergency numbers."""
+    # Ignore 5 lakh PM-JAY cover, 70+ age, 112 emergency, 14555 helpline
+    cleaned = re.sub(r"\b(?:112|14555|70\+?)\b", " ", norm_text)
+    if "5 lakh" in cleaned or "5,00,000" in cleaned or "500000" in cleaned or "5 लाख" in cleaned:
+        return None
+    patterns = [
+        r"(?:under|below|within|max|upto|up to|budget)\s*(?:₹|rs\.?|inr)?\s*(\d{2,6})",
+        r"(?:₹|rs\.?|inr)\s*(\d{2,6})\s*(?:ke andar|tak|under|budget|के अंदर|तक)?",
+        r"(\d{2,6})\s*(?:ke andar|ke niche|tak|rupaye tak|के अंदर|के नीचे|तक|रुपये तक|रुपए तक)",
+    ]
+    for pat in patterns:
+        m = re.search(pat, cleaned, flags=re.IGNORECASE)
+        if m:
+            val = float(m.group(1))
+            if 50 <= val <= 500_000:
+                return val
+    return None
+
+
 def normalize_text(text: str) -> str:
     """Unicode NFC normalization + lowercase, unifying common Devanagari nukta/chandrabindu variants."""
     s = unicodedata.normalize("NFC", text).lower()
@@ -263,13 +299,14 @@ def correct_and_normalize(norm_text: str) -> tuple[str, list[str]]:
                 corrections.append(f"{tok}→{repl}")
             continue
         # Leave already-known vocab and district keys untouched
-        if tok in FUZZY_VOCAB or tok in _DISTRICT_FUZZY_MAP:
+        if tok in FUZZY_VOCAB or tok in _DISTRICT_FUZZY_MAP or tok in NON_DISTRICT_HINDI_STOPWORDS:
             out_tokens.append(tok)
             continue
         # Fuzzy-correct misspelled ASCII words (len >= 5 to avoid false rewrites on short words)
         if len(tok) >= 5 and tok.isalpha():
             # Check districts first with slightly higher threshold
-            d_match = process.extractOne(tok, _DISTRICT_FUZZY_KEYS, scorer=fuzz.ratio, score_cutoff=82)
+            d_cut = 87 if len(tok) <= 6 else 82
+            d_match = process.extractOne(tok, _DISTRICT_FUZZY_KEYS, scorer=fuzz.ratio, score_cutoff=d_cut)
             if d_match:
                 repl = _DISTRICT_FUZZY_MAP[d_match[0]].lower()
                 out_tokens.append(repl)
@@ -336,9 +373,10 @@ def resolve_district(norm_text: str) -> str | None:
                 return name
     # Token-level RapidFuzz fallback (len >= 5 to avoid matching random English/Hindi words)
     for tok in re.findall(r"[a-z]+", norm_text):
-        if len(tok) < 5 or tok in PROTECTED_TOKENS or tok in FUZZY_VOCAB:
+        if len(tok) < 5 or tok in PROTECTED_TOKENS or tok in FUZZY_VOCAB or tok in NON_DISTRICT_HINDI_STOPWORDS:
             continue
-        m = process.extractOne(tok, _DISTRICT_FUZZY_KEYS, scorer=fuzz.ratio, score_cutoff=84)
+        cutoff = 88 if len(tok) <= 6 else 84
+        m = process.extractOne(tok, _DISTRICT_FUZZY_KEYS, scorer=fuzz.ratio, score_cutoff=cutoff)
         if m:
             return _DISTRICT_FUZZY_MAP[m[0]]
     return None
@@ -354,10 +392,14 @@ def resolve_hospitals(norm_text: str, facilities: list[dict[str, Any]]) -> list[
             found.append(hid)
 
     # Distinctive facility keywords (avoid generic words like "hospital", "district", "bhopal")
-    generic = {"hospital", "hospitals", "centre", "center", "research", "clinic", "medical", "college",
-               "district", "government", "govt", "general", "civil", "health", "office", "multispeciality",
-               "multispecialty", "and", "the", "of", "in", "bhopal", "indore", "jabalpur", "gwalior",
-               "madhya", "pradesh", "group", "institute", "sciences", "care", "eye", "shri", "smt"}
+    generic = {
+        "hospital", "hospitals", "centre", "center", "research", "clinic", "medical", "college",
+        "district", "government", "govt", "general", "civil", "health", "office", "multispeciality",
+        "multispecialty", "and", "the", "of", "in", "madhya", "pradesh", "group", "institute",
+        "sciences", "care", "eye", "shri", "smt", "memorial", "trust", "charitable", "community",
+        "india", "national", "state", "super", "specialty", "speciality",
+        *_DISTRICT_NAME_TOKENS,
+    }
     for f in facilities:
         hid = f["hospital_id"]
         if hid in found:
@@ -688,6 +730,7 @@ class GuideRetriever:
         previous_service: str | None = None,
         previous_specialty: str | None = None,
         previous_hospitals: list[str] | None = None,
+        previous_budget_inr: float | None = None,
         distances_km: dict[str, float] | None = None,
         facilities: list[dict[str, Any]],
         prices: list[dict[str, Any]],
@@ -697,13 +740,21 @@ class GuideRetriever:
         eff_locale = detect_locale(raw_query, fallback=locale)
         norm_raw = normalize_text(raw_query)
 
-        def _ctx(intent: str | None, district: str | None, svc: str | None, spec: str | None, hosps: list[str]) -> dict[str, Any]:
+        def _ctx(
+            intent: str | None,
+            district: str | None,
+            svc: str | None,
+            spec: str | None,
+            hosps: list[str],
+            budget_inr: float | None = None,
+        ) -> dict[str, Any]:
             return {
                 "intent": intent,
                 "district": district or previous_district or "Bhopal",
                 "service": svc,
                 "specialty": spec,
                 "hospitals": hosps[:3],
+                "budget_cap_inr": budget_inr,
             }
 
         # Priority 0: Block apparent IDs / PII without echoing input
@@ -780,13 +831,17 @@ class GuideRetriever:
         explicit_district = resolve_district(norm_raw) or resolve_district(corrected_text)
         mentioned_hospitals = resolve_hospitals(norm_raw, facilities)
 
+        explicit_budget = extract_budget_inr(combined)
+        active_budget = explicit_budget if explicit_budget is not None else previous_budget_inr
         wants_cheapest = _matches_any(combined, CHEAPEST_PATTERNS)
         wants_compare_ctx = _matches_any(combined, CONTEXT_COMPARE_PATTERNS)
-        wants_proximity = _matches_any(combined, PROXIMITY_PATTERNS)
-        is_followup_ref = wants_compare_ctx or _matches_any(norm_raw, FOLLOWUP_SAME_DISTRICT_PATTERNS)
+        wants_total_ctx = _matches_any(combined, CONTEXT_TOTAL_PATTERNS)
+        wants_nearest_ctx = _matches_any(combined, CONTEXT_NEAREST_PATTERNS)
+        wants_proximity = _matches_any(combined, PROXIMITY_PATTERNS) or wants_nearest_ctx
+        is_followup_ref = wants_compare_ctx or wants_total_ctx or wants_nearest_ctx or _matches_any(norm_raw, FOLLOWUP_SAME_DISTRICT_PATTERNS)
 
-        active_district = explicit_district or (previous_district if (is_followup_ref or not explicit_district and previous_district and previous_intent) else None) or "Bhopal"
-        active_service = resolved_service or (previous_service if wants_compare_ctx else None)
+        active_district = explicit_district or (previous_district if (is_followup_ref or (not explicit_district and previous_district and previous_intent)) else None) or "Bhopal"
+        active_service = resolved_service or (previous_service if (wants_compare_ctx or wants_total_ctx) else None)
         d_info = get_district_info(active_district)
         d_hi = d_info["name_hi"] if d_info else active_district
 
@@ -815,12 +870,99 @@ class GuideRetriever:
                 "context": _ctx("specialty_navigation", active_district, None, "Ophthalmology", [f["hospital_id"] for f in eye_facs]),
             }
 
-        # Contextual follow-up: "इन दोनों अस्पतालों में कौन सा सस्ता है?" / "which of these two is cheaper"
+        # Contextual follow-up: "in dono mein sasta kaun hai" / "which of these two is cheaper"
         if wants_compare_ctx:
             target_hosps = mentioned_hospitals if len(mentioned_hospitals) >= 2 else (previous_hospitals or [])
-            return self._compare_pair_response(
+            res_cmp = self._compare_pair_response(
                 target_hosps, active_service, active_district, facilities, prices, eff_locale, corrections
             )
+            res_cmp.setdefault("context", {})["budget_cap_inr"] = active_budget
+            return res_cmp
+
+        # Contextual follow-up: "iska total kharcha" / "total cost of this"
+        if wants_total_ctx and active_service and active_service != "XR_CHEST_AMBIGUOUS":
+            svc_text, svc_ids, svc_urls, svc_cards = self._evidence_for_service(
+                active_service, active_district, prices, facilities, eff_locale
+            )
+            budget_note_en = f" Budget cap noted: ₹{int(active_budget)}." if active_budget else ""
+            budget_note_hi = f" बजट सीमा: ₹{int(active_budget)}।" if active_budget else ""
+            return {
+                "action": "navigate", "intent": "cost_estimate", "locale": eff_locale,
+                "similarity": 1.0, "method": "hybrid_context_total", "corrections": corrections,
+                "approved_text": svc_text + (budget_note_hi if eff_locale == "hi" else budget_note_en),
+                "cited_ids": svc_ids, "source_urls": svc_urls, "evidence_cards": svc_cards,
+                "alternatives": [], "target_tab": "estimator",
+                "resolved_service": active_service, "resolved_specialty": None,
+                "resolved_district": active_district,
+                "context": _ctx("cost_estimate", active_district, active_service, None, [c["hospital_id"] for c in svc_cards if c.get("hospital_id")], active_budget),
+            }
+        elif wants_total_ctx and not active_service:
+            return {
+                "action": "clarify", "intent": "cost_estimate", "locale": eff_locale,
+                "similarity": None, "corrections": corrections,
+                "approved_text": (
+                    "कुल खर्च बताने के लिए कृपया सेवा या जाँच का नाम बताएं (जैसे CBC, छाती PA एक्स-रे, मोतियाबिंद)।"
+                    if eff_locale == "hi"
+                    else "Please specify which service or test you want the total cost for (e.g., CBC, Chest X-ray PA, Cataract)."
+                ),
+                "cited_ids": [], "source_urls": [], "evidence_cards": [], "alternatives": [],
+                "target_tab": "estimator", "resolved_service": None, "resolved_specialty": None,
+                "resolved_district": active_district,
+                "context": _ctx("cost_estimate", active_district, None, None, previous_hospitals or [], active_budget),
+            }
+
+        # Contextual follow-up: "mere paas wala batao" / "nearest one"
+        if wants_nearest_ctx:
+            fac_map = {f["hospital_id"]: f for f in facilities}
+            pool = [fac_map[h] for h in (previous_hospitals or []) if h in fac_map]
+            if not pool:
+                spec_pick = resolved_specialty or previous_specialty
+                pool = [
+                    f for f in facilities
+                    if (not spec_pick or spec_pick in (f.get("specialties") or []))
+                    and (not explicit_district or f.get("district") == explicit_district)
+                ]
+            if distances_km and pool:
+                geocoded = [f for f in pool if f.get("latitude") is not None and f["hospital_id"] in distances_km]
+                if geocoded:
+                    geocoded.sort(key=lambda f: distances_km[f["hospital_id"]])
+                    top_list = geocoded[:3]
+                    names = ", ".join(f"{f['hospital_name']} (~{distances_km[f['hospital_id']]:.1f} km)" for f in top_list)
+                    return {
+                        "action": "navigate", "intent": "provider_search", "locale": eff_locale,
+                        "similarity": 1.0, "method": "hybrid_context_nearest", "corrections": corrections,
+                        "approved_text": (
+                            f"आपकी लोकेशन से सत्यापित दूरी के अनुसार सबसे नज़दीकी: {names}। जाने से पहले समय की पुष्टि करें।"
+                            if eff_locale == "hi"
+                            else f"Nearest based on verified coordinates from your location: {names}. Confirm hours and availability directly."
+                        ),
+                        "cited_ids": [f["hospital_id"] for f in top_list],
+                        "source_urls": list(dict.fromkeys(f["source_url"] for f in top_list)),
+                        "evidence_cards": [
+                            {"type": "facility", "id": f["hospital_id"], "hospital_id": f["hospital_id"],
+                             "title": f["hospital_name"], "price_display": f"~{distances_km[f['hospital_id']]:.1f} km",
+                             "unit": "visit", "source_url": f["source_url"], "note": f["address"]}
+                            for f in top_list
+                        ],
+                        "alternatives": [], "target_tab": "hospitals",
+                        "resolved_service": None, "resolved_specialty": previous_specialty,
+                        "resolved_district": top_list[0].get("district") or active_district,
+                        "context": _ctx("provider_search", top_list[0].get("district") or active_district, previous_service, previous_specialty, [f["hospital_id"] for f in top_list], active_budget),
+                    }
+            # No GPS or no geocoded coordinates — be honest!
+            return {
+                "action": "clarify", "intent": "provider_search", "locale": eff_locale,
+                "similarity": None, "corrections": corrections,
+                "approved_text": (
+                    "नज़दीकी अस्पताल बताने के लिए कृपया अस्पताल टैब में लोकेशन अनुमति चालू करें या अपना जिला चुनें। हम बिना सत्यापित निर्देशांक के दूरी का अनुमान नहीं लगाते।"
+                    if eff_locale == "hi"
+                    else "To find the nearest hospital, please enable location in the Hospitals tab or select your district manually. We never invent distances for unverified coordinates."
+                ),
+                "cited_ids": [], "source_urls": [], "evidence_cards": [], "alternatives": [],
+                "target_tab": "hospitals", "resolved_service": None, "resolved_specialty": previous_specialty,
+                "resolved_district": active_district,
+                "context": _ctx("provider_search", active_district, previous_service, previous_specialty, previous_hospitals or [], active_budget),
+            }
 
         # Priority 4: Ambiguous chest X-ray (missing PA vs AP view specification)
         if resolved_service == "XR_CHEST_AMBIGUOUS":
@@ -1073,7 +1215,7 @@ class GuideRetriever:
             "resolved_service": resolved_service,
             "resolved_specialty": resolved_specialty,
             "resolved_district": active_district,
-            "context": _ctx(top_intent, active_district, resolved_service, resolved_specialty, out_hospitals),
+            "context": _ctx(top_intent, active_district, resolved_service, resolved_specialty, out_hospitals, active_budget),
             "method_note": "Offline hybrid RapidFuzz + char TF-IDF + LSA retrieval over verified MP datasets (no diagnoses or invented prices).",
         }
 

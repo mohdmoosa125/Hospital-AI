@@ -2,13 +2,13 @@
 
 ## Mission & Scope
 - **Goal:** Independent Indian public-information healthcare navigator focused on **all 55 districts of Madhya Pradesh** with national + MP health scheme discovery.
-- **Current Verified Data Scope:** 83 verified facilities across all 55 MP districts (15 original Bhopal + 68 MP district hospitals, government medical colleges, civil hospitals, CHC HQ, and major private/trust hospitals). Published tariffs currently cover Bhopal thoroughly plus select Indore/Gwalior entries. Districts without published prices display an honest zero-price notice and official `.nic.in` portal links — Bhopal prices are never applied to other districts.
+- **Current Verified Data Scope:** **91** verified facilities across all **55** MP districts (**20** verified doctors, **23** verified approximate coordinates, **76** strictly district-scoped price records across Bhopal, Indore, Gwalior, Jabalpur, and Ujjain). Unpriced districts show official `.nic.in` portals — Bhopal prices are never applied to other districts. Public clones without `data/*.json` auto-seed clearly labelled synthetic fixtures (`fixtures/synthetic/`, `data_mode: "synthetic_demo"`).
 - **Non-Affiliation:** Independent prototype. No government emblem, endorsement, diagnosis, prescription, test selection, binding quote, or live appointment availability claims.
 
 ## Architecture (Single Origin)
 - **Backend:** Python + FastAPI + Pydantic + SQLite (validated and seeded transactionally from local JSON at startup, then opened strictly read-only URI mode) + RapidFuzz + scikit-learn (`TfidfVectorizer` char n-gram `2–5` + word-level `TruncatedSVD` LSA semantic similarity).
 - **Frontend:** Vanilla HTML/CSS/ES modules (`static/index.html`, `static/styles.css`, `static/i18n.js`, `static/locales/en.js`, `static/locales/hi.js`, `static/app.js`, `static/aarogyam-hero.png`). Zero JS build step, zero external translation APIs or CDN fonts, strict CSP (`default-src 'self'; script-src 'self'; style-src 'self'`).
-- **Localization:** English (`en`) and Hindi (`hi`) only (475 canonical keys each, `localStorage` saves locale code only as `aarogyam_lang`, validated with `node validate_i18n.mjs`), plus Hinglish query understanding across search and assistant. Hospital proper names, street addresses, doctor names, official PDF codes, URLs, and numeric ₹ figures remain verbatim for medical accuracy.
+- **Localization:** English (`en`) and Hindi (`hi`) only (**496** canonical keys each, `localStorage` saves locale code only as `aarogyam_lang`, validated with `node validate_i18n.mjs`), plus Hinglish query understanding across search and assistant. Hospital proper names, street addresses, doctor names, official PDF codes, URLs, and numeric ₹ figures remain verbatim for medical accuracy.
 - **Protected Admin View:** Standalone `static/admin.html` + `static/admin.js` (not linked from patient UI). Requires `ADMIN_USERNAME` and `ADMIN_PASSWORD` env vars (fail-closed `503` when unset, `401` when invalid). Zero patient logs or queries stored.
 
 ## Key Safeguards

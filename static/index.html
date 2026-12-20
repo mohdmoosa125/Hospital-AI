@@ -74,6 +74,11 @@
   </div>
 
   <main id="main-content">
+    <!-- Synthetic Fixture Warning Banner (hidden when running verified local datasets) -->
+    <div id="synthetic-banner" class="wrap mt-2 hidden">
+      <div class="notice notice-warn" role="status" data-t="synth_banner">Running on synthetic demo fixtures (not real hospitals or prices).</div>
+    </div>
+
     <!-- Emergency Alert Sheet -->
     <div id="emergency-banner" class="wrap mt-2 hidden">
       <div class="notice notice-err row" role="alert">
@@ -464,6 +469,14 @@
                 <select id="hosp-category" class="field"><option value="" data-t="opt_all_types">All types</option></select>
               </div>
               <div>
+                <label class="field-label" for="hosp-service" data-t="lbl_service_filter">Facility / Service</label>
+                <select id="hosp-service" class="field"><option value="" data-t="opt_all_services">All services</option></select>
+              </div>
+              <div>
+                <label class="field-label" for="hosp-budget" data-t="lbl_hosp_budget">Max published fee (₹)</label>
+                <input type="number" id="hosp-budget" class="field" min="1" step="50" data-t-ph="ph_hosp_budget" placeholder="e.g., 500">
+              </div>
+              <div>
                 <label class="field-label" for="hosp-sort" data-t="lbl_sort">Sort by</label>
                 <select id="hosp-sort" class="field">
                   <option value="name" data-t="opt_sort_name">District &amp; name</option>
@@ -478,6 +491,19 @@
             </div>
           </details>
         </div>
+
+        <details class="disclosure mb-3" id="hosp-map-panel" open>
+          <summary id="hosp-map-summary">Interactive map of verified coordinates</summary>
+          <div class="disclosure-body">
+            <div class="mp-map-wrap">
+              <svg id="hosp-map-svg" class="mp-map-svg" viewBox="0 0 600 360" role="img" aria-label="Madhya Pradesh verified facility map"></svg>
+              <div id="hosp-map-info" class="mp-map-info">
+                <p class="mb-0" data-t="map_selected_hint">Click any pin on the map to inspect its address, distance, and link.</p>
+                <p class="note-sm mt-2 mb-0" data-t="map_note">Only facilities with verified coordinates are pinned. Address-only hospitals are excluded from the map — never fabricated.</p>
+              </div>
+            </div>
+          </div>
+        </details>
 
         <div id="hosp-list" class="grid-2"></div>
 
