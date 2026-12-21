@@ -1,0 +1,57 @@
+{
+  "document_id": "doc_c1a5204afe6e7955",
+  "title": "Hospitals | District Umaria, Govt of Madhya Pradesh | India",
+  "category": "hospitals",
+  "organization": "District Administration Umaria (NIC)",
+  "source_url": "https://umaria.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Umaria",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:26:15.733881+00:00",
+  "validated_at": "2026-12-21T05:26:47.450248+00:00",
+  "sha256": "c1a5204afe6e79559c4a1c3b8187f472234646678f4566e76718e0ef9a183e3b",
+  "size_bytes": 142279,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 278,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 82.0,
+  "quality_breakdown": {
+    "extraction": 18.0,
+    "readability": 20.0,
+    "relevance": 10.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\umaria_nic_in_hospitals_c1a5204afe6e.html",
+  "entities": {
+    "hospital_names": [
+      "District Hospital"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [
+      "07653222314"
+    ],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [
+      "222314",
+      "484661"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\umaria_nic_in_hospitals_c1a5204afe6e.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_c1a5204afe6e7955.json"
+}

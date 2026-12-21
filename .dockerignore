@@ -38,3 +38,10 @@ private/
 *.m4a
 *.zip
 _bmad-output/
+
+# Published runtime datasets (owner decision 2026-12-21: publish real data so hosted deployments answer with it)
+!data/HOSPITALS.json
+!data/MEDICAL_COSTS.json
+!data/HEALTH_SCHEMES.json
+!data/final/
+!data/final/**

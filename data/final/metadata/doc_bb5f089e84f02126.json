@@ -1,0 +1,72 @@
+{
+  "document_id": "doc_bb5f089e84f02126",
+  "title": "Complete Blood Count (CBC): MedlinePlus Medical Test",
+  "category": "diagnostics",
+  "organization": "U.S. National Library of Medicine (Public Domain)",
+  "source_url": "https://medlineplus.gov/lab-tests/",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "public_domain",
+  "publication_date": "",
+  "downloaded_at": "2026-12-20T23:07:53.976594+00:00",
+  "validated_at": "2026-12-21T05:26:46.969968+00:00",
+  "sha256": "bb5f089e84f0212660ca582dd012feaa71158e2dbe5d10480783a193d871a0af",
+  "size_bytes": 34892,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 7916,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 96.5,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 17.5,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\medlineplus_gov_complete-blood-count-cbc_bb5f089e84f0.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [
+      "Department of Health and Human Services"
+    ],
+    "phones": [],
+    "emails": [],
+    "urls": [
+      "https://medlineplus.gov/lab-tests/complete-blood-count-cbc/",
+      "https://my.clevelandclinic.org/health/diagnostics/24508-blood-tests",
+      "https://my.clevelandclinic.org/health/diagnostics/4053-complete-blood-count",
+      "https://www.ncbi.nlm.nih.gov/books/NBK604207/",
+      "https://www.mayoclinic.org/tests-procedures/complete-blood-count/about/pac-20384919",
+      "https://www.merckmanuals.com/home/multimedia/lab-tests/complete-blood-count",
+      "https://www.merckmanuals.com/home/multimedia/table/complete-blood-count-cbc",
+      "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/complete-blood-count",
+      "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/hematocrit",
+      "https://www.nhlbi.nih.gov/health-topics/blood-tests",
+      "https://www.nhlbi.nih.gov/sites/default/files/publications/nhlbi-ospeec-your-guide-to-anemia-booklet-release-508.pdf",
+      "https://kidshealth.org/en/parents/blood-tests.html",
+      "https://www.testing.com/tests/complete-blood-count-cbc/"
+    ],
+    "pin_codes": [
+      "604207"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [
+      "Complete Blood Count",
+      "CBC",
+      "Hemoglobin"
+    ],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\diagnostics\\medlineplus_gov_complete-blood-count-cbc_bb5f089e84f0.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_bb5f089e84f02126.json"
+}

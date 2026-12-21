@@ -1,0 +1,70 @@
+{
+  "document_id": "doc_4c762d979f3375ed",
+  "title": "Hospitals | Bhopal Division Website | India",
+  "category": "hospitals",
+  "organization": "District Administration Bhopal (NIC)",
+  "source_url": "https://bhopal.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Bhopal",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-20T23:08:27.745910+00:00",
+  "validated_at": "2026-12-21T05:26:46.723593+00:00",
+  "sha256": "4c762d979f3375edc223123d5c23361e1db5107b988e78854b08019172dd05ca",
+  "size_bytes": 198358,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 1087,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 94.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 15.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\bhopaldivisionmp_nic_in_hospitals_4c762d979f33.html",
+  "entities": {
+    "hospital_names": [
+      "Government Jai Prakash District Hospital",
+      "Hamidia Hospital"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [
+      "0755298260",
+      "0755255681"
+    ],
+    "emails": [],
+    "urls": [
+      "https://www.aiimsbhopal.edu.in",
+      "http://bmhrc.ac.in/",
+      "http://www.gmcbhopal.net/",
+      "http://www.kasturbahospital.org/"
+    ],
+    "pin_codes": [
+      "298260",
+      "462020",
+      "462038",
+      "255681",
+      "462001",
+      "462024"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "15 N/4, Main Road, Habibganj, Bhopal"
+    ]
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\bhopaldivisionmp_nic_in_hospitals_4c762d979f33.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_4c762d979f3375ed.json"
+}

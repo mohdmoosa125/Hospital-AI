@@ -1,0 +1,60 @@
+{
+  "document_id": "doc_8e9cd5c7d7e6724e",
+  "title": "Hernia | MedlinePlus",
+  "category": "medical_guidelines",
+  "organization": "U.S. National Library of Medicine (Public Domain)",
+  "source_url": "https://medlineplus.gov/healthtopics.html",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "public_domain",
+  "publication_date": "",
+  "downloaded_at": "2026-12-20T23:26:05.265143+00:00",
+  "validated_at": "2026-12-21T05:26:47.123469+00:00",
+  "sha256": "8e9cd5c7d7e6724e41a750534d3f49c74b97da78a205cd2ca469a9504fe06fce",
+  "size_bytes": 110759,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 6000,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 96.7,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 17.5,
+    "source_authority": 19.2,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\medlineplus_gov_hernia_8e9cd5c7d7e6.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [
+      "Pediatrics"
+    ],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [
+      "https://medlineplus.gov/hernia.html"
+    ],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [
+      "ultrasound"
+    ],
+    "procedures": [
+      "Hernia Repair"
+    ],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "MEDICAL ENCYCLOPEDIA"
+    ]
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\medlineplus_gov_hernia_8e9cd5c7d7e6.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_8e9cd5c7d7e6724e.json"
+}

@@ -1,16 +1,18 @@
-# Local Datasets Directory
+# Datasets Directory
 
-Raw JSON datasets (`HOSPITALS.json`, `MEDICAL_COSTS.json`, `HEALTH_SCHEMES.json`) and the seeded SQLite file (`catalog.sqlite3`) are intentionally **excluded from the public repository** via `.gitignore`.
+## Published in this repository
 
-## Why Excluded
+- `HOSPITALS.json`, `MEDICAL_COSTS.json`, `HEALTH_SCHEMES.json` — catalogue sources.
+- `final/` — approved documents (metadata + extracted text) used by the RAG search.
 
-All 67 records in `MEDICAL_COSTS.json` carry `"reuse_status": "permission_not_confirmed"`, and no blanket open-data redistribution licence has been verified across all third-party published sources (CGHS, PM-JAY, hospital web pages, booking directories, and map coordinates).
+These are committed so a fresh clone or a hosted deployment answers with the real catalogue instead of the synthetic demo fixtures.
 
-## Local Setup
+**Licensing note:** records in `MEDICAL_COSTS.json` carry `"reuse_status": "permission_not_confirmed"`, and no blanket open-data redistribution licence has been verified across all third-party sources (CGHS, PM-JAY, hospital web pages, booking directories, map coordinates). Prices are informational, dated, and must be verified with the provider.
 
-Place your authorized local copies in this directory before starting the server:
-- `data/HOSPITALS.json`
-- `data/MEDICAL_COSTS.json`
-- `data/HEALTH_SCHEMES.json`
+## Generated on startup (not committed)
 
-On startup, `app/db.py` validates schemas, checks for duplicate IDs / invalid ranges / unsafe URLs, seeds `data/catalog.sqlite3` transactionally, and opens it strictly read-only.
+- `catalog.sqlite3` — `app/db.py` validates the JSON (duplicate IDs, invalid ranges, unsafe URLs), seeds it transactionally, and opens it read-only.
+- `chromadb/` — the vector index; built automatically from `final/` and the catalogue when empty.
+- `rag/`, `processed/` — local embedding model and intermediate pipeline output.
+
+If the three JSON files are missing, the app falls back to clearly labelled synthetic fixtures in `fixtures/synthetic/`.

@@ -1,0 +1,61 @@
+{
+  "document_id": "doc_f22ca39cc183d91a",
+  "title": "Hospitals | District Burhanpur, Government of Madhya Pradesh | India",
+  "category": "hospitals",
+  "organization": "District Administration Burhanpur (NIC)",
+  "source_url": "https://burhanpur.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Burhanpur",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:25:40.642003+00:00",
+  "validated_at": "2026-12-21T05:26:46.727905+00:00",
+  "sha256": "f22ca39cc183d91afca1ac960a477d740d0efa997d22dd8e5bc3f6c8cb96b3fd",
+  "size_bytes": 145881,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 517,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 89.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 10.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\burhanpur_nic_in_hospitals_f22ca39cc183.html",
+  "entities": {
+    "hospital_names": [
+      "Govt. District Hospital",
+      "District Hospital",
+      "Government Autonomous Ayurveda College and Hospital"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [
+      "07325241573"
+    ],
+    "emails": [],
+    "urls": [
+      "https://gaacburhanpur.co.in/"
+    ],
+    "pin_codes": [
+      "450331",
+      "241573"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\burhanpur_nic_in_hospitals_f22ca39cc183.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_f22ca39cc183d91a.json"
+}

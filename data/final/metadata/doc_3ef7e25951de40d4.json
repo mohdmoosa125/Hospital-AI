@@ -1,0 +1,66 @@
+{
+  "document_id": "doc_3ef7e25951de40d4",
+  "title": "Hypertension",
+  "category": "medical_guidelines",
+  "organization": "World Health Organization (WHO)",
+  "source_url": "https://www.who.int/news-room/fact-sheets",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "open_access",
+  "publication_date": "",
+  "downloaded_at": "2026-12-20T23:25:46.212011+00:00",
+  "validated_at": "2026-12-21T05:26:47.588576+00:00",
+  "sha256": "3ef7e25951de40d4d826c1bb5a4f42452285acfc2a160f07ce49d5d0812ea442",
+  "size_bytes": 226777,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 9503,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 94.6,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 15.0,
+    "source_authority": 19.6,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\www_who_int_hypertension_3ef7e25951de.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [
+      "25 September 2025",
+      "23 September 2025",
+      "31 July 2025",
+      "10 September 2026",
+      "8 December 2026",
+      "6 October 2026"
+    ],
+    "diagnostic_tests": [
+      "blood sugar"
+    ],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "25 September 2025",
+      "23 September 2025",
+      "31 July 2025",
+      "10 September 2026",
+      "8 December 2026",
+      "6 October 2026"
+    ]
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\www_who_int_hypertension_3ef7e25951de.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_3ef7e25951de40d4.json"
+}

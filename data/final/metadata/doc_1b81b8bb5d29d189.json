@@ -1,0 +1,75 @@
+{
+  "document_id": "doc_1b81b8bb5d29d189",
+  "title": "Liver Function Tests: MedlinePlus Medical Test",
+  "category": "diagnostics",
+  "organization": "U.S. National Library of Medicine (Public Domain)",
+  "source_url": "https://medlineplus.gov/lab-tests/",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "public_domain",
+  "publication_date": "",
+  "downloaded_at": "2026-12-20T23:07:57.313529+00:00",
+  "validated_at": "2026-12-21T05:26:47.175646+00:00",
+  "sha256": "1b81b8bb5d29d18941e67fc36337c98d4406261c5fdafe412c6d9b0bb48adc8e",
+  "size_bytes": 39155,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 9868,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 96.5,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 17.5,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\medlineplus_gov_liver-function-tests_1b81b8bb5d29.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [
+      "Department of Health and Human Services"
+    ],
+    "phones": [],
+    "emails": [],
+    "urls": [
+      "https://medlineplus.gov/lab-tests/liver-function-tests/",
+      "https://my.clevelandclinic.org/health/diagnostics/17662-liver-function-tests",
+      "https://www.ncbi.nlm.nih.gov/books/NBK482489/",
+      "https://www.mayoclinic.org/tests-procedures/liver-function-tests/about/pac-20394595",
+      "https://www.merckmanuals.com/home/liver-and-gallbladder-disorders/diagnosis-of-liver-gallbladder-and-biliary-disorders/liver-blood-tests",
+      "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/bile-duct",
+      "https://kidshealth.org/en/parents/labtest6.html",
+      "https://www.testing.com/glossary/#biopsy",
+      "https://www.testing.com/tests/lactate-dehydrogenase-ldh/",
+      "https://www.testing.com/tests/liver-panel/",
+      "https://ufhealth.org/conditions-and-treatments/liver-function-tests",
+      "https://www.urmc.rochester.edu/encyclopedia/content.aspx?ContentTypeID=167&ContentID=liver_panel",
+      "https://patient.uwhealth.org/healthwise/article/en-us/hw144350"
+    ],
+    "pin_codes": [
+      "482489",
+      "144350"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [
+      "LFT",
+      "liver function test",
+      "Biopsy"
+    ],
+    "procedures": [
+      "Biopsy"
+    ],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\diagnostics\\medlineplus_gov_liver-function-tests_1b81b8bb5d29.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_1b81b8bb5d29d189.json"
+}

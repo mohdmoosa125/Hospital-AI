@@ -1,0 +1,60 @@
+{
+  "document_id": "doc_6c08190a03f5ca2b",
+  "title": "Hospitals | District Khandwa, Government of Madhya Pradesh | India",
+  "category": "hospitals",
+  "organization": "District Administration Khandwa (NIC)",
+  "source_url": "https://khandwa.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Khandwa",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:23:56.744574+00:00",
+  "validated_at": "2026-12-21T05:26:46.804977+00:00",
+  "sha256": "6c08190a03f5ca2b014b0fa0bcfa11d1927a7c5d993fca82a8e554f8efb54889",
+  "size_bytes": 173996,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 654,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 91.5,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 12.5,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\khandwa_nic_in_hospitals_6c08190a03f5.html",
+  "entities": {
+    "hospital_names": [
+      "District Hospital",
+      "Government Medical College"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [
+      "07332224107",
+      "07332245000"
+    ],
+    "emails": [],
+    "urls": [
+      "http://www.gmckhandwa.org/"
+    ],
+    "pin_codes": [
+      "450001"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\khandwa_nic_in_hospitals_6c08190a03f5.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_6c08190a03f5ca2b.json"
+}

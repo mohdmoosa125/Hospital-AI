@@ -1,0 +1,60 @@
+{
+  "document_id": "doc_41ebaeed0b317286",
+  "title": "Hospitals | District Administration Mandsaur, Government of Madhya Pradesh | India",
+  "category": "hospitals",
+  "organization": "District Administration Mandsaur (NIC)",
+  "source_url": "https://mandsaur.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Mandsaur",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:23:58.382209+00:00",
+  "validated_at": "2026-12-21T05:26:46.822303+00:00",
+  "sha256": "41ebaeed0b31728692a42910043442ee89f02b931324417b42117d1e415a5962",
+  "size_bytes": 135283,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 352,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 82.0,
+  "quality_breakdown": {
+    "extraction": 18.0,
+    "readability": 20.0,
+    "relevance": 10.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\mandsaur_nic_in_hospitals_41ebaeed0b31.html",
+  "entities": {
+    "hospital_names": [
+      "Civil Hospital"
+    ],
+    "specialties": [
+      "Orthopedic"
+    ],
+    "departments": [],
+    "phones": [
+      "07422406170"
+    ],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [
+      "458001"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [
+      "SH-31"
+    ],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\mandsaur_nic_in_hospitals_41ebaeed0b31.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_41ebaeed0b317286.json"
+}

@@ -1,0 +1,61 @@
+{
+  "document_id": "doc_8208b224c72b496a",
+  "title": "Hospitals | District Narsinghpur, Government of Madhya Pradesh | India",
+  "category": "hospitals",
+  "organization": "District Administration Narsinghpur (NIC)",
+  "source_url": "https://narsinghpur.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Narsinghpur",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:25:55.735406+00:00",
+  "validated_at": "2026-12-21T05:26:47.329394+00:00",
+  "sha256": "8208b224c72b496a2b89459ea09b76250e52e3d20458d4e1d84a283d578a2ee2",
+  "size_bytes": 136566,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 447,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 91.5,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 12.5,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\narsinghpur_nic_in_hospitals_8208b224c72b.html",
+  "entities": {
+    "hospital_names": [
+      "District Hospital",
+      "Government Hospital"
+    ],
+    "specialties": [],
+    "departments": [
+      "Bhabha Ward"
+    ],
+    "phones": [
+      "07792235056"
+    ],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [
+      "487001",
+      "235056",
+      "487551"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\narsinghpur_nic_in_hospitals_8208b224c72b.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_8208b224c72b496a.json"
+}

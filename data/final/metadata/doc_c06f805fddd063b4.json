@@ -1,0 +1,60 @@
+{
+  "document_id": "doc_c06f805fddd063b4",
+  "title": "Hospitals | District Sehore, Government of Madhya Pradesh | India",
+  "category": "hospitals",
+  "organization": "District Administration Sehore (NIC)",
+  "source_url": "https://sehore.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Sehore",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:23:40.143699+00:00",
+  "validated_at": "2026-12-21T05:26:47.400742+00:00",
+  "sha256": "c06f805fddd063b44c9eaad22cf517bf3825f4376cb1f01db1285c29c1af5557",
+  "size_bytes": 146965,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 323,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 82.0,
+  "quality_breakdown": {
+    "extraction": 18.0,
+    "readability": 20.0,
+    "relevance": 10.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\sehore_nic_in_hospitals_c06f805fddd0.html",
+  "entities": {
+    "hospital_names": [
+      "Civil Hospital"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [
+      "07563276498",
+      "07560245588"
+    ],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [
+      "276498",
+      "466331",
+      "245588",
+      "466116"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\sehore_nic_in_hospitals_c06f805fddd0.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_c06f805fddd063b4.json"
+}

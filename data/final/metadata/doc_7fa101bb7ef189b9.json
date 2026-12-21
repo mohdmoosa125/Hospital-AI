@@ -1,0 +1,58 @@
+{
+  "document_id": "doc_7fa101bb7ef189b9",
+  "title": "Tuberculosis",
+  "category": "medical_guidelines",
+  "organization": "World Health Organization (WHO)",
+  "source_url": "https://www.who.int/news-room/fact-sheets",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "open_access",
+  "publication_date": "",
+  "downloaded_at": "2026-12-20T23:25:48.901646+00:00",
+  "validated_at": "2026-12-21T05:26:47.707547+00:00",
+  "sha256": "7fa101bb7ef189b9ceeb239324ea61176724802555ee127f6da009d0d6ff872b",
+  "size_bytes": 223785,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 11445,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 94.6,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 15.0,
+    "source_authority": 19.6,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\www_who_int_tuberculosis_7fa101bb7ef1.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [
+      "paediatric"
+    ],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [
+      "12 November 2026"
+    ],
+    "diagnostic_tests": [
+      "blood sugar"
+    ],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "12 November 2026"
+    ]
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\www_who_int_tuberculosis_7fa101bb7ef1.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_7fa101bb7ef189b9.json"
+}

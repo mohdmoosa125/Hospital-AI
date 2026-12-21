@@ -1,0 +1,70 @@
+{
+  "document_id": "doc_4c2cfe28cf54e6c9",
+  "title": "R.K. Hospital and Research Centre, Bhopal / RK-general-surgery",
+  "category": "pricing",
+  "organization": "R.K. Hospital and Research Centre",
+  "source_url": "https://www.rkhospital.com/general-surgeon-in-bhopal",
+  "state": "Madhya Pradesh",
+  "city": "Bhopal",
+  "language": "en",
+  "license_status": "permission_not_confirmed_research_only",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:39:11.792854+00:00",
+  "validated_at": "2026-12-21T05:39:11.792854+00:00",
+  "sha256": "4c2cfe28cf54e6c9ec0e0fdb39339e6db56d07064fde8801175114d228a537e3",
+  "size_bytes": 2353,
+  "file_kind": "pdf",
+  "page_count": 1,
+  "total_chars": 459,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 86.5,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 12.5,
+    "source_authority": 14.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\pdfs\\RK-general-surgery_4c2cfe28cf54.pdf",
+  "entities": {
+    "hospital_names": [
+      "R.K. Hospital"
+    ],
+    "specialties": [
+      "General surgery"
+    ],
+    "departments": [
+      "Rajesh Kanungo Department",
+      "surgery Weekday and Saturday OPD",
+      "PM Sunday OPD"
+    ],
+    "phones": [
+      "07554260605"
+    ],
+    "emails": [],
+    "urls": [
+      "https://www.rkhospital.com/general-surgeon-in-bhopal"
+    ],
+    "pin_codes": [],
+    "currency_inr_values": [
+      500.0
+    ],
+    "price_ranges": [],
+    "dates": [
+      "2026-12-21"
+    ],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "INR 500"
+    ]
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\RK-general-surgery_4c2cfe28cf54.pdf",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_4c2cfe28cf54e6c9.json",
+  "one_record_per_page": true,
+  "hospital_name": "R.K. Hospital and Research Centre, Bhopal"
+}

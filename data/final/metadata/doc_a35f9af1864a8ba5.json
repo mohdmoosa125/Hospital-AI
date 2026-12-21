@@ -1,0 +1,67 @@
+{
+  "document_id": "doc_a35f9af1864a8ba5",
+  "title": "Maternal mortality",
+  "category": "medical_guidelines",
+  "organization": "World Health Organization (WHO)",
+  "source_url": "https://www.who.int/news-room/fact-sheets",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "open_access",
+  "publication_date": "",
+  "downloaded_at": "2026-12-20T23:25:58.351260+00:00",
+  "validated_at": "2026-12-21T05:26:47.666836+00:00",
+  "sha256": "a35f9af1864a8ba51150735e504a29bbd223518aa8a8a86f6e996d4515fa6221",
+  "size_bytes": 221342,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 11050,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 97.1,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 17.5,
+    "source_authority": 19.6,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\www_who_int_maternal-mortality_a35f9af1864a.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [
+      "https://data.unicef.org/topic/maternal-health/delivery-care/",
+      "https://doi.org/10.1080/16549716.2021.1974677"
+    ],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [
+      "7 April 2025",
+      "24 November 2026",
+      "10 April 2024",
+      "6 October 2026",
+      "30 October 2025"
+    ],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [
+      "COVID-19"
+    ],
+    "headings": [
+      "7 April 2025",
+      "24 November 2026",
+      "10 April 2024",
+      "6 October 2026",
+      "30 October 2025"
+    ]
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\www_who_int_maternal-mortality_a35f9af1864a.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_a35f9af1864a8ba5.json"
+}

@@ -1,0 +1,83 @@
+{
+  "document_id": "doc_04bbc53cce6b1ec9",
+  "title": "Children Hospital in Bhopal | Neonatal Intensive Care Unit | Pediatrics & Neonatology - Bansal Hospital Bhopal",
+  "category": "services",
+  "organization": "Bansal Hospital, Shahpura, Bhopal",
+  "source_url": "https://bansalhospital.com/",
+  "state": "Madhya Pradesh",
+  "city": "Bhopal",
+  "language": "en",
+  "license_status": "permission_not_confirmed_research_only",
+  "publication_date": "",
+  "downloaded_at": "2026-12-20T23:26:46.541339+00:00",
+  "validated_at": "2026-12-21T05:26:46.686250+00:00",
+  "sha256": "04bbc53cce6b1ec9fa9a8ace65004f71ae935de43352f57340e41cdd12c374ce",
+  "size_bytes": 169122,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 3290,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 97.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 17.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\bansalhospital_com_pediatrics_04bbc53cce6b.html",
+  "entities": {
+    "hospital_names": [
+      "Bansal Hospital"
+    ],
+    "specialties": [
+      "Pediatrics",
+      "Anaesthesiology",
+      "Cardiology",
+      "Dermatology",
+      "ENT",
+      "Gastroenterology",
+      "oncology",
+      "Internal Medicine",
+      "Nephrology",
+      "Neurology",
+      "Obstetrics",
+      "Gynaecology",
+      "Ophthalmology",
+      "Orthopedics",
+      "Pathology",
+      "Psychiatry",
+      "Radiology",
+      "Urology",
+      "Paediatric",
+      "Pediatric",
+      "Paediatrics"
+    ],
+    "departments": [
+      "Neonatal Intensive Care Unit",
+      "The Pediatrics Department",
+      "with our Neonatal Intensive Care Unit",
+      "Paediatric Intensive Care Unit"
+    ],
+    "phones": [],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [
+      "Laparoscopic Surgery"
+    ],
+    "room_categories": [
+      "Nicu"
+    ],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\bansalhospital_com_pediatrics_04bbc53cce6b.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_04bbc53cce6b1ec9.json"
+}

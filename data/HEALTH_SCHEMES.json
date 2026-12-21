@@ -1,0 +1,134 @@
+[
+  {
+    "scheme_id": "PMJAY",
+    "family": "PMJAY",
+    "scheme_name": "Ayushman Bharat — Pradhan Mantri Jan Arogya Yojana (PM-JAY)",
+    "eligibility": "Eligible SECC / priority families listed on official NHA beneficiary portal. Verify officially before admission.",
+    "coverage": "Cashless secondary and tertiary hospitalization cover up to ₹5,00,000 per family per year at empanelled hospitals.",
+    "exclusions": [
+      "Routine standalone OPD consultations not linked to hospitalization.",
+      "Must confirm active hospital & procedure empanelment."
+    ],
+    "next_step": "Verify at beneficiary.nha.gov.in or call toll-free helpline 14555. Visit the Ayushman Mitra desk at the hospital.",
+    "verification_url": "https://beneficiary.nha.gov.in/",
+    "source_urls": [
+      "https://beneficiary.nha.gov.in/",
+      "https://pmjay.gov.in/"
+    ],
+    "source_date": "2026-01-01",
+    "discover_all": [
+      [
+        "care",
+        "in",
+        [
+          "hospitalization",
+          "senior_care"
+        ]
+      ]
+    ]
+  },
+  {
+    "scheme_id": "MP_NIRAMAYAM",
+    "family": "PMJAY",
+    "scheme_name": "Ayushman Bharat Niramayam — Madhya Pradesh",
+    "eligibility": "Eligible Madhya Pradesh resident families (SECC, NFSA ration card, Sambal, and state-specified categories).",
+    "coverage": "State implementation of cashless inpatient package cover up to ₹5,00,000 per family per year at empanelled MP hospitals.",
+    "exclusions": [
+      "Applies only to Madhya Pradesh residents meeting official criteria.",
+      "Confirm hospital package availability prior to admission."
+    ],
+    "next_step": "Check eligibility at ayushmanbharat.mp.gov.in or call 1800-233-2085.",
+    "verification_url": "https://ayushmanbharat.mp.gov.in/",
+    "source_urls": [
+      "https://ayushmanbharat.mp.gov.in/"
+    ],
+    "source_date": "2026-01-01",
+    "discover_all": [
+      [
+        "state",
+        "eq",
+        "MP"
+      ]
+    ]
+  },
+  {
+    "scheme_id": "PMJAY_70",
+    "family": "PMJAY",
+    "scheme_name": "Ayushman Vay Vandana Card (Senior Citizens 70+)",
+    "eligibility": "All Indian senior citizens aged 70 years and above (verify existing government cover rules officially).",
+    "coverage": "Up to ₹5,00,000 annual cashless inpatient cover for eligible senior citizens under Ayushman Bharat PM-JAY.",
+    "exclusions": [
+      "Age 70+ required.",
+      "Beneficiaries of existing government health schemes may need to choose one route per official rules."
+    ],
+    "next_step": "Enrol or verify status at beneficiary.nha.gov.in or the Ayushman App (call 14555).",
+    "verification_url": "https://beneficiary.nha.gov.in/",
+    "source_urls": [
+      "https://beneficiary.nha.gov.in/"
+    ],
+    "source_date": "2026-01-01",
+    "discover_all": [
+      [
+        "age_years",
+        "gte",
+        70
+      ]
+    ]
+  },
+  {
+    "scheme_id": "JSSK",
+    "family": "JSSK",
+    "scheme_name": "Janani Shishu Suraksha Karyakram (JSSK)",
+    "eligibility": "Pregnant women delivering in public health institutions and sick newborns/infants (up to 1 year) in public facilities.",
+    "coverage": "Free delivery (normal/C-section), essential drugs, diagnostics, diet, blood, and referral transport at government health facilities.",
+    "exclusions": [
+      "Applies to public/government health facilities (not private hospitals)."
+    ],
+    "next_step": "Contact your nearest PHC, CHC, District Hospital maternity wing, or local ASHA/ANM worker.",
+    "verification_url": "https://nhm.gov.in/",
+    "source_urls": [
+      "https://nhm.gov.in/",
+      "https://www.nhmmp.gov.in/"
+    ],
+    "source_date": "2026-01-01",
+    "discover_all": [
+      [
+        "care",
+        "in",
+        [
+          "delivery",
+          "sick_infant"
+        ]
+      ]
+    ]
+  },
+  {
+    "scheme_id": "MP_RBSK",
+    "family": "RBSK",
+    "scheme_name": "Rashtriya Bal Swasthya Karyakram (RBSK) — Madhya Pradesh",
+    "eligibility": "Children from birth to 18 years in Madhya Pradesh screened through Anganwadi centres, government schools, or public health teams.",
+    "coverage": "Child health screening, early intervention, and referral services through District Early Intervention Centres (DEIC).",
+    "exclusions": [
+      "Applies to children aged ≤18 years in Madhya Pradesh."
+    ],
+    "next_step": "Ask your local Anganwadi centre, government school, or DEIC at the District Hospital.",
+    "verification_url": "https://www.nhmmp.gov.in/",
+    "source_urls": [
+      "https://www.nhmmp.gov.in/",
+      "https://nhm.gov.in/"
+    ],
+    "source_date": "2026-01-01",
+    "discover_all": [
+      [
+        "state",
+        "eq",
+        "MP"
+      ],
+      [
+        "age_years",
+        "lte",
+        18
+      ]
+    ]
+  }
+]

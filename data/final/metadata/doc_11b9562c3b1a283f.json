@@ -1,0 +1,57 @@
+{
+  "document_id": "doc_11b9562c3b1a283f",
+  "title": "Hospitals | District Datia, Government of Madhya Pradesh | India",
+  "category": "hospitals",
+  "organization": "District Administration Datia (NIC)",
+  "source_url": "https://datia.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Datia",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:24:07.297113+00:00",
+  "validated_at": "2026-12-21T05:26:46.745943+00:00",
+  "sha256": "11b9562c3b1a283fdb543137d165fd4b73a5aba1f119f4854d78e3d8c0259787",
+  "size_bytes": 135463,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 249,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 82.0,
+  "quality_breakdown": {
+    "extraction": 18.0,
+    "readability": 20.0,
+    "relevance": 10.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\datia_nic_in_hospitals_11b9562c3b1a.html",
+  "entities": {
+    "hospital_names": [
+      "District Hospital"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [
+      "07522234553"
+    ],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [
+      "234553",
+      "475661"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\datia_nic_in_hospitals_11b9562c3b1a.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_11b9562c3b1a283f.json"
+}

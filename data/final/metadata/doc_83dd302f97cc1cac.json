@@ -1,0 +1,61 @@
+{
+  "document_id": "doc_83dd302f97cc1cac",
+  "title": "Hospitals | District Agar Malwa, Government of Madhya Pradesh | India",
+  "category": "hospitals",
+  "organization": "District Administration Agar Malwa (NIC)",
+  "source_url": "https://agarmalwa.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Agar Malwa",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:25:28.679857+00:00",
+  "validated_at": "2026-12-21T05:26:46.443082+00:00",
+  "sha256": "83dd302f97cc1cac0eae6ff9397d6410d568ce644c068cd29b45f5909a90887d",
+  "size_bytes": 147109,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 533,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 89.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 10.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\agarmalwa_nic_in_hospitals_83dd302f97cc.html",
+  "entities": {
+    "hospital_names": [
+      "Civil Hospital",
+      "Government Hospital"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [
+      "8319773256",
+      "07362258451"
+    ],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [
+      "465445",
+      "465447",
+      "465411",
+      "465441"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\agarmalwa_nic_in_hospitals_83dd302f97cc.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_83dd302f97cc1cac.json"
+}

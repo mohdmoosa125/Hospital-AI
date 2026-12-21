@@ -1,0 +1,62 @@
+{
+  "document_id": "doc_758987fe28bc41f8",
+  "title": "Hospitals | District Ujjain, Government of Madhya Pradesh | India",
+  "category": "hospitals",
+  "organization": "Government of Madhya Pradesh / NIC",
+  "source_url": "https://bhopal.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Madhya Pradesh",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-20T23:26:18.999093+00:00",
+  "validated_at": "2026-12-21T05:26:47.445248+00:00",
+  "sha256": "758987fe28bc41f826f1352b0dda6c08531bfbffe97aedb4c709be043877aa60",
+  "size_bytes": 151823,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 684,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 89.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 10.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\ujjain_nic_in_hospitals_758987fe28bc.html",
+  "entities": {
+    "hospital_names": [
+      "District Hospital",
+      "Government Hospital",
+      "Govt Dhanwantari Ayurvedic Hospital"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [
+      "07342554783",
+      "07342530960",
+      "07342580531",
+      "07342519447"
+    ],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [
+      "456001",
+      "456010"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\ujjain_nic_in_hospitals_758987fe28bc.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_758987fe28bc41f8.json"
+}

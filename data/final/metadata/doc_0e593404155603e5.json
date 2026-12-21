@@ -1,0 +1,76 @@
+{
+  "document_id": "doc_0e593404155603e5",
+  "title": "Hospitals | District Panna, Government of Madhya Pradesh | India",
+  "category": "hospitals",
+  "organization": "District Administration Panna (NIC)",
+  "source_url": "https://panna.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Panna",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:26:01.566530+00:00",
+  "validated_at": "2026-12-21T05:26:47.355025+00:00",
+  "sha256": "0e593404155603e580ba578fc4c2eb046684c4ad910d593da05b8d84917b1fa6",
+  "size_bytes": 224528,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 1410,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 89.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 10.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\panna_nic_in_hospitals_0e5934041556.html",
+  "entities": {
+    "hospital_names": [
+      "District Hospital"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [
+      "9893815028",
+      "8770136237",
+      "9407076620",
+      "8305616740",
+      "7748043041",
+      "07732272319",
+      "07732252010",
+      "7024106601",
+      "07732250999",
+      "07732252355"
+    ],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [
+      "488220",
+      "488001",
+      "488441",
+      "488333",
+      "488446",
+      "488448",
+      "272319",
+      "252010",
+      "250999",
+      "252355"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "SATNA ROAD DEVENAGAR PANNA"
+    ]
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\panna_nic_in_hospitals_0e5934041556.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_0e593404155603e5.json"
+}

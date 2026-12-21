@@ -1,0 +1,61 @@
+{
+  "document_id": "doc_ae2d5a72761159fd",
+  "title": "Bhopal Memorial Hospital and Research Centre / BMHRC-II",
+  "category": "hospitals",
+  "organization": "Bhopal Memorial Hospital and Research Centre",
+  "source_url": "https://bmhrc.ac.in/content/Hindi/2494_1_HealthCentreII.aspx",
+  "state": "Madhya Pradesh",
+  "city": "Bhopal",
+  "language": "en",
+  "license_status": "official_public_reference",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:38:32.023871+00:00",
+  "validated_at": "2026-12-21T05:39:11.647772+00:00",
+  "sha256": "ae2d5a72761159fd472d35adc1968dbf755d09811be8978fd381d40bdbb636af",
+  "size_bytes": 2428,
+  "file_kind": "pdf",
+  "page_count": 1,
+  "total_chars": 552,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 91.5,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 17.5,
+    "source_authority": 14.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\pdfs\\BMHRC-II_ae2d5a727611.pdf",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [
+      "Centre OPD"
+    ],
+    "phones": [
+      "07552730419",
+      "07554860400"
+    ],
+    "emails": [],
+    "urls": [
+      "https://bmhrc.ac.in/content/Hindi/2494_1_HealthCentreII.aspx"
+    ],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [
+      "2026-12-21"
+    ],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\BMHRC-II_ae2d5a727611.pdf",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_ae2d5a72761159fd.json",
+  "one_record_per_page": true,
+  "hospital_name": "Bhopal Memorial Hospital and Research Centre"
+}

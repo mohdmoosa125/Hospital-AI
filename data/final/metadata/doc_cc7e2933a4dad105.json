@@ -1,0 +1,79 @@
+{
+  "document_id": "doc_cc7e2933a4dad105",
+  "title": "Bhopal Multispeciality Hospital / BMH-doctor-timetable",
+  "category": "hospitals",
+  "organization": "Bhopal Multispeciality Hospital",
+  "source_url": "https://bmhbhopal.com/doctors",
+  "state": "Madhya Pradesh",
+  "city": "Bhopal",
+  "language": "en",
+  "license_status": "permission_not_confirmed_research_only",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:38:31.977855+00:00",
+  "validated_at": "2026-12-21T05:39:11.613526+00:00",
+  "sha256": "cc7e2933a4dad10543e3661f3867e2bd0707f603ad8b682af90c50f7af8d40ce",
+  "size_bytes": 8345,
+  "file_kind": "pdf",
+  "page_count": 6,
+  "total_chars": 2279,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 77.0,
+  "quality_breakdown": {
+    "extraction": 18.0,
+    "readability": 20.0,
+    "relevance": 10.0,
+    "source_authority": 14.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\pdfs\\BMH-doctor-timetable_cc7e2933a4da.pdf",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [
+      "Internal Medicine",
+      "Cardiology",
+      "Gynaecology",
+      "Orthopaedic",
+      "Nephrology"
+    ],
+    "departments": [
+      "Ahmed Specialty Internal Medicine OPD",
+      "Zoheb Ahmed Specialty Cardiology OPD",
+      "Specialty Gynaecology & Laparoscopy OPD",
+      "Specialty Interventional Cardiology OPD",
+      "Specialty Renal Medicine & Dialysis OPD",
+      "PM Location Dialysis Wing"
+    ],
+    "phones": [
+      "07554094119"
+    ],
+    "emails": [],
+    "urls": [
+      "https://bmhbhopal.com/doctors"
+    ],
+    "pin_codes": [],
+    "currency_inr_values": [
+      1.0,
+      9.0,
+      10.0,
+      11.0,
+      12.0
+    ],
+    "price_ranges": [],
+    "dates": [
+      "2026-12-21"
+    ],
+    "diagnostic_tests": [],
+    "procedures": [
+      "Dialysis"
+    ],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\BMH-doctor-timetable_cc7e2933a4da.pdf",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_cc7e2933a4dad105.json",
+  "one_record_per_page": true,
+  "hospital_name": "Bhopal Multispeciality Hospital"
+}

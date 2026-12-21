@@ -1,0 +1,56 @@
+{
+  "document_id": "doc_30d805e486199c62",
+  "title": "Hospitals | District Ratlam, Government of Madhya Pradesh | India",
+  "category": "hospitals",
+  "organization": "Government of Madhya Pradesh / NIC",
+  "source_url": "https://bhopal.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Madhya Pradesh",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-20T23:26:30.631321+00:00",
+  "validated_at": "2026-12-21T05:26:47.372260+00:00",
+  "sha256": "30d805e486199c62cbed1c1ea601581b58c98bcbb87c6ebdb8ad32dd6f872505",
+  "size_bytes": 126932,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 236,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 82.0,
+  "quality_breakdown": {
+    "extraction": 18.0,
+    "readability": 20.0,
+    "relevance": 10.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\ratlam_nic_in_hospitals_30d805e48619.html",
+  "entities": {
+    "hospital_names": [
+      "District Civil Hospital"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [
+      "07412235750"
+    ],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [
+      "235750"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\ratlam_nic_in_hospitals_30d805e48619.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_30d805e486199c62.json"
+}

@@ -1,0 +1,60 @@
+{
+  "document_id": "doc_de1acbb7cb8ada49",
+  "title": "Hospitals | District Mauganj | India",
+  "category": "hospitals",
+  "organization": "District Administration Mauganj (NIC)",
+  "source_url": "https://mauganj.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Mauganj",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:25:54.681618+00:00",
+  "validated_at": "2026-12-21T05:26:46.827579+00:00",
+  "sha256": "de1acbb7cb8ada49e50b3a2b0dacb7aa75d849bc50bc211c51f46739189aff11",
+  "size_bytes": 163736,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 606,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 84.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 5.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\mauganj_nic_in_hospitals_de1acbb7cb8a.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [],
+    "phones": [
+      "9340503122",
+      "9754780730",
+      "7049650314"
+    ],
+    "emails": [],
+    "urls": [
+      "https://www.health.mp.gov.in/en"
+    ],
+    "pin_codes": [
+      "486335",
+      "486341",
+      "486331"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\mauganj_nic_in_hospitals_de1acbb7cb8a.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_de1acbb7cb8ada49.json"
+}

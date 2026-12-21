@@ -1,0 +1,59 @@
+{
+  "document_id": "doc_142e89042d88754f",
+  "title": "Hospitals | District Shivpuri,Government of Madhya Pradesh | India",
+  "category": "hospitals",
+  "organization": "District Administration Shivpuri (NIC)",
+  "source_url": "https://shivpuri.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Shivpuri",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:24:05.345152+00:00",
+  "validated_at": "2026-12-21T05:26:47.423448+00:00",
+  "sha256": "142e89042d88754f65245ebf7a122568e2cf85a014f6c15f35055c8985186e48",
+  "size_bytes": 126462,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 280,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 82.0,
+  "quality_breakdown": {
+    "extraction": 18.0,
+    "readability": 20.0,
+    "relevance": 10.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\shivpuri_nic_in_hospitals_142e89042d88.html",
+  "entities": {
+    "hospital_names": [
+      "DISTRICT HOSPITAL",
+      "Govt Hospital"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [
+      "07492223860"
+    ],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [
+      "223860"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "DISTRICT HOSPITAL SHIVPURI"
+    ]
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\shivpuri_nic_in_hospitals_142e89042d88.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_142e89042d88754f.json"
+}

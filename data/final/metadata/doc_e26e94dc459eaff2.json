@@ -1,0 +1,58 @@
+{
+  "document_id": "doc_e26e94dc459eaff2",
+  "title": "Prenatal Care | Prenatal Testing | MedlinePlus",
+  "category": "medical_guidelines",
+  "organization": "U.S. National Library of Medicine (Public Domain)",
+  "source_url": "https://medlineplus.gov/healthtopics.html",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "public_domain",
+  "publication_date": "",
+  "downloaded_at": "2026-12-20T23:26:15.975069+00:00",
+  "validated_at": "2026-12-21T05:26:47.228628+00:00",
+  "sha256": "e26e94dc459eaff23956081abe7fe31356676433a61214fe1e8c7048b1c75fc7",
+  "size_bytes": 89288,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 7030,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 99.2,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 19.2,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\medlineplus_gov_prenatalcare_e26e94dc459e.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [
+      "Dept. of Health and Human Services Office on Women",
+      "Department of Health and Human Services",
+      "see more articles Find an Expert Department"
+    ],
+    "phones": [],
+    "emails": [],
+    "urls": [
+      "https://medlineplus.gov/prenatalcare.html"
+    ],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "MEDICAL ENCYCLOPEDIA"
+    ]
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\medlineplus_gov_prenatalcare_e26e94dc459e.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_e26e94dc459eaff2.json"
+}

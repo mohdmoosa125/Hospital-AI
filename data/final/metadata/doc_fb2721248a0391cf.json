@@ -1,0 +1,70 @@
+{
+  "document_id": "doc_fb2721248a0391cf",
+  "title": "Comprehensive Metabolic Panel (CMP): MedlinePlus Medical Test",
+  "category": "diagnostics",
+  "organization": "U.S. National Library of Medicine (Public Domain)",
+  "source_url": "https://medlineplus.gov/lab-tests/",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "public_domain",
+  "publication_date": "",
+  "downloaded_at": "2026-12-20T23:25:28.167571+00:00",
+  "validated_at": "2026-12-21T05:26:46.972403+00:00",
+  "sha256": "fb2721248a0391cf14ad0d4e75b64d4cae8c468cfa9d3680f890f2bdfd2ad997",
+  "size_bytes": 39234,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 9311,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 99.2,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 19.2,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\medlineplus_gov_comprehensive-metabolic-panel-cmp_fb2721248a03.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [
+      "Department of Health and Human Services"
+    ],
+    "phones": [],
+    "emails": [],
+    "urls": [
+      "https://medlineplus.gov/lab-tests/comprehensive-metabolic-panel-cmp/",
+      "https://my.clevelandclinic.org/health/diagnostics/22058-comprehensive-metabolic-panel-cmp",
+      "https://my.clevelandclinic.org/health/diagnostics/22020-basic-metabolic-panel-bmp#",
+      "https://clinicalinfo.hiv.gov/en/glossary/comprehensive-metabolic-panel-cmp",
+      "https://www.mayocliniclabs.com/test-catalog/overview/113631#Clinical-and-Interpretive",
+      "https://kidshealth.org/en/parents/blood-test-cmp.html",
+      "https://kidshealth.org/en/parents/metabolism.html",
+      "https://www.testing.com/tests/comprehensive-metabolic-panel-cmp/",
+      "https://ufhealth.org/comprehensive-metabolic-panel",
+      "https://www.urmc.rochester.edu/encyclopedia/content.aspx?contenttypeid=167&contentid=comprehensive_metabolic_panel",
+      "https://patient.uwhealth.org/healthwise/article/en-us/tr6153",
+      "https://patient.uwhealth.org/healthwise/article/en-us/hw43614"
+    ],
+    "pin_codes": [
+      "113631"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [
+      "Glucose",
+      "blood sugar"
+    ],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\diagnostics\\medlineplus_gov_comprehensive-metabolic-panel-cmp_fb2721248a03.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_fb2721248a0391cf.json"
+}

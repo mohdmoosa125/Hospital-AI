@@ -1,0 +1,63 @@
+{
+  "document_id": "doc_d419a79982730fee",
+  "title": "Gallstones | Cholelithiasis | MedlinePlus",
+  "category": "medical_guidelines",
+  "organization": "U.S. National Library of Medicine (Public Domain)",
+  "source_url": "https://medlineplus.gov/healthtopics.html",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "public_domain",
+  "publication_date": "",
+  "downloaded_at": "2026-12-20T23:26:06.754998+00:00",
+  "validated_at": "2026-12-21T05:26:47.054817+00:00",
+  "sha256": "d419a79982730fee3eb9b113ab3c63bc680b4c7dc66a79a3f99e520aa0208eff",
+  "size_bytes": 89272,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 5503,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 99.2,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 19.2,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\medlineplus_gov_gallstones_d419a7998273.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [
+      "Radiology",
+      "Gastroenterology",
+      "pediatric"
+    ],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [
+      "https://medlineplus.gov/gallstones.html"
+    ],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [
+      "Ultrasound",
+      "MRI"
+    ],
+    "procedures": [
+      "Cholecystectomy"
+    ],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "MEDICAL ENCYCLOPEDIA"
+    ]
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\medlineplus_gov_gallstones_d419a7998273.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_d419a79982730fee.json"
+}

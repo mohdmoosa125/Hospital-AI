@@ -1,0 +1,86 @@
+{
+  "document_id": "doc_8a5741acdd74089b",
+  "title": "Platelet Tests: MedlinePlus Medical Test",
+  "category": "diagnostics",
+  "organization": "U.S. National Library of Medicine (Public Domain)",
+  "source_url": "https://medlineplus.gov/lab-tests/",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "public_domain",
+  "publication_date": "",
+  "downloaded_at": "2026-12-20T23:25:50.916872+00:00",
+  "validated_at": "2026-12-21T05:26:47.213100+00:00",
+  "sha256": "8a5741acdd74089b3e199f9b40dce364c54706a65cdd4f2fd35dac73733c6e1c",
+  "size_bytes": 46185,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 14539,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 99.2,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 19.2,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\medlineplus_gov_platelet-tests_8a5741acdd74.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [
+      "Pathology"
+    ],
+    "departments": [
+      "Department of Health and Human Services"
+    ],
+    "phones": [],
+    "emails": [],
+    "urls": [
+      "https://medlineplus.gov/lab-tests/platelet-tests/",
+      "https://my.clevelandclinic.org/health/diseases/16788-blood-clotting-disorders-hypercoagulable-states",
+      "https://my.clevelandclinic.org/health/diagnostics/24508-blood-tests",
+      "https://my.clevelandclinic.org/health/diagnostics/23572-mpv-blood-test",
+      "https://my.clevelandclinic.org/health/diagnostics/21782-platelet-count",
+      "https://my.clevelandclinic.org/health/diseases/14430-thrombocytopenia",
+      "https://pubmed.ncbi.nlm.nih.gov/23149846",
+      "https://www.ncbi.nlm.nih.gov/books/NBK547705/",
+      "https://www.mayoclinic.org/diseases-conditions/thrombocytopenia/diagnosis-treatment/drc-20378298",
+      "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/platelet",
+      "https://www.nhlbi.nih.gov/health/platelet-disorders/diagnosis",
+      "https://www.nhlbi.nih.gov/health/thrombocytopenia#:~:text=Thrombocytopenia",
+      "https://kidshealth.org/en/parents/blood-tests.html",
+      "https://www.genome.gov/For-Patients-and-Families/Genetic-Disorders",
+      "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4340464",
+      "https://pubmed.ncbi.nlm.nih.gov/27730774/",
+      "https://ptex.au/ptests.php?q=Platelet+count",
+      "https://www.testing.com/tests/bone-marrow-aspiration-and-biopsy/",
+      "https://www.testing.com/tests/platelet-count/",
+      "https://www.testing.com/tests/platelet-function-tests/",
+      "https://www.testing.com/tests/prothrombin-time-and-international-normalized-ratio-ptinr/",
+      "https://www.testing.com/tests/partial-thromboplastin-time-ptt-aptt/"
+    ],
+    "pin_codes": [
+      "547705"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [
+      "complete blood count",
+      "Biopsy",
+      "CBC"
+    ],
+    "procedures": [
+      "bypass surgery",
+      "Biopsy"
+    ],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\diagnostics\\medlineplus_gov_platelet-tests_8a5741acdd74.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_8a5741acdd74089b.json"
+}

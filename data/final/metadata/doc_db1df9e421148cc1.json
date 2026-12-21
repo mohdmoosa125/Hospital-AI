@@ -1,0 +1,54 @@
+{
+  "document_id": "doc_db1df9e421148cc1",
+  "title": "Hospitals | District Balaghat, Government of Madhya Pradesh | India",
+  "category": "hospitals",
+  "organization": "District Administration Balaghat (NIC)",
+  "source_url": "https://balaghat.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Balaghat",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:25:35.135519+00:00",
+  "validated_at": "2026-12-21T05:26:46.475839+00:00",
+  "sha256": "db1df9e421148cc15bf5949484ea0117a116ce3ddae1b47b6a8c42edf17d41ee",
+  "size_bytes": 159111,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 363,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 82.0,
+  "quality_breakdown": {
+    "extraction": 18.0,
+    "readability": 20.0,
+    "relevance": 10.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\balaghat_nic_in_hospitals_db1df9e42114.html",
+  "entities": {
+    "hospital_names": [
+      "District Government Hospital"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [
+      "481001"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\balaghat_nic_in_hospitals_db1df9e42114.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_db1df9e421148cc1.json"
+}

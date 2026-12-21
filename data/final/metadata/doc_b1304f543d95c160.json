@@ -1,0 +1,78 @@
+{
+  "document_id": "doc_b1304f543d95c160",
+  "title": "ENT Specialist in Bhopal | ENT Doctors – Bansal Hospital Bhopal",
+  "category": "services",
+  "organization": "Bansal Hospital, Shahpura, Bhopal",
+  "source_url": "https://bansalhospital.com/",
+  "state": "Madhya Pradesh",
+  "city": "Bhopal",
+  "language": "en",
+  "license_status": "permission_not_confirmed_research_only",
+  "publication_date": "",
+  "downloaded_at": "2026-12-20T23:26:49.035021+00:00",
+  "validated_at": "2026-12-21T05:26:46.511194+00:00",
+  "sha256": "b1304f543d95c160bd608d4029ab152ab72c6801612980eff51968faa555c1a6",
+  "size_bytes": 167117,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 3708,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 97.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 17.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\bansalhospital_com_ent_b1304f543d95.html",
+  "entities": {
+    "hospital_names": [
+      "Bansal Hospital"
+    ],
+    "specialties": [
+      "ENT",
+      "Anaesthesiology",
+      "Cardiology",
+      "Dermatology",
+      "Gastroenterology",
+      "oncology",
+      "Internal Medicine",
+      "Nephrology",
+      "Neurology",
+      "Obstetrics",
+      "Gynaecology",
+      "Ophthalmology",
+      "Orthopedics",
+      "Pathology",
+      "Pediatrics",
+      "Psychiatry",
+      "Radiology",
+      "Urology"
+    ],
+    "departments": [
+      "ENT Ear nose and throat department",
+      "patients to get these done in an OPD",
+      "Dr Rajbala Bhadauria heads the department"
+    ],
+    "phones": [],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [
+      "Laparoscopic Surgery",
+      "Tonsillectomy"
+    ],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\bansalhospital_com_ent_b1304f543d95.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_b1304f543d95c160.json"
+}

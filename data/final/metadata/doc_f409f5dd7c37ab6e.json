@@ -1,0 +1,62 @@
+{
+  "document_id": "doc_f409f5dd7c37ab6e",
+  "title": "Hospitals | District Damoh Government of Madhya Pradesh | India | India",
+  "category": "hospitals",
+  "organization": "District Administration Damoh (NIC)",
+  "source_url": "https://damoh.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Damoh",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:24:01.531523+00:00",
+  "validated_at": "2026-12-21T05:26:46.741102+00:00",
+  "sha256": "f409f5dd7c37ab6e6356b726d58d953f013fd4dc93313394aaf27e30e1ad2db6",
+  "size_bytes": 143498,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 496,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 89.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 10.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\damoh_nic_in_hospitals_f409f5dd7c37.html",
+  "entities": {
+    "hospital_names": [
+      "Civil Hospital",
+      "District Ayurveda Hospital",
+      "District Hospital"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [
+      "07604264214",
+      "07812222132"
+    ],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [
+      "264214",
+      "470775",
+      "470661",
+      "222132"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\damoh_nic_in_hospitals_f409f5dd7c37.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_f409f5dd7c37ab6e.json"
+}

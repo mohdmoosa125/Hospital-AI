@@ -1,0 +1,21 @@
+{
+  "document_id": "doc_abf52844a44f79a2",
+  "title": "A B Hospital — Bhopal OPD Schedule, Doctors & Contact",
+  "category": "hospitals",
+  "organization": "A B Hospital",
+  "source_url": "https://abhospital.in/",
+  "state": "Madhya Pradesh",
+  "city": "Bhopal",
+  "language": "en",
+  "license_status": "official_public_reference",
+  "downloaded_at": "2026-12-21T06:12:41.692302+00:00",
+  "validated_at": "2026-12-21T06:12:41.692302+00:00",
+  "sha256": "abf52844a44f79a20287aa9eb790e835fd8218332943b1d8ab596e152d02c08e",
+  "size_bytes": 1099,
+  "page_count": 1,
+  "total_chars": 1083,
+  "quality_score": 94.0,
+  "authority_score": 0.94,
+  "decision": "approved",
+  "verification_status": "verified_public_profile"
+}

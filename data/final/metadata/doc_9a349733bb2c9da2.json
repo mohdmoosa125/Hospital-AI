@@ -1,0 +1,80 @@
+{
+  "document_id": "doc_9a349733bb2c9da2",
+  "title": "Government Jai Prakash District Hospital, Bhopal / JP-MRI-2025",
+  "category": "pricing",
+  "organization": "The Free Press Journal",
+  "source_url": "https://www.freepressjournal.in/bhopal/bhopal-jp-hospital-introduces-affordable-mri-services-with-state-of-the-art-15-tesla-machine-check-full-rate-list-below",
+  "state": "Madhya Pradesh",
+  "city": "Bhopal",
+  "language": "en",
+  "license_status": "permission_not_confirmed_research_only",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:38:32.176553+00:00",
+  "validated_at": "2026-12-21T05:39:11.781193+00:00",
+  "sha256": "9a349733bb2c9da2bccbc05227cbfc57561acd0e960a2192fd53276e29aef301",
+  "size_bytes": 13400,
+  "file_kind": "pdf",
+  "page_count": 9,
+  "total_chars": 4156,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 89.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 15.0,
+    "source_authority": 14.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\pdfs\\JP-MRI-2025_9a349733bb2c.pdf",
+  "entities": {
+    "hospital_names": [
+      "Government Jai Prakash District Hospital"
+    ],
+    "specialties": [
+      "radiology"
+    ],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [
+      "https://www.freepressjournal.in/bhopal/bhopal-jp-hospital-introduces-affordable-mri-services-with-stateof-the-art-15-tesla-machine-check-full-rate-list-below"
+    ],
+    "pin_codes": [],
+    "currency_inr_values": [
+      1338.0,
+      1423.0,
+      1741.0,
+      2679.0,
+      3014.0,
+      3415.0
+    ],
+    "price_ranges": [],
+    "dates": [
+      "15 January 2025",
+      "2026-12-21"
+    ],
+    "diagnostic_tests": [
+      "MRI"
+    ],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [
+      "art-15"
+    ],
+    "headings": [
+      "INR 1338",
+      "15 January 2025",
+      "INR 1423",
+      "INR 1741",
+      "INR 2679",
+      "INR 3415",
+      "INR 3014"
+    ]
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\JP-MRI-2025_9a349733bb2c.pdf",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_9a349733bb2c9da2.json",
+  "one_record_per_page": true,
+  "hospital_name": "Government Jai Prakash District Hospital, Bhopal"
+}

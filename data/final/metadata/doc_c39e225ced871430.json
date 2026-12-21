@@ -1,0 +1,63 @@
+{
+  "document_id": "doc_c39e225ced871430",
+  "title": "Heart Attack | Myocardial Infarction | MedlinePlus",
+  "category": "medical_guidelines",
+  "organization": "U.S. National Library of Medicine (Public Domain)",
+  "source_url": "https://medlineplus.gov/healthtopics.html",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "public_domain",
+  "publication_date": "",
+  "downloaded_at": "2026-12-20T23:26:08.150270+00:00",
+  "validated_at": "2026-12-21T05:26:47.087499+00:00",
+  "sha256": "c39e225ced8714304a8c753830596639430bab09aab8aabe981cd0dd5d1ea6fb",
+  "size_bytes": 159868,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 11620,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 99.2,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 19.2,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\medlineplus_gov_heartattack_c39e225ced87.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [
+      "Department of Health and Human Services"
+    ],
+    "phones": [],
+    "emails": [],
+    "urls": [
+      "https://medlineplus.gov/heartattack.html"
+    ],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [
+      "glucose",
+      "blood sugar"
+    ],
+    "procedures": [
+      "bypass surgery",
+      "angioplasty",
+      "Angiography"
+    ],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "MEDICAL ENCYCLOPEDIA"
+    ]
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\medlineplus_gov_heartattack_c39e225ced87.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_c39e225ced871430.json"
+}

@@ -1,0 +1,61 @@
+{
+  "document_id": "doc_1f26c020d542d7ca",
+  "title": "Hospitals | District Rajgarh, Government of Madhya Pradesh | India",
+  "category": "hospitals",
+  "organization": "District Administration Rajgarh (NIC)",
+  "source_url": "https://rajgarh.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Rajgarh",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:26:02.604616+00:00",
+  "validated_at": "2026-12-21T05:26:47.370000+00:00",
+  "sha256": "1f26c020d542d7caacb9f706193f9c1cc1d7d40a45efe264d8db6f17dcb12833",
+  "size_bytes": 228474,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 755,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 89.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 10.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\rajgarh_nic_in_hospitals_1f26c020d542.html",
+  "entities": {
+    "hospital_names": [
+      "Civil Hospital",
+      "Govt Hospital",
+      "District Hospital"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [
+      "465674",
+      "465679",
+      "465669",
+      "465697",
+      "465691",
+      "465661"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\rajgarh_nic_in_hospitals_1f26c020d542.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_1f26c020d542d7ca.json"
+}

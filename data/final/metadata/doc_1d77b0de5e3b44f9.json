@@ -1,0 +1,62 @@
+{
+  "document_id": "doc_1d77b0de5e3b44f9",
+  "title": "Patient Rights: MedlinePlus",
+  "category": "insurance",
+  "organization": "U.S. National Library of Medicine (Public Domain)",
+  "source_url": "https://medlineplus.gov/healthinsurance.html",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "public_domain",
+  "publication_date": "",
+  "downloaded_at": "2026-12-20T23:27:06.979363+00:00",
+  "validated_at": "2026-12-21T05:26:47.189705+00:00",
+  "sha256": "1d77b0de5e3b44f9f891779cf02d088090ba7f61353499ab51e583dd561ca220",
+  "size_bytes": 65177,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 5007,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 95.9,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 17.5,
+    "source_authority": 18.4,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\medlineplus_gov_patientrights_1d77b0de5e3b.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [
+      "Emergency Medicine"
+    ],
+    "departments": [
+      "department of health may be able to help",
+      "Department of Health and Human Services has an Office for",
+      "Department of Health and Human Services",
+      "Department of Veterans Affairs",
+      "for Healthcare Research and Quality Department"
+    ],
+    "phones": [],
+    "emails": [],
+    "urls": [
+      "https://medlineplus.gov/patientrights.html"
+    ],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "MEDICAL ENCYCLOPEDIA"
+    ]
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\insurance\\medlineplus_gov_patientrights_1d77b0de5e3b.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_1d77b0de5e3b44f9.json"
+}

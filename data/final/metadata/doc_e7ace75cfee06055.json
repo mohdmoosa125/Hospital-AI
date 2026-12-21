@@ -1,0 +1,69 @@
+{
+  "document_id": "doc_e7ace75cfee06055",
+  "title": "Hospitals | District Vidisha, Government of Madhya Pradesh | India",
+  "category": "hospitals",
+  "organization": "District Administration Vidisha (NIC)",
+  "source_url": "https://vidisha.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Vidisha",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:23:37.643857+00:00",
+  "validated_at": "2026-12-21T05:26:47.456534+00:00",
+  "sha256": "e7ace75cfee060553f750293e8ea26c77c3d217b4fbbba5ad6752b1cfc78f0be",
+  "size_bytes": 290847,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 1453,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 94.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 15.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\vidisha_nic_in_hospitals_e7ace75cfee0.html",
+  "entities": {
+    "hospital_names": [
+      "District Civil Hospital"
+    ],
+    "specialties": [],
+    "departments": [
+      "CHC Kurwai Ward"
+    ],
+    "phones": [
+      "7594299104",
+      "7596299104",
+      "7590276378",
+      "7595259300",
+      "7591252103"
+    ],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [
+      "464221",
+      "464331",
+      "464224",
+      "464114",
+      "464258",
+      "464001",
+      "464228",
+      "232948"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\vidisha_nic_in_hospitals_e7ace75cfee0.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_e7ace75cfee06055.json"
+}

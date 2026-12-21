@@ -1,0 +1,56 @@
+{
+  "document_id": "doc_6c4b4e4424bb4c4a",
+  "title": "Hospitals | District Alirajpur, Government of Madhya Pradesh | India",
+  "category": "hospitals",
+  "organization": "District Administration Alirajpur (NIC)",
+  "source_url": "https://alirajpur.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Alirajpur",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:25:30.287701+00:00",
+  "validated_at": "2026-12-21T05:26:46.448528+00:00",
+  "sha256": "6c4b4e4424bb4c4a9858177816379af5db60b2879e031b7f27666c081eb93446",
+  "size_bytes": 148369,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 308,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 82.0,
+  "quality_breakdown": {
+    "extraction": 18.0,
+    "readability": 20.0,
+    "relevance": 10.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\alirajpur_nic_in_hospitals_6c4b4e4424bb.html",
+  "entities": {
+    "hospital_names": [
+      "Government Hospital"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [
+      "457887"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "DIRECTORY"
+    ]
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\alirajpur_nic_in_hospitals_6c4b4e4424bb.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_6c4b4e4424bb4c4a.json"
+}

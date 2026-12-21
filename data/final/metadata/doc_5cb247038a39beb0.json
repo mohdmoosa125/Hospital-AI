@@ -1,0 +1,21 @@
+{
+  "document_id": "doc_5cb247038a39beb0",
+  "title": "AIIMS Bhopal — Bhopal OPD Schedule, Doctors & Contact",
+  "category": "hospitals",
+  "organization": "AIIMS Bhopal",
+  "source_url": "https://www.aiimsbhopal.edu.in",
+  "state": "Madhya Pradesh",
+  "city": "Bhopal",
+  "language": "en",
+  "license_status": "official_public_reference",
+  "downloaded_at": "2026-12-21T06:12:41.702406+00:00",
+  "validated_at": "2026-12-21T06:12:41.702406+00:00",
+  "sha256": "5cb247038a39beb020ea02eba1b660d855759098967e7ef2767fcfff7d778cfe",
+  "size_bytes": 910,
+  "page_count": 1,
+  "total_chars": 904,
+  "quality_score": 94.0,
+  "authority_score": 0.94,
+  "decision": "approved",
+  "verification_status": "verified_public_profile"
+}

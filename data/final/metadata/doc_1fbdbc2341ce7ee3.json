@@ -1,0 +1,56 @@
+{
+  "document_id": "doc_1fbdbc2341ce7ee3",
+  "title": "Hospitals | District Harda, Government of Madhya Pradesh | India",
+  "category": "hospitals",
+  "organization": "District Administration Harda (NIC)",
+  "source_url": "https://harda.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Harda",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:25:47.237196+00:00",
+  "validated_at": "2026-12-21T05:26:46.777317+00:00",
+  "sha256": "1fbdbc2341ce7ee3276a06c0d94f7c84062a5c9c173337b8f9fd4fd57aa49a67",
+  "size_bytes": 165034,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 450,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 89.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 10.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\harda_nic_in_hospitals_1fbdbc2341ce.html",
+  "entities": {
+    "hospital_names": [
+      "Government Civil Hospital"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [
+      "461331",
+      "461441",
+      "461228"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\harda_nic_in_hospitals_1fbdbc2341ce.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_1fbdbc2341ce7ee3.json"
+}

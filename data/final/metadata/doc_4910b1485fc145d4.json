@@ -1,0 +1,60 @@
+{
+  "document_id": "doc_4910b1485fc145d4",
+  "title": "Hospitals | जिला प्रशासन कटनी, मध्य प्रदेश शासन | India",
+  "category": "hospitals",
+  "organization": "District Administration Katni (NIC)",
+  "source_url": "https://katni.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Katni",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:24:02.481778+00:00",
+  "validated_at": "2026-12-21T05:26:46.789339+00:00",
+  "sha256": "4910b1485fc145d4f699d6623adb0469a6adefd0bb5ca469f240501a9587006f",
+  "size_bytes": 151908,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 844,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 84.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 5.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\katni_nic_in_hospitals_4910b1485fc1.html",
+  "entities": {
+    "hospital_names": [
+      "Government District Hospital"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [
+      "7622227744",
+      "7622230011",
+      "7622227365",
+      "7622405070",
+      "7622404180",
+      "9425151543",
+      "8889377377"
+    ],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\katni_nic_in_hospitals_4910b1485fc1.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_4910b1485fc145d4.json"
+}

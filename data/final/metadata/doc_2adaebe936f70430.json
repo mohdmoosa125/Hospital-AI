@@ -1,0 +1,54 @@
+{
+  "document_id": "doc_2adaebe936f70430",
+  "title": "Hospitals | District Sheopur, Government of Madhya Pradesh | India",
+  "category": "hospitals",
+  "organization": "District Administration Sheopur (NIC)",
+  "source_url": "https://sheopur.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Sheopur",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:26:06.152103+00:00",
+  "validated_at": "2026-12-21T05:26:47.413060+00:00",
+  "sha256": "2adaebe936f70430f277be08f7987c2122b02155de537e02ab8029b8ad18eba6",
+  "size_bytes": 126612,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 205,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 82.0,
+  "quality_breakdown": {
+    "extraction": 18.0,
+    "readability": 20.0,
+    "relevance": 10.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\sheopur_nic_in_hospitals_2adaebe936f7.html",
+  "entities": {
+    "hospital_names": [
+      "District Hospital"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [
+      "476337"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\sheopur_nic_in_hospitals_2adaebe936f7.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_2adaebe936f70430.json"
+}

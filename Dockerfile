@@ -24,8 +24,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY app ./app
 COPY static ./static
 COPY fixtures ./fixtures
+COPY data ./data
 
-# Writable data directory for auto-initialized SQLite database (synthetic_demo on fresh checkout)
+# Real datasets ship in data/; SQLite catalog and vector index are rebuilt there on first start
 RUN mkdir -p /app/data && chown -R appuser:appuser /app
 
 USER appuser

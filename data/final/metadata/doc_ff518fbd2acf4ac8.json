@@ -1,0 +1,62 @@
+{
+  "document_id": "doc_ff518fbd2acf4ac8",
+  "title": "Hospitals | District Administration Jabalpur, Government of Madhya Pradesh | India",
+  "category": "hospitals",
+  "organization": "Government of Madhya Pradesh / NIC",
+  "source_url": "https://bhopal.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Madhya Pradesh",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-20T23:26:16.313495+00:00",
+  "validated_at": "2026-12-21T05:26:46.788317+00:00",
+  "sha256": "ff518fbd2acf4ac8724c9ae2813f64391c0f084207f7ae0d30868b30e696ddf1",
+  "size_bytes": 252399,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 1850,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 94.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 15.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\jabalpur_nic_in_hospitals_ff518fbd2acf.html",
+  "entities": {
+    "hospital_names": [
+      "Shalby Hospital"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [
+      "07614004898",
+      "07612678007",
+      "07612673644",
+      "07612396627"
+    ],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [
+      "482002",
+      "482001",
+      "482004",
+      "482003"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\jabalpur_nic_in_hospitals_ff518fbd2acf.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_ff518fbd2acf4ac8.json"
+}

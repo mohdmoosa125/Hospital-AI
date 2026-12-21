@@ -1,0 +1,67 @@
+{
+  "document_id": "doc_ef503b8e0e11ef1f",
+  "title": "Hospitals | District Gwalior, Government of Madhya Pradesh | India",
+  "category": "hospitals",
+  "organization": "Government of Madhya Pradesh / NIC",
+  "source_url": "https://bhopal.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Madhya Pradesh",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-20T23:26:17.534253+00:00",
+  "validated_at": "2026-12-21T05:26:46.771136+00:00",
+  "sha256": "ef503b8e0e11ef1f4c88c646fcae5713b7d8412f8a017eff4147b8e98e9dd646",
+  "size_bytes": 179352,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 827,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 91.5,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 12.5,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\gwalior_nic_in_hospitals_ef503b8e0e11.html",
+  "entities": {
+    "hospital_names": [
+      "Civil Hospital",
+      "District Hospital",
+      "Jaya Arogya Hospital"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [
+      "07514015222",
+      "0751240400",
+      "07512321441",
+      "07512323950",
+      "07512403200"
+    ],
+    "emails": [],
+    "urls": [
+      "http://grmcgwalior.org"
+    ],
+    "pin_codes": [
+      "474009",
+      "474011",
+      "240400",
+      "474001"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\gwalior_nic_in_hospitals_ef503b8e0e11.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_ef503b8e0e11ef1f.json"
+}

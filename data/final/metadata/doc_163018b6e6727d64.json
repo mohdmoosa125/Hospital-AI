@@ -1,0 +1,59 @@
+{
+  "document_id": "doc_163018b6e6727d64",
+  "title": "Hospitals | District Chhindwara, Government of Madhya Pradesh | India",
+  "category": "hospitals",
+  "organization": "District Administration Chhindwara (NIC)",
+  "source_url": "https://chhindwara.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Chhindwara",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:23:47.976505+00:00",
+  "validated_at": "2026-12-21T05:26:46.736003+00:00",
+  "sha256": "163018b6e6727d6450e10da53987fea67a4f8085bbce19a3a400edf3e6087724",
+  "size_bytes": 136664,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 388,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 82.0,
+  "quality_breakdown": {
+    "extraction": 18.0,
+    "readability": 20.0,
+    "relevance": 10.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\chhindwara_nic_in_hospitals_163018b6e672.html",
+  "entities": {
+    "hospital_names": [
+      "Govt. District Hospital"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [
+      "07162245481",
+      "07162398900"
+    ],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [
+      "480001",
+      "245481",
+      "398900"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\chhindwara_nic_in_hospitals_163018b6e672.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_163018b6e6727d64.json"
+}

@@ -1,0 +1,59 @@
+{
+  "document_id": "doc_7dbf89947697f7ed",
+  "title": "Chest Pain | MedlinePlus",
+  "category": "medical_guidelines",
+  "organization": "U.S. National Library of Medicine (Public Domain)",
+  "source_url": "https://medlineplus.gov/healthtopics.html",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "public_domain",
+  "publication_date": "",
+  "downloaded_at": "2026-12-20T23:26:11.259854+00:00",
+  "validated_at": "2026-12-21T05:26:46.922324+00:00",
+  "sha256": "7dbf89947697f7ed0ea9a47dd9eb204df131dbdc6c50f367bc699f15ea6e0153",
+  "size_bytes": 74003,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 3766,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 96.7,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 17.5,
+    "source_authority": 19.2,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\medlineplus_gov_chestpain_7dbf89947697.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [
+      "Gastroenterology",
+      "Pediatric"
+    ],
+    "departments": [
+      "chest pain in the emergency department"
+    ],
+    "phones": [],
+    "emails": [],
+    "urls": [
+      "https://medlineplus.gov/chestpain.html"
+    ],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "MEDICAL ENCYCLOPEDIA"
+    ]
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\medlineplus_gov_chestpain_7dbf89947697.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_7dbf89947697f7ed.json"
+}

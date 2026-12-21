@@ -1,0 +1,67 @@
+{
+  "document_id": "doc_39b93dfda9eebfbc",
+  "title": "Hospitals | DISTRICT SAGAR, Govenrment of Madhya Pradesh | India",
+  "category": "hospitals",
+  "organization": "Government of Madhya Pradesh / NIC",
+  "source_url": "https://bhopal.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Madhya Pradesh",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-20T23:26:22.666045+00:00",
+  "validated_at": "2026-12-21T05:26:47.389020+00:00",
+  "sha256": "39b93dfda9eebfbc16957ed43cb51aa71e85af03387757355c9be22a9c0a5ecb",
+  "size_bytes": 171624,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 578,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 91.5,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 12.5,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\sagar_nic_in_hospitals_39b93dfda9ee.html",
+  "entities": {
+    "hospital_names": [
+      "Bansal Hospital",
+      "Govt. District Hospital"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [
+      "07582472000",
+      "07582236370",
+      "07582236200"
+    ],
+    "emails": [],
+    "urls": [
+      "https://bansalhospitalsagar.com/",
+      "http://bmcsagar.edu.in/"
+    ],
+    "pin_codes": [
+      "470004",
+      "472000",
+      "236370",
+      "470002",
+      "236200",
+      "470001"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\sagar_nic_in_hospitals_39b93dfda9ee.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_39b93dfda9eebfbc.json"
+}

@@ -1,0 +1,61 @@
+{
+  "document_id": "doc_4917ef525adfbd72",
+  "title": "Hospitals | District Dhar, Government Of Madhya Pradesh | India",
+  "category": "hospitals",
+  "organization": "District Administration Dhar (NIC)",
+  "source_url": "https://dhar.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Dhar",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:23:53.135477+00:00",
+  "validated_at": "2026-12-21T05:26:46.755428+00:00",
+  "sha256": "4917ef525adfbd72f79f21f0dd282fa1487c5075d1288c4d1bb81e16f58fb156",
+  "size_bytes": 194904,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 1201,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 94.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 15.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\dhar_nic_in_hospitals_4917ef525adf.html",
+  "entities": {
+    "hospital_names": [
+      "Civil Hospital"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [
+      "454660",
+      "454331",
+      "454446",
+      "454111",
+      "454552",
+      "454221",
+      "454365",
+      "454335"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\dhar_nic_in_hospitals_4917ef525adf.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_4917ef525adfbd72.json"
+}

@@ -1,0 +1,64 @@
+{
+  "document_id": "doc_6e33c1fe8402d590",
+  "title": "Hospitals | District Satna, Government of Madhya Pradesh | India",
+  "category": "hospitals",
+  "organization": "Government of Madhya Pradesh / NIC",
+  "source_url": "https://bhopal.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Madhya Pradesh",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-20T23:26:24.442286+00:00",
+  "validated_at": "2026-12-21T05:26:47.389321+00:00",
+  "sha256": "6e33c1fe8402d590f8b864b4a9675504fa9ee87a75552e2cfcb286a223652be2",
+  "size_bytes": 194057,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 753,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 91.5,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 12.5,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\satna_nic_in_hospitals_6e33c1fe8402.html",
+  "entities": {
+    "hospital_names": [
+      "District Hospital"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [
+      "07672226504",
+      "07672257411",
+      "07672223250"
+    ],
+    "emails": [],
+    "urls": [
+      "http://www.mpbirlahospitals.com/#"
+    ],
+    "pin_codes": [
+      "485001",
+      "226504",
+      "485005",
+      "257411",
+      "223250"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\satna_nic_in_hospitals_6e33c1fe8402.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_6e33c1fe8402d590.json"
+}

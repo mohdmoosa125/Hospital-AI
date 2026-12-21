@@ -1,0 +1,77 @@
+{
+  "document_id": "doc_4e8ef08a4cceec8b",
+  "title": "Critical Care hospital in Bhopal, Madhya Pradesh | Bansal Hospital Bhopal",
+  "category": "services",
+  "organization": "Bansal Hospital, Shahpura, Bhopal",
+  "source_url": "https://bansalhospital.com/",
+  "state": "Madhya Pradesh",
+  "city": "Bhopal",
+  "language": "en",
+  "license_status": "permission_not_confirmed_research_only",
+  "publication_date": "",
+  "downloaded_at": "2026-12-20T23:26:47.700391+00:00",
+  "validated_at": "2026-12-21T05:26:46.502100+00:00",
+  "sha256": "4e8ef08a4cceec8b93d39573abdc27a8e5e57f90bef5305eff746eaac2422e8a",
+  "size_bytes": 178345,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 2951,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 97.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 17.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\bansalhospital_com_critical-care_4e8ef08a4cce.html",
+  "entities": {
+    "hospital_names": [
+      "Bansal Hospital"
+    ],
+    "specialties": [
+      "Anaesthesiology",
+      "Cardiology",
+      "Dermatology",
+      "ENT",
+      "Gastroenterology",
+      "oncology",
+      "Internal Medicine",
+      "Nephrology",
+      "Neurology",
+      "Obstetrics",
+      "Gynaecology",
+      "Ophthalmology",
+      "Orthopedics",
+      "Pathology",
+      "Pediatrics",
+      "Psychiatry",
+      "Radiology",
+      "Urology",
+      "Physiotherapy"
+    ],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [
+      "Laparoscopic Surgery",
+      "Dialysis"
+    ],
+    "room_categories": [
+      "ICU"
+    ],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\bansalhospital_com_critical-care_4e8ef08a4cce.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_4e8ef08a4cceec8b.json"
+}

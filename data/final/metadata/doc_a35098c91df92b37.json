@@ -1,0 +1,65 @@
+{
+  "document_id": "doc_a35098c91df92b37",
+  "title": "Pneumonia in children",
+  "category": "medical_guidelines",
+  "organization": "World Health Organization (WHO)",
+  "source_url": "https://www.who.int/news-room/fact-sheets",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "open_access",
+  "publication_date": "",
+  "downloaded_at": "2026-12-20T23:25:55.177656+00:00",
+  "validated_at": "2026-12-21T05:26:47.684793+00:00",
+  "sha256": "a35098c91df92b372c48d61aba1b5c718d2cd064e0692fd92402b52847172ed3",
+  "size_bytes": 214244,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 7265,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 87.1,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 7.5,
+    "source_authority": 19.6,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\www_who_int_pneumonia_a35098c91df9.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [],
+    "currency_inr_values": [
+      21.0
+    ],
+    "price_ranges": [],
+    "dates": [
+      "11 November 2022",
+      "9 December 2020",
+      "12 November 2025",
+      "11 November 2025",
+      "18 June 2025",
+      "21 December 2023"
+    ],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "11 November 2022",
+      "9 December 2020",
+      "11 November 2025",
+      "18 June 2025",
+      "21 December 2023"
+    ]
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\www_who_int_pneumonia_a35098c91df9.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_a35098c91df92b37.json"
+}

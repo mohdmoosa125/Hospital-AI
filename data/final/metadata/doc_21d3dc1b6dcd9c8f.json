@@ -1,0 +1,58 @@
+{
+  "document_id": "doc_21d3dc1b6dcd9c8f",
+  "title": "Hospitals | District Seoni, Government of MadhyaPradesh | India",
+  "category": "hospitals",
+  "organization": "District Administration Seoni (NIC)",
+  "source_url": "https://seoni.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Seoni",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:26:03.900053+00:00",
+  "validated_at": "2026-12-21T05:26:47.406028+00:00",
+  "sha256": "21d3dc1b6dcd9c8ff0be283250d272eac4e1ca301f5867f955a3cab3b3f8df1c",
+  "size_bytes": 142395,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 404,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 86.5,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 7.5,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\seoni_nic_in_hospitals_21d3dc1b6dcd.html",
+  "entities": {
+    "hospital_names": [
+      "District Hospital"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [
+      "https://ehospital.gov.in/ehospitalsso/"
+    ],
+    "pin_codes": [
+      "480886",
+      "220358",
+      "480661"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\seoni_nic_in_hospitals_21d3dc1b6dcd.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_21d3dc1b6dcd9c8f.json"
+}

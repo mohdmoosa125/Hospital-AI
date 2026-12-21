@@ -1,0 +1,14 @@
+{
+  "document_id": "doc_cb37cdac51583970",
+  "title": "sample-cbc",
+  "pages": [
+    {
+      "page_number": 1,
+      "text": "Aarogyam / SYNTHETIC SAMPLE\nBlood count - illustrative values only\nHemoglobin 13 g/dL\nPlatelets 250000 /uL\nWBC 6700 /uL\nNo patient data. Do not use for medical decisions.",
+      "char_count": 170,
+      "readable_ratio": 1.0,
+      "extraction_method": "native_pypdfium2"
+    }
+  ],
+  "full_text": "Aarogyam / SYNTHETIC SAMPLE\nBlood count - illustrative values only\nHemoglobin 13 g/dL\nPlatelets 250000 /uL\nWBC 6700 /uL\nNo patient data. Do not use for medical decisions."
+}

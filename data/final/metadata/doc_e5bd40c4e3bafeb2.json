@@ -1,0 +1,55 @@
+{
+  "document_id": "doc_e5bd40c4e3bafeb2",
+  "title": "Hospitals | District Pandhurna | India",
+  "category": "hospitals",
+  "organization": "District Administration Pandhurna (NIC)",
+  "source_url": "https://pandhurna.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Pandhurna",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:26:00.001105+00:00",
+  "validated_at": "2026-12-21T05:26:47.348023+00:00",
+  "sha256": "e5bd40c4e3bafeb25c528c6de5ac32eac6c0ff5ab4d619826aa09abd299d1d50",
+  "size_bytes": 136834,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 343,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 82.0,
+  "quality_breakdown": {
+    "extraction": 18.0,
+    "readability": 20.0,
+    "relevance": 10.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\pandhurna_nic_in_hospitals_e5bd40c4e3ba.html",
+  "entities": {
+    "hospital_names": [
+      "Civil Hospital"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [
+      "480338",
+      "480106"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\pandhurna_nic_in_hospitals_e5bd40c4e3ba.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_e5bd40c4e3bafeb2.json"
+}

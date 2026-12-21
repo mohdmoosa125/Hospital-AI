@@ -1,0 +1,72 @@
+{
+  "document_id": "doc_15e0c897e231927c",
+  "title": "Creatinine Test: MedlinePlus Medical Test",
+  "category": "diagnostics",
+  "organization": "U.S. National Library of Medicine (Public Domain)",
+  "source_url": "https://medlineplus.gov/lab-tests/",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "public_domain",
+  "publication_date": "",
+  "downloaded_at": "2026-12-20T23:25:46.368351+00:00",
+  "validated_at": "2026-12-21T05:26:47.006092+00:00",
+  "sha256": "15e0c897e231927c9b9797ee7b0fb5f4ce866729f6c7f2eb81b171b7a9ab476c",
+  "size_bytes": 43632,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 14801,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 99.2,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 19.2,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\medlineplus_gov_creatinine-test_15e0c897e231.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [
+      "Department of Health and Human Services"
+    ],
+    "phones": [],
+    "emails": [],
+    "urls": [
+      "https://medlineplus.gov/lab-tests/creatinine-test/",
+      "https://www.cdc.gov/kidney-disease/about/",
+      "https://my.clevelandclinic.org/health/diagnostics/16380-creatinine-clearance-test",
+      "https://www.ncbi.nlm.nih.gov/books/NBK507821/#",
+      "https://www.mayoclinic.org/tests-procedures/creatinine-test/about/pac-20384646",
+      "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/kidney-disease/laboratory-evaluation/frequently-asked-questions",
+      "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/kidney-disease/identify-manage-patients/manage-ckd",
+      "https://www.kidney.org/atoz/content/what-creatinine",
+      "https://kidshealth.org/en/parents/test-creatinine.html",
+      "https://www.testing.com/tests/creatinine/",
+      "https://www.testing.com/tests/creatinine-clearance/",
+      "https://ufhealth.org/creatinine-blood-test",
+      "https://ufhealth.org/creatinine-clearance-test",
+      "https://ufhealth.org/creatinine-urine-test",
+      "https://www.urmc.rochester.edu/encyclopedia/content.aspx?ContentTypeID=167&ContentID=creatinine_serum",
+      "https://www.urmc.rochester.edu/encyclopedia/content.aspx?contenttypeid=167&contentid=creatinine_urine",
+      "https://patient.uwhealth.org/healthwise/article/en-us/hw4322"
+    ],
+    "pin_codes": [
+      "507821"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\diagnostics\\medlineplus_gov_creatinine-test_15e0c897e231.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_15e0c897e231927c.json"
+}

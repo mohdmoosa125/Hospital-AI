@@ -1,0 +1,52 @@
+{
+  "document_id": "doc_f437c7a8934c3ead",
+  "title": "Understanding Medical Research: MedlinePlus",
+  "category": "insurance",
+  "organization": "U.S. National Library of Medicine (Public Domain)",
+  "source_url": "https://medlineplus.gov/healthinsurance.html",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "public_domain",
+  "publication_date": "",
+  "downloaded_at": "2026-12-20T23:27:08.449676+00:00",
+  "validated_at": "2026-12-21T05:26:47.291216+00:00",
+  "sha256": "f437c7a8934c3eadc12cbcfe688988f14a5cf6f4ce43492608f40b71ccf35895",
+  "size_bytes": 64448,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 5211,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 88.4,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 10.0,
+    "source_authority": 18.4,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\medlineplus_gov_understandingmedicalresearch_f437c7a8934c.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [
+      "https://medlineplus.gov/understandingmedicalresearch.html"
+    ],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\insurance\\medlineplus_gov_understandingmedicalresearch_f437c7a8934c.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_f437c7a8934c3ead.json"
+}

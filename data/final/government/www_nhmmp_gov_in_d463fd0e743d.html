@@ -1,0 +1,1737 @@
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1"><meta charset="utf-8" /><meta http-equiv="X-UA-Compatible" content="IE=edge" /><title>
+	National Health Mission (M.P)
+</title><meta name="description" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="all,follow" />
+    <!-- Bootstrap CSS-->
+    <link href="vendor/bootstrap/css/font-awesome.min.css" rel="stylesheet" /><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" /><link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" /><link rel="stylesheet" href="css/style.default.css?id=2" />
+    <!-- Favicon-->
+    <link rel="shortcut icon" href="favicon.png" />
+    <script type="text/javascript" src="Admin/Content/JS/jquery.min.js"></script>
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="js/jquery.font-accessibility.min.js"></script>
+    <!-- <script src="js/front.js"></script> -->
+    <script type="text/javascript">
+
+        var $affectedElements = $("div"); // Can be extended, ex. $("div, p, span.someClass")
+
+        // Storing the original size in a data attribute so size can be reset
+        $affectedElements.each(function () {
+
+            var $this = $(this);
+            $this.data("orig-size", $this.css("font-size"));
+        });
+
+        $(".increase-me").click(function () {
+
+            changeFontSize(1);
+        })
+
+        $(".decrease-me").click(function () {
+
+            changeFontSize(-1);
+        })
+
+        $(".reset-me").click(function () {
+
+            $affectedElements.each(function () {
+                var $this = $(this);
+                $this.css("font-size", $this.data("orig-size"));
+            });
+        })
+
+        function changeFontSize(direction) {
+            $affectedElements.each(function () {
+                var $this = $(this);
+                $this.css("font-size", parseInt($this.css("font-size")) + direction);
+            });
+        }
+
+
+
+
+
+        $(function () {
+            /* Basic demo */
+            $('#font-setting-basic').easyView({
+                container: '#basic'
+            });
+
+            /* Custom buttons */
+            $('#font-setting-buttons').easyView({
+                container: '#buttons',
+                increaseSelector: '.increase-me',
+                decreaseSelector: '.decrease-me',
+                normalSelector: '.reset-me',
+                contrastSelector: '.change-me'
+            });
+
+            //$('#searchfor').keyup(function () {
+            //    var page = $('#form1');
+            //    var pageText = page.text().replace("<span>", "").replace("</span>");
+            //    var searchedText = $('#searchfor').val();
+            //    var theRegEx = new RegExp("(" + searchedText + ")", "igm");
+            //    var newHtml = pageText.replace(theRegEx, "<span>$1</span>");
+            //    page.html(newHtml);
+            //});
+
+
+        });
+
+
+
+
+        /* Toggle between adding and removing the "responsive" class to topnav when the user clicks on the icon */
+        function myFunction() {
+            var x = document.getElementById("myTopnav");
+            if (x.className === "topnav") {
+                x.className += " responsive";
+            } else {
+                x.className = "topnav";
+            }
+        }
+
+    </script>
+    <style type="text/css">
+        .box {
+            padding: 1px;
+        }
+
+        .tab-content {
+            background: #fdfdfd;
+            line-height: 25px;
+            border: 1px solid #ddd;
+            border-top: 5px solid #ffc107;
+            border-bottom: 1px solid #ddd;
+            padding: 5px 5px 5px !important;
+        }
+
+        @media (min-width: 768px) {
+
+            .col-md-4 {
+                -ms-flex: 0 0 33.333333%;
+                flex: 0 0 25.333333%;
+                max-width: 25.333333%;
+            }
+        }
+
+        @media (min-width: 768px) {
+
+            .col-md-5 {
+                flex: 0 0 49.666667%;
+                max-width: 49.666667%;
+            }
+        }
+
+        ::-webkit-scrollbar-track {
+            -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
+            background-color: #ddd;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            background-color: #F5F5F5;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background-color: #ada7a7;
+        }
+
+
+        #style-3::-webkit-scrollbar-track {
+            -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
+            background-color: #ddd;
+        }
+
+        #style-3::-webkit-scrollbar {
+            width: 6px;
+            background-color: #F5F5F5;
+        }
+
+        #style-3::-webkit-scrollbar-thumb {
+            background-color: #ada7a7;
+        }
+
+        #accordion .panel-body {
+            padding: 0px 0px 0px 15px;
+        }
+
+        nav > div a.nav-item.nav-link.active {
+            color: white !important;
+            font-weight: bold !important;
+        }
+
+        .imgDept {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 5px;
+            width: 100%;
+            height: 100px;
+            box-shadow: 0px 0px 1px 1px #75acd4;
+            cursor: none;
+        }
+
+            .imgDept:hover {
+                /*box-shadow: 0px 0px 3px 3px #b7b3b3;*/
+                box-shadow: 0px 0px 3px 3px #8cc1e6;
+            }
+
+
+        .imgDeptDiv {
+            /*border: 1px solid #ddd;
+            border-radius: 4px;
+            text-align: center;
+            padding: 5px 0px 0px 0px;
+            width: 135px;
+            height: 30px;
+            background-color: #eee;
+            box-shadow: 0px 0px 1px 1px #d0cbcb;*/
+            border: 1px solid #0070c0;
+            border-radius: 4px;
+            text-align: center;
+            padding: 5px 0px 0px 0px;
+            width: 135px;
+            height: 30px;
+            background-color: #0070c0;
+            box-shadow: 0px 0px 1px 1px #d0cbcb;
+            color: white;
+        }
+
+            .imgDeptDiv:hover {
+                /*box-shadow: 0px 0px 3px 3px #b7b3b3;*/
+            }
+
+        /*CSS  */
+
+
+
+
+
+
+        nav > div a.nav-item.nav-link.active {
+            background: #0070c0;
+            color: #fff;
+        }
+
+            nav > div a.nav-item.nav-link.active:after {
+                border-top-color: #0070c0;
+            }
+
+        .tab-content {
+            border-top: 5px solid #0070c0;
+        }
+
+        #accordion .panel-title a {
+            background-color: #0070c0;
+            color: #fff;
+        }
+
+            #accordion .panel-title a:before, #accordion .panel-title a.collapsed:before {
+                color: #fff;
+            }
+
+            #accordion .panel-title a.collapsed {
+                color: #fdfdfd;
+            }
+
+
+
+        .head_w h6 {
+            font-size: 20px;
+        }
+
+        .head_w h6 {
+            font-size: 20px;
+        }
+
+        .pb-5, .py-5 {
+            padding-bottom: 1rem !important;
+        }
+
+        .pt-5, .py-5 {
+            padding-top: 1.5rem !important;
+        }
+
+        .mb-5, .my-5 {
+            margin-bottom: 3rem !important;
+        }
+
+        .mt-5, .my-5 {
+            margin-top: 0rem !important;
+        }
+
+
+
+        .q_links ul li {
+            padding: 10px 25px;
+        }
+
+        #footer {
+            padding: 5% 0% 0px 3%;
+        }
+
+        .top_footer {
+            padding: 0px 0;
+        }
+
+        .foot_c {
+            margin-bottom: -10px;
+            margin-left: -3%;
+            padding-left: 10%;
+            padding-right: 10%;
+        }
+
+
+
+
+
+
+        /*-- remove image slider ----*/
+
+        /*#divContentData {
+            margin-top: 60px;
+        }*/
+
+
+        .clsSliderMainDiv {
+            display: none !important;
+        }
+
+        @media (max-width: 450px) {
+            /*#divContentData {
+                margin-top: 80px !important;
+            }*/
+        }
+
+        @media (max-width: 580px) {
+            /*#divContentData {
+                margin-top: 100px !important;
+            }*/
+
+            .marquee {
+                height: 225px !important;
+                width: 100% !important;
+            }
+        }
+
+
+        .h6Head {
+            color: transparent !important;
+        }
+
+            .h6Head::after {
+                border: 0px solid transparent !important;
+                border-bottom-color: #f8f9fa !important;
+                left: 0 !important;
+            }
+
+            .h6Head::before {
+                background: none !important;
+            }
+
+
+        /*=================== New Css Responsive ============================*/
+
+
+
+
+        .clsHead {
+            text-align: center;
+        }
+
+        .spaSpan {
+            width: 10%;
+            color: black;
+            font-size: 20px;
+        }
+
+        .divbHead {
+        }
+
+        .clsHead a {
+            width: 15px;
+            font-weight: bold;
+        }
+
+        #searchDiv {
+            margin-bottom: 0px !important;
+        }
+
+
+        .marquee {
+            height: 350px;
+        }
+
+        .clsHead{display: inline-flex;     margin-top: 10px;     gap: 10px;     margin-bottom: 20px;}
+        .clsHead .suman_card{background:linear-gradient(270deg,#FC6DBC 0%,#FFB255 100%);
+    padding: 20px;
+    width: 200px;
+    height: 200px;
+    border-radius: 10px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;}
+         .clsHead .suman_card h4{font-weight: 600;color:#fff;
+    font-size: 22px;
+    margin-bottom: 10px;
+    margin-top: 10px;}
+         .clsHead .suman_card .sumanimg{}
+         .clsHead .suman_card .sumanimg img{width:100px}
+
+          .clsHead .suman_card h6{margin: 0;
+    font-size: 12px;}
+          .clsHead a{font-weight:400;font-size:14px; width:unset; color:#fff;
+ }
+        .clsHead .noticLink{background: #f0f0f0;
+    padding: 10px;
+    border-radius: 10px;
+    width: 90%;
+    text-align: justify;}
+
+ @media (max-width: 580px) {
+.clsHead{display: inline-block;}
+ .clsHead .suman_card{   width: 100%;
+margin-bottom:10px}
+.clsHead .noticLink{width: 100%;}
+.clsHead a{font-weight:400;font-size:12px; color:#fff;
+ }
+
+
+
+}
+
+
+    </style>
+</head>
+<body >
+    <form name="form1" method="post" action="./" id="form1">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="CA0B0334" />
+    
+    <div >
+        <div class="header">
+            <!--
+      *** TOPBAR ***
+      _________________________________________________________
+      -->
+            <div id="top">
+                <div class="">
+                    <div class="row">
+                        
+                        <div class="col-lg-6  text-lg-right hed">
+                            <ul class="menu list-inline mb-0" id="font-setting-buttons">
+                                <li class=""><a href="SahyogSeHiSurakshaAbhiyan.aspx"><span>
+                                    
+                                    Sahyog Se Hi Suraksha Abhiyan</span></a></li>
+                                <li class=""><a href="http://mphealthresponse.nhmmp.gov.in/covid/health-bulletin/"><span>
+                                    
+                                    COVID-19 Info.</span></a></li>
+                                <li class=""><a href="LogIn.aspx">LOGIN</a></li>
+                                
+                                
+                                
+                                
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- *** TOP BAR END ***-->
+            </div>
+           
+            
+            
+            
+            <nav class="navbar navbar-expand-lg">
+        <div class="container">
+       
+             <div class="logo_header">
+                    <a href="Default.aspx" class="navbar-brand home_icon">
+                        <div class="logo_icon">
+                          <img src="img/logo-1.png" alt="NHM logo" class="d-none d-md-inline-block"  />
+                          <img src="img/logo-small.png" alt="NHM logo" class="d-inline-block d-md-none" />                          
+                        </div>
+                        <div class="logo_text">
+                            <h1>NATIONAL HEALTH MISSION</h1>
+                            <p>Department of Public Health & Medical Education, Govt.of M.P</p>
+                        </div>
+                    </a>
+
+                        <div>
+                    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse">
+                        <span class="navbar-toggler-icon"></span>
+                        <span class="navbar-toggler-icon"></span>
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                   </div> 
+                        </div>
+
+
+
+
+
+          <div id="navbarCollapse" class="collapse navbar-collapse">
+           
+            <ul class="navbar-nav ml-auto ">
+
+                <li class="nav-item">
+                  <a href="Default.aspx" class="nav-link active">
+                      <img src="img/nav3.png" alt="nav1">
+                    <span>Home</span>
+                  </a>
+                </li>
+
+                <li class="nav-item dropdown menu-large">
+                  <a href="#" data-toggle="dropdown" data-hover="dropdown" data-delay="200" class="dropdown-toggle nav-link">
+                      <img src="img/nav2.png" alt="nav2">
+                   <span>All Program</span>
+                  </a>
+                  <ul class="dropdown-menu megamenu" style="width:96%!important;  margin: 0% 0% 0% -4.5% !important;">
+                    <li>
+                      <div class="row">
+                    
+                        <div class="col-md-6 col-lg-3">
+                          <h5>Maternal Health</h5>
+                          <ul class="list-unstyled mb-3">
+                            <li class="nav-item"><a href="RMNCH_MH_Background.aspx" class="nav-link" target="_blank">Background</a></li>
+                            
+                            <li class="nav-item"><a href="RMNCH_MH_Guideline_Hindi.aspx" class="nav-link" target="_blank">Guideline</a></li>
+                            <li class="nav-item"><a href="RMNCH_MH_IECMaterial_Hindi.aspx" class="nav-link" target="_blank">IEC Material</a></li>
+                            <li class="nav-item"><a href="RMNCH_MH_Scheme_Hindi.aspx" class="nav-link" target="_blank">Scheme</a></li>
+                            <li class="nav-item"><a href="RMNCH_MH_Register.aspx" class="nav-link" target="_blank">MH Register</a></li>
+                            <li class="nav-item"><a href="RMNCH_MH_MWCaseSheet.aspx" class="nav-link" target="_blank">MH MW Case Sheet</a></li>
+                          </ul>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                          <h5>Child Health</h5>
+                          <ul class="list-unstyled mb-3">
+                            <li class="nav-item"><a href="RMNCH_CH_Background.aspx" class="nav-link" target="_blank">Background</a></li>
+                            <li class="nav-item"><a href="RMNCH_CH_BriefNote.aspx" class="nav-link" target="_blank">Brief note</a></li>
+                            <li class="nav-item"><a href="RMNCH_CH_Scheme.aspx" class="nav-link" target="_blank">Scheme</a></li>
+                            <li class="nav-item"><a href="RMNCH_CH_Guideline_Hindi.aspx" class="nav-link" target="_blank">Guideline</a></li>
+                            <li class="nav-item"><a href="RMNCH_CH_IECMaterial_Hindi.aspx" class="nav-link" target="_blank">IEC Material</a></li>
+                            <li class="nav-item"><a href="RMNCH_CH_SNCU_AD.aspx" class="nav-link" target="_blank">SNCU AD</a></li>
+                            
+                          </ul>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                          <h5>CHN</h5>
+                          <ul class="list-unstyled mb-3">
+                            <li class="nav-item"><a href="NRC_Background.aspx" class="nav-link" target="_blank">Background</a></li>
+                            <li class="nav-item"><a href="NRC_Guideline_Hindi.aspx" class="nav-link" target="_blank">Guideline</a></li>                                                    
+                          </ul>
+                          <h5>RKSK</h5>
+                          <ul class="list-unstyled mb-3">
+                            <li class="nav-item"><a href="RMNCH_RKSK_Background.aspx" class="nav-link" target="_blank">Background</a></li>
+                            <li class="nav-item"><a href="RMNCH_RKSK_Briefnote.aspx" class="nav-link" target="_blank">Brief note</a></li>      
+                            <li class="nav-item"><a href="RMNCH_RKSK_Guideline.aspx" class="nav-link" target="_blank">Guideline</a></li>
+                            <li class="nav-item"><a href="RMNCH_RKSK_IECMaterial.aspx" class="nav-link" target="_blank">IEC Material</a></li>                                                
+                          </ul>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                          <h5>Family Planning</h5>
+                          <ul class="list-unstyled mb-3">
+                            <li class="nav-item"><a href="RMNCH_FP_Background.aspx" class="nav-link" target="_blank">Background</a></li>
+                            <li class="nav-item"><a href="RMNCH_FP_Scheme_Hindi.aspx" class="nav-link" target="_blank">Scheme</a></li>
+                            <li class="nav-item"><a href="RMNCH_FP_Guideline_Hindi.aspx" class="nav-link" target="_blank">Guideline</a></li>
+                            <li class="nav-item"><a href="RMNCH_FP_IECMaterial_Hindi.aspx" class="nav-link" target="_blank">IEC Material</a></li>
+                            <li class="nav-item"><a href="FW_ReportingFormat.aspx" class="nav-link" target="_blank">Reporting Format</a></li>
+                            <li class="nav-item"><a href="FW_EmpaneledProviders.aspx" class="nav-link" target="_blank">Empaneled Providers</a></li>
+                            <li class="nav-item"><a href="webcontent/FW/Supreme_Court_Annexure_MP_2016.xls" class="nav-link" target="_blank">S/DQAC List</a></li>
+                         <li class="nav-item"><a href="WebContent/FW/AnnualReport/Family Planning Annual report-2023-24.pdf" class="nav-link" target="_blank">FP Report</a></li>
+                         <li class="nav-item"><a href="FPSupremeCourt.aspx" class="nav-link" target="_blank">Supreme Court</a></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                </li>
+
+                <li class="nav-item dropdown">
+                  <a href="#" data-toggle="dropdown" data-hover="dropdown" data-delay="200" class="dropdown-toggle nav-link">
+                      <img src="img/nav4.png" alt="nav3">
+                   <span>Notification</span>
+                  </a>
+                  <ul class="dropdown-menu" style="width:96%!important;  margin: 0% 0% 0% 2% !important;">
+                    <li class="nav-item"><a href="Vacancy.aspx" class="nav-link">Vacancy</a></li>
+                    <li class="nav-item"><a href="NHM_StateCir_order.aspx" class="nav-link">Order</a></li>
+                    <li class="nav-item"><a href="AllTenderAndRFP.aspx" class="nav-link">Tender</a></li>
+                    <li class="nav-item"><a href="Allguideline_Hindi.aspx" class="nav-link">Guideline</a></li>
+
+                  </ul>
+                </li>
+
+
+
+           
+            </ul>
+            
+          </div>
+        </div>
+      </nav>
+        </div>
+        <div class="container">
+            <div id="searchDiv" class="box box-bg">
+                <div class="">
+                    <div class="col-md-4" style="float: left;">
+                        <form role="search" class="ml-auto">
+                        <div class="input-group">
+                            <input type="text" placeholder="Search" id="searchfor" class="form-control">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-primary">
+                                    <i class="fa fa-search"></i>
+                                </button>
+                            </div>
+                        </div>
+                        </form>
+                    </div>
+                   
+                </div>
+            </div>
+            <div class="divbHead" style="width: 100%">
+	<a href="SumanSakhi.aspx">
+                <div class="clsHead">
+	
+                   <div class="suman_card">
+                       <div class="sumanimg">
+                           <img src="images/mchldts.png" />
+                       </div>
+                       <h4>SUMAN Sakhi</h4>
+                       <h6><a href="SumanSakhi.aspx">Know More</a></h6>
+                   </div>
+</a>
+                    <div class="noticLink">
+        <a style="color: red;"#" >
+                      
+
+                  
+                      
+                       
+
+
+
+                
+
+            
+
+
+
+
+   <a style="color: red;" href="https://nhmmp.gov.in/NHM_StateCir_order.aspx" target="_blank">
+ <b>1. Orders issued for NOC and Experience Certificate for competitive exams.</b>
+                        <img src="img/new_blink.gif" height="13px" /></a>
+                    
+
+
+
+
+ <br />
+
+
+  
+                      
+  
+ 
+
+ 
+ 
+
+
+
+  
+                    
+
+
+
+
+
+<a style="color: red;" href="https://hrmis.nhmmp.gov.in/im/Account/SendOTPmsg" target=_blank>
+ <b>2. Applications for the “You Quote, We Pay” (Anesthesiologist) position are open from 08-08-2026 and will close on 22-08-2026 at 11:59 PM.
+</b>
+                        <img src="img/new_blink.gif" height="13px" /></a>
+                    
+
+
+
+ 
+
+                
+                          
+
+           
+
+
+ 
+
+                    
+
+
+
+
+   
+
+
+
+
+                   
+
+
+                    
+                    
+                  
+                    
+                    
+<div>
+                     
+                         
+                        </a>
+                    
+                        
+                   
+ <a style="color: red;" href="MentalHealthLetter.aspx">
+                       <b> 3. State Mental Health Authority(SMHA)</b></a>
+                     <br/>
+                    <a style="color: red;" href="https://nhmmp.gov.in/NCD.aspx">
+                        <b>4. NP-NCD Program</b>
+                        </a>
+<br/>
+                      <a style="color: red;" href="WebContent/MP_Board_Manyta_26-11-2026.pdf">
+                       <b> 5. आशा चयन हेतु - मध्यप्रदेश माध्यमिक शिक्षा मण्डल बोर्ड से मान्यता प्राप्त बोर्ड की जानकारी।</b></a>
+                     <span class="spaSpan"><img src="img/new_blink.gif" height="13px"></span><br/>
+                    </div>
+                </div>
+                    
+              
+                </div>
+
+            </div>
+            <div class="clsSliderMainDiv">
+                
+                <div id="slideshow">
+                    <div>
+                        <img class="mySlides" src="images/NHMNewImage/NHM.PNG" style="width: 100%;" />
+                    </div>
+                    <div>
+                        <img class="mySlides" src="images/NHMNewImage/NHM1.PNG" style="width: 100%;" />
+                    </div>
+                    <div>
+                        <img class="mySlides" src="images/NHMNewImage/NHM2.jpeg" style="width: 100%;" />
+                    </div>
+                    <div>
+                        <img class="mySlides" src="images/NHMNewImage/NHM3.jpeg" style="width: 100%;" />
+                    </div>
+                    
+                    
+                    
+                    
+                </div>
+            </div>
+            <div id="divContentData">
+                <table width="100%">
+                    <tr>
+                        <td width="100%" colspan="1">
+                            <div id="buttons">
+                                <div id="content">
+                                    
+                                    <!-- *** GET INSPIRED END ***-->
+                                    <!--
+        *** BLOG HOMEPAGE ***
+        _________________________________________________________
+        -->
+                                    
+                                    <div class=" mt-5 mb-5">
+                                        <div class="col-md-12">
+                                            <div class="row">
+                                                <div class="col-sm-12 col-md-4 pl-0">
+                                                    <div class="heading">
+                                                        <h6 class="h6Head">
+                                                            Information & Forms</h6>
+                                                    </div>
+                                                    <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true"
+                                                        style="border: 1px solid #ddd; border-bottom: 1px solid #ddd; padding: 9px;min-height:522px;">
+                                                        <div class="panel panel-default">
+                                                            <div class="panel-heading" role="tab" id="headingOne">
+                                                                <h4 class="panel-title mb-0">
+                                                                    <a id="collapseOnea1" role="button" data-toggle="collapse" data-parent="#accordion"
+                                                                        href="#" onclick="accordian(1)" aria-expanded="true" aria-controls="collapseOne">
+                                                                        Section 1 </a>
+                                                                </h4>
+                                                            </div>
+                                                            <div id="collapseOne" class="panel-collapse collapse in show" role="tabpanel" aria-labelledby="headingOne">
+                                                                <div class="panel-body">
+                                                                    <div class="list-item p-2">
+                                                                        <div class="leftboxborder">
+                                                                            <div class="SectionHeading">
+                                                                            </div>
+                                                                            <div class="newCirculer">
+                                                                                <div id="Div6">
+                                                                                    <ul>
+                                                                                        <li><a href="ASHA_Background.aspx" target="_blank">ASHA -Background</a></li>
+                                                                                        <li><a href="ASHA_BriefNote.aspx" target="_blank">ASHA -Brief Note</a></li>
+                                                                                        <li><a href="ASHA_Guideline.aspx" target="_blank">ASHA -Guideline</a></li>
+                                                                                        <li><a href="ASHA_IECMaterial.aspx" target="_blank">ASHA -IEC Material</a></li>
+                                                                                        <li><a href="NUHM_Background_Hindi.aspx" target="_blank">NUHM -Background</a></li>
+                                                                                        <li><a href="NUHM_BriefNote.aspx" target="_blank">NUHM -Brief Note on Community Action</a></li>
+                                                                                        <li><a href="NUHM_Scheme.aspx" target="_blank">NUHM -Scheme</a></li>
+                                                                                        <li><a href="NUHM_Guideline.aspx" target="_blank">NUHM -Guideline</a></li>
+                                                                                        <li><a href="NUHM_IECMaterial.aspx" target="_blank">NUHM -IEC Material</a></li>
+ <li><a href="HWC_IECmaterial.aspx" target="_blank">HWC -IEC Material</a></li>
+                                                                                    </ul>
+                                                                                </div>
+                                                                                <p style="padding-top: 10px; color: #0662a9;">
+                                                                                    <a href="AllGuideline_Hindi.aspx">» समस्त कार्यक्रम के दिशा-निर्देश ...</a>
+                                                                                </p>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="panel panel-default">
+                                                            <div class="panel-heading" role="tab" id="headingTwo">
+                                                                <h4 class="panel-title mb-0">
+                                                                    <a id="collapseOnea2" class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion"
+                                                                        onclick="accordian(2)" href="#" aria-expanded="false" aria-controls="collapseTwo">
+                                                                        Section 2 </a>
+                                                                </h4>
+                                                            </div>
+                                                            <div id="collapseTwo" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingTwo">
+                                                                <div class="panel-body">
+                                                                    <div class="list-item p-2">
+                                                                        <ul id="style-3" style="height: auto; ">
+                                                                            <li><a href="RBSK_BackgroundDetails.aspx" target="_blank">RBSK -Background</a></li>
+                                                                            <li><a href="RBSK_BriefNote.aspx" target="_blank">RBSK -Brief Note</a></li>
+                                                                            <li><a href="RBSK_NewScheme.aspx" target="_blank">RBSK -Scheme</a></li>
+                                                                            <li><a href="RBSK_Gideline.aspx" target="_blank">RBSK -Guideline</a></li>
+                                                                            <li><a href="RBSK_IECMaterial.aspx" target="_blank">RBSK -IEC Material</a></li>
+                                                                            <li><a href="WIFS_Background.aspx" target="_blank">NIPI / WIFS -Background</a></li>
+                                                                            <li><a href="WIFS_Briefnote.aspx" target="_blank">NIPI / WIFS -Brief Note</a></li>
+                                                                            <li><a href="WIFS_Guideline.aspx" target="_blank">NIPI / WIFS -Scheme</a></li>
+                                                                            <li><a href="WIFS_IECMaterials.aspx" target="_blank">NIPI / WIFS -Guideline</a></li>
+                                                                            <li><a href="NDD_2016.aspx" target="_blank">NIPI / WIFS -IEC Material</a></li>
+                                                                            <li><a href="HMIS_Background.aspx" target="_blank">HMIS -Background</a></li>
+                                                                            <li><a href="HMIS_BriefNote.aspx" target="_blank">HMIS -Brief Note</a></li>
+                                                                            <li><a href="HMIS_Guideline.aspx" target="_blank">HMIS -Scheme</a></li>
+                                                                            <li><a href="HMIS_IECMaterial.aspx" target="_blank">HMIS -Guideline</a></li>
+                                                                            <li><a href="HMIS_HealthBulletin.aspx" target="_blank">HMIS -IEC Material</a></li>
+                                                                        </ul>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-12 col-md-5">
+                                                    <div class="heading">
+                                                        <h6>
+                                                            Highlights</h6>
+                                                    </div>
+                                                    <nav>
+                                                <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                                                    <a class="nav-item nav-link active" id="nav-home-tab" style="cursor: pointer;" data-toggle="tab" href="#nav-home" role="tab" aria-controls="nav-home" aria-selected="true">नये सर्कुलर एवं आदेश (ई-डिस्पेच लैटर)</a>
+                                                </div>
+                                                </nav>
+                                                    <div class="tab-content py-3 px-3 px-sm-0" id="nav-tabContent" style="min-height:280px;">
+                                                        <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
+                                                            <div class="list-item">
+                                                                <div class="leftboxborder">
+                                                                    <div class="SectionHeading">
+                                                                    </div>
+                                                                    <div class="newCirculer d-none">
+                                                                        <div id="MainContent_pnlEDispatch" style="height: 371px; width: 100%;">
+                                                                            <table id="tblHeader" class="clsTblHeader">
+                                                                                <tr>
+                                                                                    <th scope="col" style="width: 25%; border: 1px solid #777777">
+                                                                                        प्रेषण की तारीख
+                                                                                    </th>
+                                                                                    <th scope="col" style="width: 43%; border: 1px solid #777777">
+                                                                                        विषय
+                                                                                    </th>
+                                                                                    <th scope="col" style="width: 8%; border: 1px solid #777777">
+                                                                                        &nbsp;
+                                                                                    </th>
+                                                                                </tr>
+                                                                            </table>
+                                                                            <div class="marquee">
+                                                                                <div class="marquee__content">
+                                                                                    
+                                                                                    <div>
+	<table cellspacing="0" rules="all" border="1" id="gvDispatch">
+		<tr>
+			<td width="9%">28/02/2020</td><td width="45%">ई.पी.एफ एवं टी डी एस, जी एस टी-टी.डी.एस, चालान जमा किये जाने की जानकारी के सम्बंद में </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl02$imgDock" id="gvDispatch_ctl02_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl02$hfid" id="gvDispatch_ctl02_hfid" value="611" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl02$hfFileName" id="gvDispatch_ctl02_hfFileName" value="CA-3656.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">07/02/2020</td><td width="45%">सी एम हेल्पलाइन अंतर्गत लंबित शिकायतों क निराकरण दिनाक 13 फरवरी 2020 तक किये जाने के सम्बंद में </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl03$imgDock" id="gvDispatch_ctl03_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl03$hfid" id="gvDispatch_ctl03_hfid" value="610" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl03$hfFileName" id="gvDispatch_ctl03_hfFileName" value="MH-4968.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">16/01/2020</td><td width="45%">अग्रिम शेष के समायोजन के सम्बन्ध में </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl04$imgDock" id="gvDispatch_ctl04_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl04$hfid" id="gvDispatch_ctl04_hfid" value="609" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl04$hfFileName" id="gvDispatch_ctl04_hfFileName" value="CA-699.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">08/01/2020</td><td width="45%">वित्तीय वर्ष २०१९-२० हेतु टेली सॉफ्टवेयर में प्रथम, द्वितीये एवं तृतीये त्रैमास की प्रविष्टिये पूर्ड करने बावत </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl05$imgDock" id="gvDispatch_ctl05_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl05$hfid" id="gvDispatch_ctl05_hfid" value="608" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl05$hfFileName" id="gvDispatch_ctl05_hfFileName" value="CA-306.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">02/01/2020</td><td width="45%">वित्तीय वर्ष २०१५-१६ कस ई पी एफ भुगतान की स्वीकृति के सम्बन्ध में </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl06$imgDock" id="gvDispatch_ctl06_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl06$hfid" id="gvDispatch_ctl06_hfid" value="607" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl06$hfFileName" id="gvDispatch_ctl06_hfFileName" value="CA-15768.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">25/11/2019</td><td width="45%">प्रसव हेतु भर्ती महिलाओं के डिलेवरी गाउन एवं ड्रा शीट के उपार्जन के सम्बंद  में </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl07$imgDock" id="gvDispatch_ctl07_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl07$hfid" id="gvDispatch_ctl07_hfid" value="606" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl07$hfFileName" id="gvDispatch_ctl07_hfFileName" value="MH-4480.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">30/08/2019</td><td width="45%">ए एन एम प्रशिक्षड प्राप्त आशा/ आशा सहयोगी को काउंसिलिंग हेतु </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl08$imgDock" id="gvDispatch_ctl08_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl08$hfid" id="gvDispatch_ctl08_hfid" value="605" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl08$hfFileName" id="gvDispatch_ctl08_hfFileName" value="ASHA-9481.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">27/07/2019</td><td width="45%">इंडिया पोस्ट पेमेंटस बैंक को विभागीय पोर्टल में शामिल करने बावत </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl09$imgDock" id="gvDispatch_ctl09_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl09$hfid" id="gvDispatch_ctl09_hfid" value="604" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl09$hfFileName" id="gvDispatch_ctl09_hfFileName" value="FIN-8208.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">24/06/2019</td><td width="45%">शिशु स्वास्थ्य सूचकांको की समीक्षा जिला स्वास्थ समिति की बैठक में करने बावत </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl10$imgDock" id="gvDispatch_ctl10_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl10$hfid" id="gvDispatch_ctl10_hfid" value="602" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl10$hfFileName" id="gvDispatch_ctl10_hfFileName" value="CH-6094.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">24/06/2019</td><td width="45%">जिलों में संचालित शासकीय १०८ एम्बुलेंस वाहनों को अनुउपयोगी घोषित कर नीलाम किये जाने के सम्बन्ध में </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl11$imgDock" id="gvDispatch_ctl11_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl11$hfid" id="gvDispatch_ctl11_hfid" value="603" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl11$hfFileName" id="gvDispatch_ctl11_hfFileName" value="RT-6468.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">28/02/2019</td><td width="45%">नई टेली सॉफ्टवेयर में प्रविष्टि अघतन किये जाने के सम्बंद में </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl12$imgDock" id="gvDispatch_ctl12_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl12$hfid" id="gvDispatch_ctl12_hfid" value="601" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl12$hfFileName" id="gvDispatch_ctl12_hfFileName" value="CA-2719.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">29/01/2019</td><td width="45%">शिशु मृत्यु दर में वंचित लाने बावत समुदाय में समुचित स्तनपान के प्रोत्साहन हेतु विकासखंड स्तरिये मेंटरिंग दलों के गठन बावत  </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl13$imgDock" id="gvDispatch_ctl13_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl13$hfid" id="gvDispatch_ctl13_hfid" value="600" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl13$hfFileName" id="gvDispatch_ctl13_hfFileName" value="CHN-870.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">21/01/2019</td><td width="45%">दिनाक १२-१२-१८ को राष्टीय बाल स्वास्थ्य कार्येक्रम अंतर्गत आयोजित क्लबफूट कार्यशाला का कार्येवहि विवरड बावत </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl14$imgDock" id="gvDispatch_ctl14_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl14$hfid" id="gvDispatch_ctl14_hfid" value="598" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl14$hfFileName" id="gvDispatch_ctl14_hfFileName" value="RBSK-532.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">21/01/2019</td><td width="45%">ई पी एफ एवं टी डी एस  चालान  जमा किये जाने की जानकारी के सम्बन्ध में   </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl15$imgDock" id="gvDispatch_ctl15_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl15$hfid" id="gvDispatch_ctl15_hfid" value="599" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl15$hfFileName" id="gvDispatch_ctl15_hfFileName" value="CA-612.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">21/12/2018</td><td width="45%">इ पी एफ पोर्टल पर कर्मचारियों के के वाई सी अघतन करने के सम्बन्ध में </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl16$imgDock" id="gvDispatch_ctl16_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl16$hfid" id="gvDispatch_ctl16_hfid" value="597" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl16$hfFileName" id="gvDispatch_ctl16_hfFileName" value="CA-12090.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">07/12/2018</td><td width="45%">ई-वित्त प्रवाह सॉफ्टवेयर में रिकांसलेशन हेतु प्रक्रिया की चरणबद्ध जानकारी के सम्बन्ध में </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl17$imgDock" id="gvDispatch_ctl17_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl17$hfid" id="gvDispatch_ctl17_hfid" value="596" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl17$hfFileName" id="gvDispatch_ctl17_hfFileName" value="FIN-11690.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">05/12/2018</td><td width="45%">राष्टीय स्वास्थ्य मिशन के अंतरगर्त करयरत ओउटसोर्से/ कलेक्टर दर/ प्रशासनिक मद पर करयरत समस्त कंप्यूटर ऑपरेटर की जानकारी बावत </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl18$imgDock" id="gvDispatch_ctl18_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl18$hfid" id="gvDispatch_ctl18_hfid" value="595" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl18$hfFileName" id="gvDispatch_ctl18_hfFileName" value="HR-11708.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">04/12/2018</td><td width="45%">राष्टीय शहरी स्वास्थ्या मिशन के अंतरगर्त महिला आरोग्ये समिति के बैंक खातों में अनाबद्ध राशि स्थानअतरित किये जाने के सम्बन्ध में  </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl19$imgDock" id="gvDispatch_ctl19_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl19$hfid" id="gvDispatch_ctl19_hfid" value="592" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl19$hfFileName" id="gvDispatch_ctl19_hfFileName" value="ASHA-11567.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">04/12/2018</td><td width="45%"> शहरी आशा एच बी एन सी किट के सम्बन्ध में ! </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl20$imgDock" id="gvDispatch_ctl20_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl20$hfid" id="gvDispatch_ctl20_hfid" value="593" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl20$hfFileName" id="gvDispatch_ctl20_hfFileName" value="ASHA-11577.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">04/12/2018</td><td width="45%">उपकरणो/औजारों को असंक्रमित करने के सम्बन्ध में प्रशिक्ष प्रदान करने बावत  </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl21$imgDock" id="gvDispatch_ctl21_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl21$hfid" id="gvDispatch_ctl21_hfid" value="594" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl21$hfFileName" id="gvDispatch_ctl21_hfFileName" value="QA-11579.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">30/11/2018</td><td width="45%">वर्ष २०१८-१९ में दस्तक अभियान के द्वितीय चरण के क्रियावयन हेतु दिशा निर्देश   </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl22$imgDock" id="gvDispatch_ctl22_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl22$hfid" id="gvDispatch_ctl22_hfid" value="588" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl22$hfFileName" id="gvDispatch_ctl22_hfFileName" value="CHN-11424.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">30/11/2018</td><td width="45%">वर्ष २०१८-१९ राष्टीय कृमिमुक्ति दिवस के आयोजन हेतु एल्बाण्डाजोल ४००एम जी की गोलिया के जिला स्तरिये कीरए के सम्बंद में </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl23$imgDock" id="gvDispatch_ctl23_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl23$hfid" id="gvDispatch_ctl23_hfid" value="589" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl23$hfFileName" id="gvDispatch_ctl23_hfFileName" value="CHN-11446.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">30/11/2018</td><td width="45%">वर्ष २०१८-१९ राष्टीय कृमिमुक्ति दिवस के आयोजन हेतु एल्बाण्डाजोल ४०० एम जी गोलियों के जिला स्तरिये  क्रय के सम्बन्ध में </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl24$imgDock" id="gvDispatch_ctl24_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl24$hfid" id="gvDispatch_ctl24_hfid" value="590" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl24$hfFileName" id="gvDispatch_ctl24_hfFileName" value="CHN-11454.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">30/11/2018</td><td width="45%">राष्टीय शहरी स्वास्थ्य मिशन की विभिन गतिविदियो के संचालन हेतु संभागीय नोडल ऑफिसर्स के नामांकन बावत </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl25$imgDock" id="gvDispatch_ctl25_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl25$hfid" id="gvDispatch_ctl25_hfid" value="591" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl25$hfFileName" id="gvDispatch_ctl25_hfFileName" value="UH-11488.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">20/11/2018</td><td width="45%">वर्ष २०१८-१९ दस्तक अभियान प्रथम चरण उपरांत गंभीर बीमारियों से ग्रस्त चिन्हित बच्चो यथा गंभीर कुपोषित गंभीर एनिमिक गंभीर निमोनिया जन्मजात विकृति वाले बच्चो आदि के सत् फॉलोअप एवं उचित प्रबंधन के सम्बंद में  </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl26$imgDock" id="gvDispatch_ctl26_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl26$hfid" id="gvDispatch_ctl26_hfid" value="585" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl26$hfFileName" id="gvDispatch_ctl26_hfFileName" value="CHN-11256.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">20/11/2018</td><td width="45%">आशा औषोधी किट के सम्बन्ध में </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl27$imgDock" id="gvDispatch_ctl27_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl27$hfid" id="gvDispatch_ctl27_hfid" value="586" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl27$hfFileName" id="gvDispatch_ctl27_hfFileName" value="ASHA-11292.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">20/11/2018</td><td width="45%">शहरी आशा औषोधी किट क्रय किये जाने के सम्बन्ध में </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl28$imgDock" id="gvDispatch_ctl28_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl28$hfid" id="gvDispatch_ctl28_hfid" value="587" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl28$hfFileName" id="gvDispatch_ctl28_hfFileName" value="ASHA-11294.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">13/11/2018</td><td width="45%">राष्टीय स्वास्थ्य मिशन की करययोजना वर्ष २०१८-१९ में स्वीकृत शहरी प्राथमिक  स्वास्थ्य केंद्र एवं सिविल डिस्पेंसरी हेतु ए ,एन सी टीकाकरण ओ पी डी सिलिप स्टॉक रजिस्टर रेफरल रजिस्टर एवं रेफरल सिलिप क़े प्रिंटिंग कराने बावत </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl29$imgDock" id="gvDispatch_ctl29_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl29$hfid" id="gvDispatch_ctl29_hfid" value="581" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl29$hfFileName" id="gvDispatch_ctl29_hfFileName" value="UH-2603.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">13/11/2018</td><td width="45%">राष्टीय शहरी स्वास्थ्या मिशन के अंतरगर्त संचालित शहरी स्वस्थ्य संस्थाओं की मासिक ओ पी डी की उपलब्धि कम होने के सम्बंद में ! </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl30$imgDock" id="gvDispatch_ctl30_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl30$hfid" id="gvDispatch_ctl30_hfid" value="582" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl30$hfFileName" id="gvDispatch_ctl30_hfFileName" value="UH-10883.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">13/11/2018</td><td width="45%">मध्य प्रदेश मानव अधिकार आयोग के निर्देशानुसार समस्त अस्पतालों को शिशु हितेषी बनाने के निर्देश बावत ! </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl31$imgDock" id="gvDispatch_ctl31_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl31$hfid" id="gvDispatch_ctl31_hfid" value="583" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl31$hfFileName" id="gvDispatch_ctl31_hfFileName" value="CHN-11050.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">13/11/2018</td><td width="45%">जी एस टी अंतरगर्त पंजीयन न कराये जाने बावत </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl32$imgDock" id="gvDispatch_ctl32_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl32$hfid" id="gvDispatch_ctl32_hfid" value="584" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl32$hfFileName" id="gvDispatch_ctl32_hfFileName" value="FIN-11118.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">02/11/2018</td><td width="45%">सामुदायिक निगरानी कार्येक्रम के सम्बन्ध में</td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl33$imgDock" id="gvDispatch_ctl33_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl33$hfid" id="gvDispatch_ctl33_hfid" value="575" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl33$hfFileName" id="gvDispatch_ctl33_hfFileName" value="ASHA-10811.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">02/11/2018</td><td width="45%">वर्ष २०१८-१९ के जननी सुरक्षा योजना अंतरगर्त समस्त लंबित प्रकरणों का निराकरण बावत </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl34$imgDock" id="gvDispatch_ctl34_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl34$hfid" id="gvDispatch_ctl34_hfid" value="576" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl34$hfFileName" id="gvDispatch_ctl34_hfFileName" value="JSY-10772.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">02/11/2018</td><td width="45%">निर्माण कार्यो के निरीक्षड हेतु कार्येपालन यंत्री, सहायक यंत्री एवं उपयंत्री को वाहन की सुविधा भत्ते के निर्धारण बावत </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl35$imgDock" id="gvDispatch_ctl35_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl35$hfid" id="gvDispatch_ctl35_hfid" value="577" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl35$hfFileName" id="gvDispatch_ctl35_hfFileName" value="BHAWAN-10766.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">02/11/2018</td><td width="45%">राष्टीय शहरी स्वास्थ्या मिशन के अंतरगर्त महिला आरोग्ये समिति उन्मुखीकरण सम्बन्धी दिशा निर्देश बावत </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl36$imgDock" id="gvDispatch_ctl36_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl36$hfid" id="gvDispatch_ctl36_hfid" value="578" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl36$hfFileName" id="gvDispatch_ctl36_hfFileName" value="ASHA-10813.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">02/11/2018</td><td width="45%">जिला स्तरीय स्वास्थय संस्था पर निमोनिया एवं डायरिया के सम्बन्ध में सत् चिकित्सा शिक्षा के आयोजन सम्बन्धी </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl37$imgDock" id="gvDispatch_ctl37_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl37$hfid" id="gvDispatch_ctl37_hfid" value="579" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl37$hfFileName" id="gvDispatch_ctl37_hfFileName" value="CH-10929.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">02/11/2018</td><td width="45%">वर्ष २०१८-१९ में सपोर्टिव सुपरविजन हेतु दिशा निर्देश के सम्बन्ध में </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl38$imgDock" id="gvDispatch_ctl38_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl38$hfid" id="gvDispatch_ctl38_hfid" value="580" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl38$hfFileName" id="gvDispatch_ctl38_hfFileName" value="ASHA-10907.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">18/10/2018</td><td width="45%">आशा कार्यकर्ताओ को प्रति माह रु. २०००/-  की प्रोत्साहन राशि प्रदाय करे बावत </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl39$imgDock" id="gvDispatch_ctl39_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl39$hfid" id="gvDispatch_ctl39_hfid" value="574" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl39$hfFileName" id="gvDispatch_ctl39_hfFileName" value="asha.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">16/10/2018</td><td width="45%">आशा कार्यकर्ताओ को प्रति माह रु. 2000 /-  की प्रोत्साहन राशि प्रदाय करने बावत </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl40$imgDock" id="gvDispatch_ctl40_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl40$hfid" id="gvDispatch_ctl40_hfid" value="566" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl40$hfFileName" id="gvDispatch_ctl40_hfFileName" value="asha-10536.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">16/10/2018</td><td width="45%">राष्ट्रिय स्वास्थ्य मिशन के अंतर्गत जननी सुरक्षा योजना में कार्यरत डाटा एंट्री ऑपरेटर की जानकारी बावत </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl41$imgDock" id="gvDispatch_ctl41_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl41$hfid" id="gvDispatch_ctl41_hfid" value="567" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl41$hfFileName" id="gvDispatch_ctl41_hfFileName" value="HR-10594.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">16/10/2018</td><td width="45%">आशा कार्यकर्ताओ को प्रति माह रु. 2000 /-  की प्रोत्साहन राशि प्रदाय करने बावत </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl42$imgDock" id="gvDispatch_ctl42_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl42$hfid" id="gvDispatch_ctl42_hfid" value="568" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl42$hfFileName" id="gvDispatch_ctl42_hfFileName" value="ASHA-10510.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">16/10/2018</td><td width="45%">राष्ट्रिय शहरी स्वास्थ्य मिशन के अंतर्गत शहरी आशा यूनिफार्म  के सम्बन्ध में </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl43$imgDock" id="gvDispatch_ctl43_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl43$hfid" id="gvDispatch_ctl43_hfid" value="569" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl43$hfFileName" id="gvDispatch_ctl43_hfFileName" value="ASHA-10470.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">16/10/2018</td><td width="45%">दिनांक 15 /10 /18 को आयोजित त्रेमासिक समीक्षा बैठक में उपस्थित होने बावत </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl44$imgDock" id="gvDispatch_ctl44_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl44$hfid" id="gvDispatch_ctl44_hfid" value="570" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl44$hfFileName" id="gvDispatch_ctl44_hfFileName" value="RBSK-10422.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">16/10/2018</td><td width="45%">NTCP  अंतर्गत गठित जिला स्तरीय समिति की बैठक आयोजित किये जाने बावत </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl45$imgDock" id="gvDispatch_ctl45_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl45$hfid" id="gvDispatch_ctl45_hfid" value="571" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl45$hfFileName" id="gvDispatch_ctl45_hfFileName" value="NTCP-10074.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">16/10/2018</td><td width="45%">आयुष्मान भारत योजना अंतर्गत आशा कार्यकर्ताओ  एवं DEO  को किये जाने वाले भुगतान के सम्बन्ध में </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl46$imgDock" id="gvDispatch_ctl46_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl46$hfid" id="gvDispatch_ctl46_hfid" value="572" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl46$hfFileName" id="gvDispatch_ctl46_hfFileName" value="F-10099.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">16/10/2018</td><td width="45%">नवरात्री में आयोजित पंडालों एवं अन्य समारोहों के दौरान तम्बाकू उत्पादन  के विज्ञापन को रोकने एवं तम्बाकू उत्पाद के उपयोग से होने वाले दुस्प्रभाव के प्रचार के प्रसार के सम्बन्ध में </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl47$imgDock" id="gvDispatch_ctl47_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl47$hfid" id="gvDispatch_ctl47_hfid" value="573" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl47$hfFileName" id="gvDispatch_ctl47_hfFileName" value="NTCP-10057.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">05/10/2018</td><td width="45%">ओरल हेल्थ सर्वे कार्य किये जाने के सम्बन्ध में </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl48$imgDock" id="gvDispatch_ctl48_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl48$hfid" id="gvDispatch_ctl48_hfid" value="560" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl48$hfFileName" id="gvDispatch_ctl48_hfFileName" value="NOHP-10126.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">05/10/2018</td><td width="45%">महालेखाकार कार्यलय द्वारा किये गए लेखो की नमूना लेखापरीक्षा के सम्बन्ध में </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl49$imgDock" id="gvDispatch_ctl49_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl49$hfid" id="gvDispatch_ctl49_hfid" value="561" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl49$hfFileName" id="gvDispatch_ctl49_hfFileName" value="F-10090.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">05/10/2018</td><td width="45%">GST अंतर्गत पंजीयन एवं आवश्यक कार्यवाही हेतु</td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl50$imgDock" id="gvDispatch_ctl50_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl50$hfid" id="gvDispatch_ctl50_hfid" value="562" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl50$hfFileName" id="gvDispatch_ctl50_hfFileName" value="ACCOUNHT-10128.pdf" />
+                                                                                                </td>
+		</tr><tr>
+			<td width="9%">05/10/2018</td><td width="45%">मुख्यमंत्री स्वास्थ्य सेवा शिविर के आयोजन बावत </td><td width="2%">
+                                                                                                    <input type="image" name="gvDispatch$ctl51$imgDock" id="gvDispatch_ctl51_imgDock" src="images/word_icon.gif" border="0" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl51$hfid" id="gvDispatch_ctl51_hfid" value="563" />
+                                                                                                    <input type="hidden" name="gvDispatch$ctl51$hfFileName" id="gvDispatch_ctl51_hfFileName" value="RBSK-9723.pdf" />
+                                                                                                </td>
+		</tr>
+	</table>
+</div>
+                                                                                    
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="clearfix">
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    
+                                                                    <div style="">
+                                                                        <p style="padding-top: 10px;">
+                                                                            <br />
+                                                                        
+                                                                        </p>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab">
+                                                            <div class="list-item">
+                                                                <div class="leftboxborder">
+                                                                    <div class="SectionHeading">
+                                                                        फेसबुक से जुड़ें
+                                                                    </div>
+                                                                    <div class="newCirculer">
+                                                                        <div id="Div7" style="height: 220px; width: 100%; overflow-y: scroll;">
+                                                                            <table>
+                                                                                <tr>
+                                                                                    <td>
+                                                                                        <script type="text/javascript">
+                                                                                            (function (d, s, id) {
+                                                                                                var js, fjs = d.getElementsByTagName(s)[0];
+                                                                                                if (d.getElementById(id)) return;
+                                                                                                js = d.createElement(s); js.id = id;
+                                                                                                js.src = "//connect.facebook.net/en_US/sdk.js#xfbml=1&version=v2.0";
+                                                                                                fjs.parentNode.insertBefore(js, fjs);
+                                                                                            }(document, 'script', 'facebook-jssdk'));
+                                                                                        </script>
+                                                                                        <div class="fb-like-box" data-href="https://www.facebook.com/itcell.nhm/?fref=ts"
+                                                                                            data-width="330px" data-colorscheme="light" data-show-faces="true" data-header="true"
+                                                                                            data-stream="false" data-show-border="true">
+                                                                                        </div>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </table>
+                                                                        </div>
+                                                                        <p>
+                                                                            <a style="color: #0662a9;" href="https://www.facebook.com/itcell.nhm/?fref=ts" target="_blank">
+                                                                                » अधिक पढ़ने के लिए यहां क्लिक करें ...</a>
+                                                                        </p>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-12 col-md-3 pr-0">
+                                                    <div class="heading">
+                                                        <h6 class="h6Head">
+                                                            Activities & Initiatives</h6>
+                                                    </div>
+                                                    <div class="">
+                                                        <div class="leftboxborder" style="border: 1px solid #ddd; border-bottom: 1px solid #ddd;">
+                                                            <div class="SectionHeading">
+                                                                
+                                                            </div>
+                                                            <div class="newCirculer">
+                                                                <div id="Div10" class="table-responsive">
+                                                                    <table style="width: 100%; cursor:none">
+                                                                       
+                                                                       
+                                                                        <tr>
+                                                                            <td align="center" valign="top" height="80px;"colspan="2" >
+                                                                                <div> <img class="imgDept" src="images/CMMP.jpeg" height="80" style="text-align: center;width:50%;" /></div>
+                                                                               
+                                                                                 <div style="cursor:none;margin-top: 10px;" class="imgDeptDiv" >
+                                                                                    माननीय मुख्यमंत्री म.प्र.शासन   </div>
+                                                                            </td>
+                                                                            
+                                                                        </tr>
+                                                                       
+																		
+																		
+																		<tr>
+                                                                            <td align="center" valign="top" height="80px;" style="width: 50%;">
+                                                                                <img class="imgDept" src="images/DYCMH.jpg"" width="90" height="80" style="text-align: center;"/>
+                                                                            </td>
+                                                                            <td align="center" valign="top" height="80px;" style="width: 50%;">
+                                                                                <img class="imgDept" src="images/HM_state.jpeg" width="80" height="80" style="text-align: center;"/>
+                                                                            </td>
+                                                                            
+                                                                        </tr>
+																		
+																		<tr>
+                                                                          
+                                                                                <td align="center">
+                                                                                <div style="cursor:none" class="imgDeptDiv">
+                                                                                       माननीय  उपमुख्यमंत्री  म.प्र.शासन </div>
+                                                                            </td>
+                                                                              <td align="center">
+                                                                                <div style="cursor:none" class="imgDeptDiv">
+                                                                                    माननीय राज्यमंत्री म.प्र.शासन                </div>
+                                                                            </td>
+                                                                        </tr>
+																		
+                                                                      
+																		
+																	
+																		
+                                                                        <tr>
+                                                                            
+                                                                            <td align="center" valign="top" height="80px;" style="width: 50%;">
+                                                                                <img class="imgDept" src="images/mdnhm4.png?id=0" width="90" height="80" />
+                                                                            </td>
+                                                                        </tr>
+                                                                       
+                                                                        <tr>
+                                                                            <td align="center">
+                                                                                 <div style="cursor:none" class="imgDeptDiv">
+                                                                               एम.डी (एन.एच.एम)
+                                                                                </div>
+                                                                            </td>
+                                                                            <td align="center">
+                                                                                  
+                                                                            </td>
+                                                                        </tr>
+                                                                      
+                                                                    </table>
+                                                                </div>
+                                                                <p style="padding-top: 15px; font-size: 16px;">
+                                                                    <a style="color: #0662a9;" href="All_Contact.aspx">» अधिकारियों की सूची (राज्य स्तरीय
+                                                                        )</a>
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- /#blog-homepage-->
+                                    </div>
+                                </div>
+                                <!--  -->
+                                <div id="divSoftwareList" class="box box-bg p-0">
+                                    <div class=" ">
+                                        <div class="row">
+                                            <div class="col-md-3 bor_r pb-5 pt-5">
+                                                <div class="ml-3">
+                                                    <div class="head_w">
+                                                        <h6>
+                                                            State Softwares</h6>
+                                                    </div>
+                                                    <div class="list-data">
+                                                        <ul>
+                                                            
+                                                            <li><a href="http://RKSK.nhmmp.gov.in" target="_blank">RKSK Portal</a></li>
+                                                            <li><a href="http://asha.mp.gov.in/" target="_blank">ASHA</a></li>
+                                                            <li><a href="http://mdr.nhmmp.gov.in" target="_blank">MDR</a></li>
+                                                            <li><a href="http://cdr.nhmmp.gov.in/" target="_blank">CDR</a></li>
+                                                            <li><a href="http://mwmis.nhmmp.gov.in/" target="_blank">MWMIS</a></li>
+                                                            <li><a href="http://Dastak.nhmmp.gov.in">Dastak Abhiyan</a></li>
+                                                            <li><a href="http://infra.nhmmp.gov.in/" target="_blank">RHS Infra Reports</a></li>
+                                                            <li><a href="http://hrmis.nhmmp.gov.in" target="_blank">HR Portal</a></li>
+ 
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3 bor_r pb-5 pt-5">
+                                                <div class="ml-3">
+                                                    <div class="head_w">
+                                                        <h6>
+                                                            State Softwares New</h6>
+                                                    </div>
+                                                    <div class="list-data">
+                                                        <ul>
+                                                            <li><a href="http://103.106.149.244/cugsim/login" target="_blank">CUG Sim Portal
+                                                                </a></li>
+                                                            <li><a href="http://mphealthresponse.nhmmp.gov.in/covid/" target="_blank">कोरोना पोर्टल
+                                                                (COVID-19)</a></li>
+                                                            <li><a href="http://www.sdmis-dhsmp.gov.in/Index/Index.aspx" target="_blank">State Drug
+                                                                MIS- SDMIS</a></li>
+                                                            <li><a href="http://nrcmis.mp.gov.in/" target="_blank">NRC MIS</a></li>
+                                                            <li><a href="http://mpaushadhi.mp.gov.in" target="_blank">Nishulk Aushidhi Vitaran Yojana</a></li>
+                                                            <li><a href="http://164.100.196.73/NHM_SSK/Login" target="_blank">SSK</a></li>
+                                                            <li><a href="http://mpsdc.gov.in/mpdialysis" target="_blank">Dialysis Seva
+                                                                </a></li>
+                                                            <li><a href="http://irts.nhmmp.gov.in" target="_blank">IRTS
+                                                                
+                                                            </a></li>
+                                                            <li><a href="http://anmol.nhmmp.gov.in" target="_blank">Anmol 2.0</a></li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3 bor_r pb-5 pt-5">
+                                                <div class="ml-3">
+                                                    <div class="head_w">
+                                                        <h6>
+                                                            Central Softwares</h6>
+                                                    </div>
+                                                    <div class="list-data">
+                                                        <ul>
+                                                            
+                                                            <li><a href="https://nrhm-mis.nic.in/" target="_blank">HMIS</a></li>
+                                                            <li><a href="http://sncuindiaonline.org/" target="_blank">SNCU</a></li>
+                                                            <li><a href="http://www.idsp.nic.in/" target="_blank">IDSP</a></li>
+                                                            <li><a href="http://www.nikshay.in" target="_blank">TB-Nikshay</a></li>
+                                                            <li><a href="http://www.rsby.gov.in/" target="_blank">Rashtriya Bima Yojna [RSBY]</a></li>
+                                                            <li><a href="http://nlep.nic.in/about.html" target="_blank">NLEP</span></a></li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="col-md-3 bor_r pb-5 pt-5">
+                                                <div class="ml-3">
+                                                    <div class="head_w">
+                                                        <h6>
+                                                            Quick Links</h6>
+                                                    </div>
+                                                    <div class="list-data">
+                                                        <ul>
+                                                            <li><a href="grlogin.aspx"><i class="fa fa-pencil-square"></i>Grievance Redressal </a>
+                                                            </li>
+                                                            <li><a href="Privacy_Policy.aspx"><i class="fa fa-pencil-square"></i>Privacy Policy </a>
+                                                            </li>
+                                                            <li><a href="NHM_RTI.aspx"><i class="fa fa-phone-square"></i>Right To Information </a></li>
+                                                            <li><a href=""><i class="fa fa-share-alt-square"></i>Share this page </a>
+                                                                <ul>
+                                                                    <li><a href="https://www.facebook.com/itcell.nhm/"><i class="fa fa-facebook-square">
+                                                                    </i>Facebook</a></li>
+                                                                    <li><a href=""><i class="fa fa-google-plus-square"></i>Google+</a></li>
+                                                                    <li><a href="https://twitter.com/nhm_mp"><i class="fa fa-twitter-square"></i>Twitter</a></li>
+                                                                </ul>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- new Section -->
+                                <div class="box box-bg p-0" style="background: #fff !important;">
+                                    <div class=" mt-5 mb-5 ">
+                                        <div class="row pt-5">
+                                            <div class="q_links">
+                                                <ul>
+                                                    <li><a href="NHM_StateCir_Order.aspx" target="_blank">
+                                                        <img src="img/q1.png">
+                                                        <div class="tex_qlink">
+                                                            <h5>
+                                                                State Circular-Orders</h5>
+                                                            <p>
+                                                                NHM All State Circular-Orders
+                                                            </p>
+                                                        </div>
+                                                    </a></li>
+                                                    <li><a href="goodpracticessummitmp.aspx" target="_blank">
+                                                        <img src="img/q2.png">
+                                                        <div class="tex_qlink">
+                                                            <h5>
+                                                                Event</h5>
+                                                            <p>
+                                                                National Summit
+                                                            </p>
+                                                        </div>
+                                                    </a></li>
+                                                    <li><a href="TransferOrder.aspx" target="_blank">
+                                                        <img src="img/q3.png">
+                                                        <div class="tex_qlink">
+                                                            <h5>
+                                                                Transfer Order</h5>
+                                                            <p>
+                                                                Transfer Order details
+                                                            </p>
+                                                        </div>
+                                                    </a></li>
+                                                    <li><a href="AllTenderAndRFP.aspx" target="_blank">
+                                                        <img src="img/q3.png">
+                                                        <div class="tex_qlink">
+                                                            <h5>
+                                                                Tender</h5>
+                                                            <p>
+                                                                Tender and RFP
+                                                            </p>
+                                                        </div>
+                                                    </a></li>
+                                                    <li><a href="All_Contact.aspx" target="_blank">
+                                                        <img src="img/q1.png">
+                                                        <div class="tex_qlink">
+                                                            <h5>
+                                                                Contact Us</h5>
+                                                            <p>
+                                                                All Employee Contact
+                                                            </p>
+                                                        </div>
+                                                    </a></li>
+                                                    <li><a href="Media_Video.aspx" target="_blank">
+                                                        <img src="img/q1.png">
+                                                        <div class="tex_qlink">
+                                                            <h5>
+                                                                Videos</h5>
+                                                            <p>
+                                                                National Health Mission All Videos
+                                                            </p>
+                                                        </div>
+                                                    </a></li>
+                                                    <li><a href="ALLTrainingMaterial.aspx" target="_blank">
+                                                        <img src="img/q1.png">
+                                                        <div class="tex_qlink">
+                                                            <h5>
+                                                                Training</h5>
+                                                            <p>
+                                                                Training Material
+                                                            </p>
+                                                        </div>
+                                                    </a></li>
+                                                    <li><a href="Vacancy.aspx" target="_blank">
+                                                        <img src="img/q1.png">
+                                                        <div class="tex_qlink">
+                                                            <h5>
+                                                                Vacancy</h5>
+                                                            <p>
+                                                                NHM Vacancy
+                                                            </p>
+                                                        </div>
+                                                    </a></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- /.container-->
+                                <!-- *** BLOG HOMEPAGE END ***-->
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div class=" top_footer">
+            <div class="">
+                
+            </div>
+        </div>
+        <!--
+    *** FOOTER ***
+    _________________________________________________________
+    -->
+        <div id="footer">
+            <div class="">
+                <div class="row">
+                    <!-- /.col-lg-3-->
+                    <div class="col-lg-4 col-md-6">
+                        <h4 class="mb-3" style="width: 98%;">
+                            Important Links</h4>
+                        <div class="">
+                            <ul>
+ <li><a href="WebContent/HR-2026/HR Manual 2026.pdf"
+                                    role="link" target="_blank">संविदा मानव संसाधन मैनुअल 2025(यथा संशोधित 2026)<img src="img/new_blink.gif" height="13px" /> </a></li>
+
+
+                                <li><a href="WebContent/HR-2025/Contractual HR Manual 2025.pdf"
+                                    role="link" target="_blank">नवीन मानव संसाधन मेनुअल-2025   <img src="img/new_blink.gif" height="13px" /> </a></li>
+
+
+                                <li><a href="WebContent/HR-2025/HR Manual revised.pdf"
+                                    role="link" target="_blank">नवीन मानव संसाधन मेनुअल-2025 एंव संशोधित कंडिका पत्र <img src="img/new_blink.gif" height="13px" /> </a></li>
+
+                                
+                                 <li><a href="WebContent/IT/email-id-Form_0.pdf" role="link" target="_blank">Email Creation
+                                    Request Form
+                                    
+                                </a></li>
+                                <li><a href="WebContent/IT/Final E-office EMD and PIMS Form 21-07-2025_re.pdf" role="link" target="_blank">eOffice Account Creation form
+                                    
+                                </a></li>
+                                <li><a href="https://eforms.nic.in/" role="link" target="_blank">Online Email Creation
+                                    Request Link
+                                    
+                                </a></li>
+                                <li><a href="http://nhmmp.gov.in/NHM_Old/nhm.htm" role="link" target="_blank">NHM Old
+                                Website </a></li>
+                                <li><a href="http://health.mp.gov.in/en" role="link" target="_blank">DHS MP
+                                </a></li>
+                                <li><a href="https://mpphscl.mp.gov.in/" role="link" target="_blank">MPPHSCL
+                                </a></li>
+                                <li><a href="https://ayushmanbharat.mp.gov.in/" role="link" target="_blank">Ayushman Bharat MP
+                                </a></li>
+                                <li><a href="http://nhm.gov.in/" role="link" target="_blank"> NHM GOI </a>
+                                </li>
+                                <li><a href="https://mohfw.gov.in/" role="link" target="_blank">MOHFW</a>
+                                </li>
+                                
+                                
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- /.col-lg-3-->
+                    <div class="col-lg-4 col-md-6">
+                        <h4 class="mb-3" style="width: 98%;">
+                            Downloads</h4>
+                        <div class="">
+                            <ul>
+                                <li><a href="WebContent/IRTS/MoU & Work Order Hearse Van (Shav Vahan).zip"
+                                    role="link" target="_blank">MoU & Work Order of Hearse Van (Shav Vahan) IRTS
+                                    <img src="img/new_blink.gif" height="13px" />
+                                </a></li>
+                                <li><a href="WebContent/Child2025/Directives & Guidelines of Child Health.rar"
+                                    role="link" target="_blank">Child Health Guidelines
+                                    <img src="img/new_blink.gif" height="13px" />
+                                </a></li>
+                                <li><a href="WebContent/Child2025/Child Health Nutrition - Recent Guideline.rar"
+                                    role="link" target="_blank">Child Health Nutrition Guidelines
+                                    <img src="img/new_blink.gif" height="13px" />
+                                </a></li>
+                                 <li><a href="WebContent/NUHM_guidelines/NUHM Guideline for FY 2024-25.rar"
+                                    role="link" target="_blank">शहरी स्‍वास्‍थ्‍य कार्यक्रम के दिशा निर्देश वित्‍तीय वर्ष 2024-25
+                                    
+                                </a></li>
+                                <li><a href="LODC.xlsx">List of operational Dialysis Centres</a></li>
+                                <li><a href="AllGuideline_Hindi.aspx">All Guideline</a></li>
+                                <li><a href="MandatoryDisclosure.aspx">NHM Mandatory Disclosure</a></li>
+                                <li><a href="ImportantDocument.aspx" target="_blank">Imp Downloads</a></li>
+                                <li><a href="BestPractices.aspx" target="_blank">Best Practices</a></li>
+                                
+
+
+				<li><a href="WebContent/ROP/District RoP 2026-27_Letter 1238404_2026_dt-21July2026.zip"  
+                                    role="link" target="_blank">District ROP 2026-27</a></li>
+
+                                <li><a href="WebContent/ROP/District_DDOs Budget allocation FY 2025-26.xlsx"  
+                                    role="link" target="_blank">District ROP 2025-26</a></li>
+                                <li><a href="WebContent/ROP/Districts_RoP_2024-25.zip"
+                                    role="link" target="_blank">District ROP 2024-25</a></li>
+                                <li><a href="WebContent/ROP/District_ROP_2023-24.rar"
+                                    role="link" target="_blank">District ROP 2023-24</a></li>
+                                <li><a href="MPTast.aspx">MP TAST</a></li>
+                                <li><a href="DastakDownload.aspx">Dastak Abhiyan
+                                   </a></li>
+                                <li><a href="MMSSPSY.aspx">MMSSPSY
+                                    </a></li>
+                                <li><a href="Anmol.aspx">Anmol 2.0
+                                    </a></li>
+                            </ul>
+                        </div>
+                        <hr class="d-block d-md-none">
+                    </div>
+                    <!-- /.col-lg-3-->
+                    <div class="col-lg-4 col-md-6">
+                        
+                        <div class="">
+                            <table>
+                                <tr>
+                                    <td>
+                                        <script type="text/javascript">
+                                            (function (d, s, id) {
+                                                var js, fjs = d.getElementsByTagName(s)[0];
+                                                if (d.getElementById(id)) return;
+                                                js = d.createElement(s); js.id = id;
+                                                js.src = "//connect.facebook.net/en_US/sdk.js#xfbml=1&version=v2.0";
+                                                fjs.parentNode.insertBefore(js, fjs);
+                                            }(document, 'script', 'facebook-jssdk'));
+                                        </script>
+                                        <div class="fb-like-box" data-href="https://www.facebook.com/National-Health-Mission-MadhyaPradesh-163092930933888/"
+                                            data-width="300px" data-colorscheme="light" data-show-faces="true" data-header="true"
+                                            data-stream="false" data-show-border="true">
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <hr class="d-block d-md-none">
+                    </div>
+                    <!-- /.col-lg-3-->
+                    
+                    <!-- /.col-lg-3-->
+                </div>
+                <!-- /.row-->
+            </div>
+            <!-- /.container-->
+            <div class=" foot_c">
+                <p>
+                    This is the National Health Mission Portal of (M.P.), developed with an objective
+                    to enable a single window access to information and services. Site Developed by:
+                    National Health Mission (M.P.) IT Cell (E-Mail:itcell.nhm@mp.gov.in)
+                </p>
+            </div>
+        </div>
+        <!-- /#footer-->
+        <!-- *** FOOTER END ***-->
+        <!--
+    *** COPYRIGHT ***
+    _________________________________________________________
+    -->
+        <!-- *** COPYRIGHT END ***-->
+        <!-- JavaScript files-->
+    </div>
+    </form>
+    <script type="text/javascript">
+
+        $("#slideshow > div:gt(0)").hide();
+
+        setInterval(function () {
+            $('#slideshow > div:first')
+                .fadeOut(1000)
+                .next()
+                .fadeIn(1000)
+                .end()
+                .appendTo('#slideshow');
+        }, 7000);
+
+        $('#collapseOne').css('display', 'block');
+        $('#collapseTwo').css('display', 'none');
+
+        //$('#collapseOnea1').before().css('transform', 'rotate(135deg)');
+
+
+
+        $('head').append('<style>#collapseOnea1:before { transform: rotate(135deg) !important;}</style>');
+        $('head').append('<style>#collapseOnea2:before { transform: rotate(0) !important;}</style>');
+
+        function accordian(divId) {
+
+            if (divId == 1) {
+
+                if ($('#collapseOne').is(':visible')) {
+                    $('#collapseTwo').css('display', 'block');
+                    $('#collapseOne').css('display', 'none');
+
+                    $('head').append('<style>#collapseOnea2:before { transform: rotate(135deg) !important;}</style>');
+                    $('head').append('<style>#collapseOnea1:before { transform: rotate(0) !important;}</style>');
+
+                }
+                else {
+                    $('#collapseOne').css('display', 'block');
+                    $('#collapseTwo').css('display', 'none');
+
+                    $('head').append('<style>#collapseOnea1:before { transform: rotate(135deg) !important;}</style>');
+                    $('head').append('<style>#collapseOnea2:before { transform: rotate(0) !important;}</style>');
+
+                }
+            }
+            if (divId == 2) {
+
+                if ($('#collapseTwo').is(':visible')) {
+
+                    $('#collapseOne').css('display', 'block');
+                    $('#collapseTwo').css('display', 'none');
+
+                    $('head').append('<style>#collapseOnea1:before { transform: rotate(135deg) !important;}</style>');
+                    $('head').append('<style>#collapseOnea2:before { transform: rotate(0) !important;}</style>');
+
+
+                }
+                else {
+                    $('#collapseTwo').css('display', 'block');
+                    $('#collapseOne').css('display', 'none');
+
+                    $('head').append('<style>#collapseOnea2:before { transform: rotate(135deg) !important;}</style>');
+                    $('head').append('<style>#collapseOnea1:before { transform: rotate(0) !important;}</style>');
+
+                }
+            }
+        }
+
+    </script>
+</body>
+</html>

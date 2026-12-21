@@ -1,0 +1,56 @@
+{
+  "document_id": "doc_70ace29ad527ea62",
+  "title": "Financial Assistance: MedlinePlus",
+  "category": "insurance",
+  "organization": "U.S. National Library of Medicine (Public Domain)",
+  "source_url": "https://medlineplus.gov/healthinsurance.html",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "public_domain",
+  "publication_date": "",
+  "downloaded_at": "2026-12-20T23:27:05.480617+00:00",
+  "validated_at": "2026-12-21T05:26:47.039452+00:00",
+  "sha256": "70ace29ad527ea628d83b74b0740ca5dbf55758a09ee9aa56e70488123b47e5d",
+  "size_bytes": 59703,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 3251,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 93.4,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 15.0,
+    "source_authority": 18.4,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\medlineplus_gov_financialassistance_70ace29ad527.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [
+      "Department of Health and Human Services"
+    ],
+    "phones": [],
+    "emails": [],
+    "urls": [
+      "https://medlineplus.gov/financialassistance.html"
+    ],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "MEDICAL ENCYCLOPEDIA"
+    ]
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\insurance\\medlineplus_gov_financialassistance_70ace29ad527.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_70ace29ad527ea62.json"
+}

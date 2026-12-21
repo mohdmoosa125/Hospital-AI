@@ -1,0 +1,62 @@
+{
+  "document_id": "doc_f52cb55f9664cb65",
+  "title": "Hospitals | District Narmadapuram, Government of Madhyapradesh | India",
+  "category": "hospitals",
+  "organization": "District Administration Narmadapuram (NIC)",
+  "source_url": "https://narmadapuram.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Narmadapuram",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:23:44.455516+00:00",
+  "validated_at": "2026-12-21T05:26:47.322688+00:00",
+  "sha256": "f52cb55f9664cb6545812ad8e9b8952c2772757f7403ad11003872a631e7a6ed",
+  "size_bytes": 179807,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 636,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 84.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 5.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\narmadapuram_nic_in_hospitals_f52cb55f9664.html",
+  "entities": {
+    "hospital_names": [
+      "District Hospital"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [
+      "07574252464",
+      "07574254130"
+    ],
+    "emails": [],
+    "urls": [
+      "https://ehospital.gov.in",
+      "https://mpdah.gov.in"
+    ],
+    "pin_codes": [
+      "252464",
+      "461001",
+      "254130"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\narmadapuram_nic_in_hospitals_f52cb55f9664.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_f52cb55f9664cb65.json"
+}

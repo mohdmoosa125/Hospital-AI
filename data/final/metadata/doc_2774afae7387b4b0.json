@@ -1,0 +1,62 @@
+{
+  "document_id": "doc_2774afae7387b4b0",
+  "title": "Hospitals | District Dewas | India",
+  "category": "hospitals",
+  "organization": "Government of Madhya Pradesh / NIC",
+  "source_url": "https://bhopal.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Madhya Pradesh",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-20T23:26:27.010403+00:00",
+  "validated_at": "2026-12-21T05:26:46.750420+00:00",
+  "sha256": "2774afae7387b4b0268afa86c59dc3874a15aee6398ecd5a3d250e4228a116f9",
+  "size_bytes": 193969,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 898,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 86.5,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 7.5,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\dewas_nic_in_hospitals_2774afae7387.html",
+  "entities": {
+    "hospital_names": [
+      "Civil Hospital",
+      "District Hospital"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [
+      "455227",
+      "455332",
+      "455118",
+      "455459",
+      "455116",
+      "455223",
+      "455336",
+      "455001"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\dewas_nic_in_hospitals_2774afae7387.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_2774afae7387b4b0.json"
+}

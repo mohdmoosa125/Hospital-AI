@@ -1,0 +1,76 @@
+{
+  "document_id": "doc_56174760200508d7",
+  "title": "Electrocardiogram: MedlinePlus Medical Test",
+  "category": "diagnostics",
+  "organization": "U.S. National Library of Medicine (Public Domain)",
+  "source_url": "https://medlineplus.gov/lab-tests/",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "public_domain",
+  "publication_date": "",
+  "downloaded_at": "2026-12-20T23:25:37.538729+00:00",
+  "validated_at": "2026-12-21T05:26:47.022725+00:00",
+  "sha256": "56174760200508d709f45db4d3ff846e6a63844cc7bc3c6cf2bd4371a9a96bd7",
+  "size_bytes": 41533,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 13326,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 99.2,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 19.2,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\medlineplus_gov_electrocardiogram_561747602005.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [
+      "Department of Health and Human Services"
+    ],
+    "phones": [],
+    "emails": [],
+    "urls": [
+      "https://medlineplus.gov/lab-tests/electrocardiogram/",
+      "https://www.aafp.org/clinical-insights/cardiometabolic-health/hypertension",
+      "http://www.heart.org/en/health-topics/heart-attack/diagnosing-a-heart-attack/electrocardiogram-ecg-or-ekg",
+      "https://christianacare.org/us/en/care/heart-and-vascular-care/cardiovascular-imaging/ekg",
+      "https://my.clevelandclinic.org/health/diagnostics/24508-blood-tests",
+      "https://my.clevelandclinic.org/health/diagnostics/23272-cardiac-event-monitor",
+      "https://my.clevelandclinic.org/health/diagnostics/16953-electrocardiogram-ekg",
+      "https://www.hopkinsmedicine.org/health/treatment-tests-and-therapies/event-monitor",
+      "https://www.mayoclinic.org/tests-procedures/ekg/about/pac-20384983",
+      "https://www.mayoclinic.org/tests-procedures/holter-monitor/about/pac-20385039",
+      "https://www.mayoclinic.org/tests-procedures/implantable-loop-recorder/about/pac-20579708",
+      "https://www.merckmanuals.com/home/heart-and-blood-vessel-disorders/diagnosis-of-heart-and-blood-vessel-disorders/electrocardiography",
+      "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+      "https://kidshealth.org/en/parents/blood-tests.html",
+      "https://kidshealth.org/en/parents/ekg.html",
+      "https://www.secondscount.org/condition/heart-attack/diagnosis",
+      "http://www.chp.edu/our-services/heart/patient-procedures/ekg"
+    ],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [
+      "Electrocardiogram",
+      "ECG",
+      "Ultrasound"
+    ],
+    "procedures": [
+      "Angiography"
+    ],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\diagnostics\\medlineplus_gov_electrocardiogram_561747602005.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_56174760200508d7.json"
+}

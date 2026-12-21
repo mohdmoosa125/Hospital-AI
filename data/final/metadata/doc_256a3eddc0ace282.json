@@ -1,0 +1,60 @@
+{
+  "document_id": "doc_256a3eddc0ace282",
+  "title": "Hospitals | District Administration Sidhi, Government of Madhya Pradesh | India",
+  "category": "hospitals",
+  "organization": "District Administration Sidhi (NIC)",
+  "source_url": "https://sidhi.nic.in/en/public-utility-category/hospitals/",
+  "state": "Madhya Pradesh",
+  "city": "Sidhi",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:26:08.628467+00:00",
+  "validated_at": "2026-12-21T05:26:47.428437+00:00",
+  "sha256": "256a3eddc0ace28201df766f3d5dccd21f85f795d830ce214f6c52f992626288",
+  "size_bytes": 149728,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 400,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 89.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 10.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\sidhi_nic_in_hospitals_256a3eddc0ac.html",
+  "entities": {
+    "hospital_names": [
+      "District Hospital",
+      "Govt Hospital"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [
+      "07822252233"
+    ],
+    "emails": [],
+    "urls": [
+      "http://dashboard.ehospital.gov.in/ehospitaldashboard/hospitalwisedashboard.jsp"
+    ],
+    "pin_codes": [
+      "252233",
+      "486661"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\sidhi_nic_in_hospitals_256a3eddc0ac.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_256a3eddc0ace282.json"
+}
