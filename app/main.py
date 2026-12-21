@@ -16,6 +16,12 @@ from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+try:
+    from dotenv import load_dotenv
+    load_dotenv(Path(__file__).resolve().parent.parent / ".env", override=False)
+except ImportError:
+    pass
+
 from app.bill_analyzer import (
     SYNTHETIC_BILL_SAMPLES,
     analyze_bill_text,
@@ -32,19 +38,41 @@ from app.db import CatalogRepository, resolve_db_path, seed_database
 from app.estimator import BHOPAL_LOCATION, compute_estimate
 from app.optimizer import optimize_budget
 from app.ranker import compare_hospitals
+from app.rag.indexer import index_final_documents, index_structured_catalog
+from app.rag.retriever import HybridRetriever
+from app.rag.vector_store import ChromaVectorStore
 from app.retrieval import GuideRetriever
 from app.schemes_engine import match_schemes
+from app.services.llm.openrouter_client import gateway as llm_gateway
 
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
 
 repo = CatalogRepository(resolve_db_path())
 retriever: GuideRetriever | None = None
+vector_store: ChromaVectorStore | None = None
+rag_retriever: HybridRetriever | None = None
 boot_counts: dict[str, int] = {}
 security = HTTPBasic(auto_error=False)
 
 
+def ensure_rag_ready() -> None:
+    """Lazily initialize persistent ChromaDB store & hybrid retriever (gracefully degrades if locked)."""
+    global vector_store, rag_retriever
+    if vector_store is None:
+        try:
+            vector_store = ChromaVectorStore()
+            if vector_store.stats()["total_chunks"] == 0:
+                index_final_documents(vector_store)
+                index_structured_catalog(vector_store, repo)
+            rag_retriever = HybridRetriever(vector_store)
+            rag_retriever.refresh_bm25()
+        except Exception:
+            vector_store = None
+            rag_retriever = None
+
+
 def ensure_ready() -> None:
-    """Initialize SQLite catalogue and hybrid retriever lazily if cold (serverless/ephemeral safe)."""
+    """Initialize SQLite catalogue, hybrid NLP retriever, and ChromaDB RAG lazily if cold."""
     global retriever, boot_counts
     if not repo.db_path.is_file() or not boot_counts:
         boot_counts = seed_database(db_path=repo.db_path)
@@ -52,6 +80,8 @@ def ensure_ready() -> None:
             repo.db_path = Path(boot_counts["db_path"])
     if retriever is None:
         retriever = GuideRetriever()
+    if os.getenv("DISABLE_RAG_AUTOLOAD", "").lower() not in ("1", "true"):
+        ensure_rag_ready()
 
 
 # Lightweight in-memory rate limit (no request bodies or queries logged)
@@ -358,7 +388,53 @@ def guide(req: GuideRequest) -> dict[str, Any]:
         cards=repo.get_cards(),
     )
 
-    return navigate(req, result, repo)
+    return navigate(req, result, repo, rag_retriever=rag_retriever)
+
+
+class RagSearchRequest(BaseModel):
+    query: str = Field(..., min_length=1, max_length=300)
+    locale: Literal["en", "hi"] = "en"
+    district: str | None = Field(default=None, max_length=64)
+    collections: list[str] | None = None
+    top_k: int = Field(default=5, ge=1, le=20)
+
+
+@app.get("/api/rag/health")
+def rag_health() -> dict[str, Any]:
+    ensure_ready()
+    return {
+        "rag_ready": bool(rag_retriever is not None and vector_store is not None),
+        "vector_store": vector_store.stats() if vector_store is not None else None,
+        "openrouter": {
+            "configured": llm_gateway.is_configured(),
+            "usage": llm_gateway.usage_stats,
+        },
+    }
+
+
+@app.post("/api/rag/search")
+def rag_search(req: RagSearchRequest) -> dict[str, Any]:
+    ensure_ready()
+    if rag_retriever is None:
+        raise HTTPException(status_code=503, detail="RAG vector store is not initialized.")
+    return rag_retriever.retrieve(
+        req.query,
+        locale=req.locale,
+        district=req.district,
+        collections=req.collections,
+        top_k=req.top_k,
+    )
+
+
+@app.post("/api/rag/index")
+def rag_reindex(_user: str = Depends(require_admin)) -> dict[str, Any]:
+    ensure_ready()
+    if vector_store is None or rag_retriever is None:
+        raise HTTPException(status_code=503, detail="RAG vector store is unavailable.")
+    docs_res = index_final_documents(vector_store)
+    cat_res = index_structured_catalog(vector_store, repo)
+    bm25_docs = rag_retriever.refresh_bm25()
+    return {"final_documents": docs_res, "catalog": cat_res, "bm25_indexed_chunks": bm25_docs}
 
 
 @app.get("/api/schemes")

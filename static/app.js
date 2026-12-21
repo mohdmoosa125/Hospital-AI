@@ -1711,6 +1711,24 @@ function renderGuideResult(res) {
     .map((a) => `<button type="button" class="btn-outline btn-sm" data-asst-alt="${esc(a.query || stripInternalIds(a.label))}">${esc(stripInternalIds(a.label))}</button>`)
     .join("");
 
+  const citHtml = (res.citations || [])
+    .slice(0, 3)
+    .map((c, idx) => {
+      const pageTxt = c.page_number ? ` · p.${esc(c.page_number)}` : "";
+      const secTxt = c.section ? ` · ${esc(c.section)}` : "";
+      const snip = esc(String(c.snippet || "").slice(0, 180));
+      return `
+        <div class="panel">
+          <span class="tag tag-info">[${idx + 1}] ${esc(c.collection || "source")}${pageTxt}</span>
+          <h4 class="mt-2">${esc(c.title || t("source"))}</h4>
+          ${c.organization ? `<p class="note-sm mb-0"><strong>${esc(c.organization)}</strong>${secTxt}</p>` : ""}
+          ${snip ? `<p class="note-sm mt-1 mb-0">${snip}…</p>` : ""}
+          ${c.source_url ? `<div class="mt-2"><a href="${safeUrl(c.source_url)}" target="_blank" rel="noopener noreferrer">${esc(t("source"))} ↗</a></div>` : ""}
+        </div>
+      `;
+    })
+    .join("");
+
   const tabNameKey = { estimator: "nav_estimator", compare: "nav_compare", hospitals: "nav_hospitals", schemes: "nav_schemes", plan: "nav_plan" }[res.target_tab];
   const jumpBtn = res.action === "navigate" && res.target_tab && tabNameKey
     ? `<button type="button" class="btn-primary btn-sm" id="asst-jump-btn" data-tab="${esc(res.target_tab)}" data-dist="${esc(res.resolved_district || "")}" data-svc="${esc(res.resolved_service || "")}" data-spec="${esc(res.resolved_specialty || "")}">${esc(t("asst_open_tab", { tab: t(tabNameKey) }))}</button>`
@@ -1726,6 +1744,8 @@ function renderGuideResult(res) {
       </div>
       ${corrHtml}
       ${evHtml ? `<div class="grid-3 mt-3">${evHtml}</div>` : ""}
+      ${!evHtml && citHtml ? `<div class="grid-3 mt-3">${citHtml}</div>` : ""}
+      ${evHtml && citHtml ? `<details class="disclosure mt-3"><summary>${esc(t("source"))} (${(res.citations || []).slice(0, 3).length})</summary><div class="disclosure-body grid-3">${citHtml}</div></details>` : ""}
       ${altHtml ? `<div class="wrap-row mt-2">${altHtml}</div>` : ""}
       ${(res.source_urls || []).length || jumpBtn ? `<div class="card-sep row"><div class="note-sm">${(res.source_urls || []).map((u, i) => `<a href="${safeUrl(u)}" target="_blank" rel="noopener noreferrer">${esc(t("source"))} ${i + 1} ↗</a>`).join(" · ")}</div>${jumpBtn}</div>` : ""}
     </div>

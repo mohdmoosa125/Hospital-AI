@@ -1,0 +1,31 @@
+categories:
+  hospitals:
+    collection: hospital_profiles
+    final_subdir: hospitals
+    description: "Official hospital profiles, departments, specialties, facilities, OPD/IPD brochures, published tariffs"
+    priority: 1
+  government:
+    collection: government_healthcare
+    final_subdir: government
+    description: "MoHFW, NHA, NHM, MP Health, PM-JAY, public health reports, government hospital lists & rate schedules"
+    priority: 1
+  medical_guidelines:
+    collection: medical_guidelines
+    final_subdir: medical_guidelines
+    description: "Open-access clinical guidelines, ICMR/WHO/MoHFW STWs, patient education brochures, preventive care"
+    priority: 2
+  diagnostics:
+    collection: diagnostic_services
+    final_subdir: diagnostics
+    description: "Diagnostic centre service lists, pathology test catalogs, radiology & imaging references"
+    priority: 2
+  insurance:
+    collection: insurance_documents
+    final_subdir: insurance
+    description: "Published government/public health insurance policy documents, package benefit lists, IRDAI public guides"
+    priority: 2
+  pricing:
+    collection: hospital_pricing
+    final_subdir: hospitals
+    description: "Published hospital tariff sheets, room categories, procedure packages, diagnostic rate lists"
+    priority: 1

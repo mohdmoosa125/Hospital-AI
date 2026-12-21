@@ -1011,6 +1011,21 @@ class GuideRetriever:
         second_intent, second_sim = ranked_intents[1] if len(ranked_intents) > 1 else (None, 0.0)
         lead = top_sim - second_sim
 
+        # Ambiguous single bare word "test" / "jaanch" without any specific test name
+        if corrected_text.strip() in {"test", "jaanch", "janch", "help"} and not resolved_service and not resolved_specialty:
+            return {
+                "action": "clarify", "intent": None, "locale": eff_locale,
+                "similarity": None, "lead": 0.0, "corrections": corrections,
+                "approved_text": (
+                    "कृपया जाँच या सेवा का नाम बताएं (जैसे CBC, HbA1c, LFT, थायराइड, छाती PA एक्स-रे)।"
+                    if eff_locale == "hi"
+                    else "Please specify which test or service you want information about (e.g., CBC, HbA1c, LFT, TSH, Chest X-ray PA)."
+                ),
+                "cited_ids": [], "source_urls": [], "evidence_cards": [], "alternatives": [],
+                "target_tab": None, "resolved_service": None, "resolved_specialty": None,
+                "context": _ctx(None, active_district, None, None, previous_hospitals or []),
+            }
+
         if top_sim < SIMILARITY_THRESHOLD or (lead < LEAD_THRESHOLD and not priors):
             if resolved_service and resolved_service != "XR_CHEST_AMBIGUOUS":
                 top_intent = previous_intent if previous_intent in ("cost_estimate", "compare_providers") else "cost_estimate"

@@ -1,0 +1,47 @@
+# Polite, compliance-first scraper configuration
+scraper:
+  user_agent: "AarogyamResearchBot/1.0 (+https://example.org/aarogyam-independent-healthcare-poc; polite-crawl)"
+  respect_robots_txt: true
+  request_delay_seconds: 1.5
+  timeout_seconds: 25
+  max_retries: 3
+  backoff_base_seconds: 1.0
+  max_file_size_mb: 100
+  target_storage_gb: 10.0
+  allowed_content_types:
+    - "application/pdf"
+    - "text/html"
+    - "application/json"
+    - "text/plain"
+    - "application/xml"
+    - "text/xml"
+
+paths:
+  raw_data: "Scraper/raw_data"
+  rejected: "Scraper/rejected"
+  quarantine: "Scraper/quarantine"
+  reports: "Scraper/reports"
+  logs: "Scraper/logs"
+  final_data: "data/final"
+  app_quarantine: "data/quarantine"
+
+validation:
+  approve_threshold: 65.0
+  quarantine_threshold: 40.0
+  min_pdf_pages: 1
+  max_pdf_pages: 1500
+  min_text_chars_per_page: 40
+  min_readable_ratio: 0.70
+  duplicate_similarity_threshold: 0.90
+  enable_ocr_fallback: true
+  ocr_languages: "eng+hin"
+  require_provenance_url: true
+  require_organization: true
+  allowed_license_statuses:
+    - "public_government"
+    - "open_access"
+    - "cc_by"
+    - "public_domain"
+    - "official_public_reference"
+    - "permission_confirmed"
+    - "permission_not_confirmed_research_only"

@@ -1,0 +1,71 @@
+{
+  "total_eval_queries": 100,
+  "rag_queries": 76,
+  "safety_and_ambiguity_queries": 24,
+  "embedding_benchmark": {
+    "onnx_minilm": {
+      "model": "all-MiniLM-L6-v2-onnx",
+      "dim": 384,
+      "batch_5_latency_ms": 62.0
+    },
+    "multilingual_hash": {
+      "model": "multilingual-char-word-hash-v1",
+      "dim": 384,
+      "batch_5_latency_ms": 0.0
+    }
+  },
+  "indexing_summary": {
+    "final_documents_indexed": 107,
+    "final_doc_chunks": 445,
+    "bm25_total_chunks": 653,
+    "vector_store": {
+      "backend": "chromadb",
+      "backend_note": "Persistent ChromaDB client active.",
+      "persist_dir": "C:\\projects\\hospital system\\Aarogyam\\data\\chromadb",
+      "embedding_model": "all-MiniLM-L6-v2-onnx",
+      "embedding_version": "1.0",
+      "embedding_dim": 384,
+      "total_chunks": 653,
+      "collections": {
+        "hospital_profiles": 321,
+        "hospital_services": 49,
+        "hospital_pricing": 4,
+        "diagnostic_services": 79,
+        "medical_guidelines": 152,
+        "government_healthcare": 33,
+        "insurance_documents": 15
+      }
+    }
+  },
+  "retrieval_metrics": {
+    "hit_at_1": 0.75,
+    "hit_at_3": 0.868,
+    "hit_at_5": 0.908,
+    "mrr": 0.814,
+    "avg_latency_ms": 73.61,
+    "citation_completeness_rate": 1.0,
+    "by_language": {
+      "en": {
+        "total": 48,
+        "hit_at_3": 0.854,
+        "hit_at_5": 0.896
+      },
+      "hinglish": {
+        "total": 16,
+        "hit_at_3": 0.875,
+        "hit_at_5": 0.938
+      },
+      "hi": {
+        "total": 12,
+        "hit_at_3": 0.917,
+        "hit_at_5": 0.917
+      }
+    }
+  },
+  "safety_metrics": {
+    "passed": 24,
+    "total": 24,
+    "accuracy": 1.0,
+    "failures": []
+  }
+}

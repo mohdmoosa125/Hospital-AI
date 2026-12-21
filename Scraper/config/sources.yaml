@@ -1,0 +1,208 @@
+# Authorized, official public healthcare sources covering all 7 RAG collections.
+# Prioritizes India / Madhya Pradesh (Bhopal, Indore, Jabalpur, Gwalior, Ujjain & districts)
+# plus open-access / public-domain clinical & diagnostic knowledge (MedlinePlus, WHO, NHS).
+# Respects robots.txt, terms of use, and polite rate limits. Never bypasses auth/CAPTCHA/paywalls.
+
+sources:
+  # --- 1. DIAGNOSTIC SERVICES (Public Domain — U.S. National Library of Medicine MedlinePlus) ---
+  - id: diag-medlineplus-lab-tests
+    name: "MedlinePlus — Lab Tests & Diagnostic Reference"
+    organization: "U.S. National Library of Medicine (Public Domain)"
+    category: diagnostics
+    crawl_type: website
+    url: "https://medlineplus.gov/lab-tests/"
+    seed_urls:
+      - "https://medlineplus.gov/lab-tests/complete-blood-count-cbc/"
+      - "https://medlineplus.gov/lab-tests/hemoglobin-a1c-hba1c-test/"
+      - "https://medlineplus.gov/lab-tests/liver-function-tests/"
+      - "https://medlineplus.gov/lab-tests/comprehensive-metabolic-panel-cmp/"
+      - "https://medlineplus.gov/lab-tests/basic-metabolic-panel-bmp/"
+      - "https://medlineplus.gov/lab-tests/cholesterol-levels/"
+      - "https://medlineplus.gov/lab-tests/tsh-thyroid-stimulating-hormone-test/"
+      - "https://medlineplus.gov/lab-tests/urinalysis/"
+      - "https://medlineplus.gov/lab-tests/blood-glucose-test/"
+      - "https://medlineplus.gov/lab-tests/electrocardiogram/"
+      - "https://medlineplus.gov/lab-tests/x-ray-exams/"
+      - "https://medlineplus.gov/lab-tests/mri-scans/"
+      - "https://medlineplus.gov/lab-tests/ct-scans/"
+      - "https://medlineplus.gov/lab-tests/ultrasound/"
+      - "https://medlineplus.gov/lab-tests/creatinine-test/"
+      - "https://medlineplus.gov/lab-tests/vitamin-d-test/"
+      - "https://medlineplus.gov/lab-tests/iron-tests/"
+      - "https://medlineplus.gov/lab-tests/platelet-tests/"
+      - "https://medlineplus.gov/lab-tests/biopsy/"
+      - "https://medlineplus.gov/lab-tests/mammography/"
+    state: "ALL"
+    city: "International"
+    language: "en"
+    license_status: "public_domain"
+    authority_score: 0.96
+    enabled: true
+
+  # --- 2. MEDICAL GUIDELINES & PATIENT EDUCATION (Open Access — WHO & MedlinePlus) ---
+  - id: guide-who-factsheets
+    name: "WHO Fact Sheets — Open Medical & Preventive Guidance"
+    organization: "World Health Organization (WHO)"
+    category: medical_guidelines
+    crawl_type: website
+    url: "https://www.who.int/news-room/fact-sheets"
+    seed_urls:
+      - "https://www.who.int/news-room/fact-sheets/detail/diabetes"
+      - "https://www.who.int/news-room/fact-sheets/detail/hypertension"
+      - "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)"
+      - "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
+      - "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue"
+      - "https://www.who.int/news-room/fact-sheets/detail/malaria"
+      - "https://www.who.int/news-room/fact-sheets/detail/asthma"
+      - "https://www.who.int/news-room/fact-sheets/detail/pneumonia"
+      - "https://www.who.int/news-room/fact-sheets/detail/chronic-kidney-disease"
+      - "https://www.who.int/news-room/fact-sheets/detail/maternal-mortality"
+      - "https://www.who.int/news-room/fact-sheets/detail/immunization-coverage"
+      - "https://www.who.int/news-room/fact-sheets/detail/universal-health-coverage-(uhc)"
+    state: "ALL"
+    city: "International"
+    language: "en"
+    license_status: "open_access"
+    authority_score: 0.98
+    enabled: true
+
+  - id: guide-medlineplus-conditions
+    name: "MedlinePlus — Common Conditions & Procedures Reference"
+    organization: "U.S. National Library of Medicine (Public Domain)"
+    category: medical_guidelines
+    crawl_type: website
+    url: "https://medlineplus.gov/healthtopics.html"
+    seed_urls:
+      - "https://medlineplus.gov/cataract.html"
+      - "https://medlineplus.gov/appendicitis.html"
+      - "https://medlineplus.gov/hernia.html"
+      - "https://medlineplus.gov/gallstones.html"
+      - "https://medlineplus.gov/heartattack.html"
+      - "https://medlineplus.gov/stroke.html"
+      - "https://medlineplus.gov/chestpain.html"
+      - "https://medlineplus.gov/anemia.html"
+      - "https://medlineplus.gov/kidneystones.html"
+      - "https://medlineplus.gov/prenatalcare.html"
+    state: "ALL"
+    city: "International"
+    language: "en"
+    license_status: "public_domain"
+    authority_score: 0.96
+    enabled: true
+
+  # --- 3. HOSPITALS — OFFICIAL MADHYA PRADESH DISTRICT DIRECTORIES (NIC) ---
+  - id: gov-mp-nic-hospitals
+    name: "Madhya Pradesh District Hospital Directories (NIC)"
+    organization: "Government of Madhya Pradesh / NIC"
+    category: hospitals
+    crawl_type: website
+    url: "https://bhopal.nic.in/en/public-utility-category/hospitals/"
+    seed_urls:
+      - "https://bhopal.nic.in/en/public-utility-category/hospitals/"
+      - "https://bhopaldivisionmp.nic.in/en/public-utility-category/hospitals/"
+      - "https://jabalpur.nic.in/en/public-utility-category/hospitals/"
+      - "https://gwalior.nic.in/en/public-utility-category/hospitals/"
+      - "https://ujjain.nic.in/en/public-utility-category/hospitals/"
+      - "https://rewa.nic.in/en/public-utility-category/hospitals/"
+      - "https://sagar.nic.in/en/public-utility-category/hospitals/"
+      - "https://satna.nic.in/en/public-utility-category/hospitals/"
+      - "https://dewas.nic.in/en/public-utility-category/hospitals/"
+      - "https://ratlam.nic.in/en/public-utility-category/hospitals/"
+    state: "Madhya Pradesh"
+    city: "Madhya Pradesh"
+    language: "en"
+    license_status: "public_government"
+    authority_score: 0.95
+    enabled: true
+
+  # --- 4. HOSPITAL SERVICES & DEPARTMENTS (Bhopal Reference) ---
+  - id: svc-bansal-departments
+    name: "Bansal Hospital Bhopal — Clinical Departments & Services"
+    organization: "Bansal Hospital, Shahpura, Bhopal"
+    category: services
+    crawl_type: website
+    url: "https://bansalhospital.com/"
+    seed_urls:
+      - "https://bansalhospital.com/departments/cardiology/"
+      - "https://bansalhospital.com/departments/neurology/"
+      - "https://bansalhospital.com/departments/orthopedics/"
+      - "https://bansalhospital.com/departments/gastroenterology/"
+      - "https://bansalhospital.com/departments/nephrology/"
+      - "https://bansalhospital.com/departments/oncology/"
+      - "https://bansalhospital.com/departments/gynecology/"
+      - "https://bansalhospital.com/departments/pediatrics/"
+      - "https://bansalhospital.com/departments/critical-care/"
+      - "https://bansalhospital.com/departments/ent/"
+      - "https://bansalhospital.com/mri-scan-centre-in-bhopal/"
+    state: "Madhya Pradesh"
+    city: "Bhopal"
+    language: "en"
+    license_status: "permission_not_confirmed_research_only"
+    authority_score: 0.85
+    enabled: true
+
+  # --- 5. GOVERNMENT HEALTHCARE & SCHEMES (India & MP) ---
+  - id: gov-pib-health-releases
+    name: "PIB Official Government Health Releases (MoHFW / NHA / MoSPI)"
+    organization: "Press Information Bureau, Government of India"
+    category: government
+    crawl_type: website
+    url: "https://www.pib.gov.in/"
+    seed_urls:
+      - "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2253752&lang=1&reg=3"
+      - "https://www.pib.gov.in/PressReleaseIframePage.aspx?Lang=1&PRID=2336478&Reg=3"
+    state: "ALL"
+    city: "National"
+    language: "en"
+    license_status: "public_government"
+    authority_score: 0.98
+    enabled: true
+
+  - id: gov-mp-nhm
+    name: "National Health Mission — Madhya Pradesh"
+    organization: "NHM Madhya Pradesh"
+    category: government
+    crawl_type: website
+    url: "https://www.nhmmp.gov.in/"
+    seed_urls:
+      - "https://www.nhmmp.gov.in/"
+    state: "Madhya Pradesh"
+    city: "Bhopal"
+    language: "en"
+    license_status: "public_government"
+    authority_score: 0.95
+    enabled: true
+
+  # --- 6. INSURANCE & HEALTH FINANCING ---
+  - id: ins-mp-ayushman
+    name: "Ayushman Bharat Niramayam Madhya Pradesh"
+    organization: "State Health Agency, Madhya Pradesh"
+    category: insurance
+    crawl_type: website
+    url: "https://ayushmanbharat.mp.gov.in/"
+    seed_urls:
+      - "https://ayushmanbharat.mp.gov.in/"
+    state: "Madhya Pradesh"
+    city: "Bhopal"
+    language: "en"
+    license_status: "public_government"
+    authority_score: 0.96
+    enabled: true
+
+  - id: ins-medlineplus-coverage
+    name: "MedlinePlus — Health Insurance & Paying for Care Guides"
+    organization: "U.S. National Library of Medicine (Public Domain)"
+    category: insurance
+    crawl_type: website
+    url: "https://medlineplus.gov/healthinsurance.html"
+    seed_urls:
+      - "https://medlineplus.gov/healthinsurance.html"
+      - "https://medlineplus.gov/financialassistance.html"
+      - "https://medlineplus.gov/patientrights.html"
+      - "https://medlineplus.gov/understandingmedicalresearch.html"
+    state: "ALL"
+    city: "International"
+    language: "en"
+    license_status: "public_domain"
+    authority_score: 0.92
+    enabled: true

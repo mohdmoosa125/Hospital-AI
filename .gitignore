@@ -39,6 +39,17 @@ _bmad/method/scripts/
 # Private local inputs and generated outputs
 data/**
 !data/README.md
+data/chromadb/
+data/final/
+data/processed/
+data/quarantine/
+
+# Scraper acquired/rejected/quarantined/temp data (keep Scraper source code & configs)
+Scraper/raw_data/
+Scraper/rejected/
+Scraper/quarantine/
+Scraper/logs/
+Scraper/reports/*.json
 .aws/
 .ssh/
 credentials*.json
