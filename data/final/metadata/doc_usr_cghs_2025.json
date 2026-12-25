@@ -1,0 +1,21 @@
+{
+  "document_id": "doc_usr_cghs_2025",
+  "title": "CGHS revised package rates 2025 (Tier II / Bhopal view)",
+  "category": "pricing",
+  "organization": "Ministry of Health & Family Welfare (CGHS)",
+  "source_url": "https://cghs.mohfw.gov.in",
+  "source_note": "User-supplied PDF (Ministry of Health & Family Welfare (CGHS))",
+  "state": "Madhya Pradesh",
+  "city": "Bhopal",
+  "language": "en",
+  "license_status": "official_public_reference",
+  "downloaded_at": "2026-12-25T14:55:26.650635+00:00",
+  "validated_at": "2026-12-25T14:55:26.650635+00:00",
+  "sha256": "4232343420afd9e8e86265e1750de9f793d40ef166b18e414d6cf1cb85bb253f",
+  "file_kind": "pdf",
+  "page_count": 105,
+  "decision": "approved",
+  "source": "user_supplied",
+  "authority_score": 0.97,
+  "quality_score": 92
+}

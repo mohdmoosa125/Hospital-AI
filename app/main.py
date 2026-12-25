@@ -25,13 +25,11 @@ except ImportError:
 from app.bill_analyzer import (
     SYNTHETIC_BILL_SAMPLES,
     analyze_bill_text,
-    extract_text_from_image_bytes,
-    is_ocr_available,
     render_synthetic_bill_png,
 )
 from app.pdf_report import generate_care_plan_pdf
 from app.cards import PREFERENCE_FLIP_FIXTURES
-from app.reports import router as reports
+from app.care_api import init_care_api, router as care_router
 from app.bhopal_directory import COORDS
 from app.orchestrator import navigate
 from app.db import CatalogRepository, resolve_db_path, seed_database
@@ -82,6 +80,27 @@ def ensure_ready() -> None:
         retriever = GuideRetriever()
     if os.getenv("DISABLE_RAG_AUTOLOAD", "").lower() not in ("1", "true"):
         ensure_rag_ready()
+    global _care_ready
+    if not _care_ready:
+        init_care_api(repo, rag_getter=lambda: rag_retriever, llm=llm_gateway, on_index=run_incremental_index,
+                      vector_store_getter=lambda: vector_store)
+        _care_ready = True
+
+
+_care_ready = False
+_index_lock = __import__("threading").Lock()
+
+
+def run_incremental_index() -> dict[str, Any]:
+    """Index approved documents into the vector store; unchanged chunks are skipped (no re-embedding)."""
+    if vector_store is None or rag_retriever is None:
+        return {"error": "RAG vector store is unavailable."}
+    with _index_lock:
+        docs_res = index_final_documents(vector_store)
+        cat_res = index_structured_catalog(vector_store, repo)
+        bm25_docs = rag_retriever.refresh_bm25()
+        rag_retriever._cache.clear() if hasattr(rag_retriever, "_cache") else None
+    return {"final_documents": docs_res, "catalog": cat_res, "bm25_indexed_chunks": bm25_docs}
 
 
 # Lightweight in-memory rate limit (no request bodies or queries logged)
@@ -138,7 +157,7 @@ async def security_and_rate_limit(request: Request, call_next):
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     response.headers["Content-Security-Policy"] = (
         "default-src 'self'; script-src 'self'; style-src 'self'; "
-        "img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';"
+        "img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; object-src 'none'; base-uri 'self';"
     )
     if path.startswith("/api/") or path == "/health":
         response.headers["Cache-Control"] = "no-store"
@@ -527,7 +546,7 @@ def export_plan_pdf(req: PlanPdfRequest) -> Response:
 @app.get("/api/bills/samples")
 def get_bill_samples() -> dict[str, Any]:
     return {
-        "ocr_engine_available": is_ocr_available(),
+        "ocr_engine_available": False,
         "samples": [
             {
                 "id": s["id"],
@@ -581,24 +600,10 @@ async def analyze_bill_route(request: Request) -> dict[str, Any]:
             if filename.endswith((".txt", ".csv")):
                 raw_text = data.decode("utf-8", errors="ignore")[:20_000]
                 engine_used = "text_file_parser"
-            elif filename.endswith((".png", ".jpg", ".jpeg", ".webp")):
-                if not is_ocr_available():
-                    raise HTTPException(
-                        status_code=422,
-                        detail=(
-                            "Local Tesseract OCR binary is not installed on this server. "
-                            "Please paste bill lines, upload a .txt/.csv bill, or run a synthetic sample."
-                        ),
-                    )
-                try:
-                    raw_text = extract_text_from_image_bytes(data)[:20_000]
-                    engine_used = "tesseract_ocr"
-                except Exception as exc:
-                    raise HTTPException(status_code=422, detail="Could not read uploaded image file.") from exc
             elif data:
                 raise HTTPException(
                     status_code=422,
-                    detail="Unsupported file format. Upload .png, .jpg, .webp, .txt, or .csv.",
+                    detail="Unsupported file format. Upload a .txt or .csv bill, or paste the bill lines.",
                 )
     else:
         try:
@@ -750,9 +755,10 @@ def admin_audit(_user: str = Depends(require_admin)) -> dict[str, Any]:
         })
     else:
         pref_results.append({
-            "name": "synthetic_demo_fixtures",
-            "passed": True,
-            "observed": "Skipped Bhopal-only H01..H14 fixture checks because synthetic_demo mode is active.",
+            "name": "legacy_fixture_checks",
+            "passed": None,
+            "skipped": True,
+            "observed": "Skipped: these checks need the legacy fixture hospitals H01..H14, which are not in the current catalogue.",
         })
 
     return {
@@ -803,8 +809,13 @@ def admin_commercial_export(_user: str = Depends(require_admin)) -> dict[str, An
 
 # --- Static assets & SPA root ---
 
-app.include_router(reports)
+app.include_router(care_router)
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
+
+@app.get("/finder")
+def serve_finder():
+    return FileResponse(str(STATIC_DIR / "finder.html"))
 
 
 @app.get("/")

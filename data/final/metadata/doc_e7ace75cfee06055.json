@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:23:37.643857+00:00",
-  "validated_at": "2026-12-21T05:26:47.456534+00:00",
+  "validated_at": "2026-12-25T12:53:17.276314+00:00",
   "sha256": "e7ace75cfee060553f750293e8ea26c77c3d217b4fbbba5ad6752b1cfc78f0be",
   "size_bytes": 290847,
   "file_kind": "html",
@@ -64,6 +64,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "bf1da2feeea8c952bda4d0e5a860fb0903605316a4da6a241b5c51ff2ed07bbd",
+  "canonical_source": "https://vidisha.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\vidisha_nic_in_hospitals_e7ace75cfee0.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_e7ace75cfee06055.json"
 }

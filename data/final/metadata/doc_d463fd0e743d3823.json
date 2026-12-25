@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:10:29.126939+00:00",
-  "validated_at": "2026-12-21T05:26:47.479893+00:00",
+  "validated_at": "2026-12-25T12:53:17.617462+00:00",
   "sha256": "d463fd0e743d3823dd0db2e5acb5f222f3908e8216b405bd83170f1c2a48bb87",
   "size_bytes": 154484,
   "file_kind": "html",
@@ -89,6 +89,8 @@
       "MMSSPSY"
     ]
   },
+  "content_hash": "e141450f0923e1d25c51cbfbfd484dd2b4cec6b9a071b9db0aabe16718e059db",
+  "canonical_source": "https://www.nhmmp.gov.in/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\government\\www_nhmmp_gov_in_d463fd0e743d.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_d463fd0e743d3823.json"
 }

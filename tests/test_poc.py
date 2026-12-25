@@ -98,6 +98,7 @@ def test_catalog_scoping(client):
 @pytest.mark.parametrize("status,answer", [(429, "1"), (200, "1"), (200, "unsafe free text")])
 def test_gateway_selection(monkeypatch, status, answer):
     monkeypatch.setenv("OPENROUTER_API_KEY", "test")
+    monkeypatch.setenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")  # independent of a local Ollama .env
     monkeypatch.setattr(gateway.time, "sleep", lambda _: None)
     def models(self, url):
         data = [{"id":"demo", "architecture":{"input_modalities":["text"],"output_modalities":["text"]},

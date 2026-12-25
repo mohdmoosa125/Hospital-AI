@@ -10,7 +10,7 @@
   "license_status": "permission_not_confirmed_research_only",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:08:45.522880+00:00",
-  "validated_at": "2026-12-21T05:26:46.592072+00:00",
+  "validated_at": "2026-12-25T12:53:11.819022+00:00",
   "sha256": "9f10069d022ec26cc91756e87dad4681aa87db911ff394863bac487da63a9d40",
   "size_bytes": 171680,
   "file_kind": "html",
@@ -74,6 +74,8 @@
       "MRI SCAN FAQ"
     ]
   },
+  "content_hash": "652a59efa76d2403eb197a1da8763df00541bb7d0eb9a0da7e9199e514aee349",
+  "canonical_source": "https://bansalhospital.com/mri-scan-centre-in-bhopal/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\bansalhospital_com_mri-scan-centre-in-bhopal_9f10069d022e.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_9f10069d022ec26c.json"
 }

@@ -1,0 +1,59 @@
+{
+  "document_id": "doc_cce91838e245979c",
+  "title": "2025",
+  "category": "medical_guidelines",
+  "organization": "World Health Organization (WHO)",
+  "source_url": "https://www.who.int/news-room/fact-sheets",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "open_access",
+  "publication_date": "",
+  "downloaded_at": "2026-12-25T12:50:50.053920+00:00",
+  "validated_at": "2026-12-25T12:53:17.971231+00:00",
+  "sha256": "cce91838e245979cd5e25048c23e34a2e1f37a998eaaf8991e8d436887fd9257",
+  "size_bytes": 211382,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 2732,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 82.1,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 2.5,
+    "source_authority": 19.6,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\www_who_int_2025_cce91838e245.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [
+      "1 September 2024",
+      "16 January 2025",
+      "15 January 2025"
+    ],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "16 January 2025",
+      "15 January 2025"
+    ]
+  },
+  "content_hash": "f0425fa3e664f4793c30ee6ca4de4557ba2ce88dbdb85f6ed6d2f27aef66b818",
+  "canonical_source": "https://www.who.int/emergencies/funding/health-emergency-appeals/2025",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\www_who_int_2025_cce91838e245.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_cce91838e245979c.json"
+}

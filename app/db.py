@@ -457,8 +457,8 @@ class CatalogRepository:
                 item["city"] = r["city"]
                 item["division"] = r["division"]
                 item["locality"] = r["locality"]
-                if item["hospital_id"] == "H03":
-                    item["attribution"] = "© OpenStreetMap contributors (ODbL) via Mapcarta"
+                if "openstreetmap" in str(item.get("coordinate_source") or "").lower():
+                    item["attribution"] = "Coordinates © OpenStreetMap contributors (ODbL)"
                 result.append(item)
             return result
         finally:
@@ -579,7 +579,7 @@ class CatalogRepository:
                 "Indicative published references only. No live appointment slots, "
                 "final hospital bills, synthetic prices, or confirmed reimbursement rates."
             ),
-            "osm_attribution": "H03 coordinates via Mapcarta, © OpenStreetMap contributors (ODbL).",
+            "osm_attribution": "Approximate hospital coordinates (coordinate_status=osm_geocoded_approx) and map tiles © OpenStreetMap contributors (ODbL).",
             "redistribution_note": (
                 "Records marked reuse_status='permission_not_confirmed' are excluded from commercial exports."
             ),

@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:24:05.345152+00:00",
-  "validated_at": "2026-12-21T05:26:47.423448+00:00",
+  "validated_at": "2026-12-25T12:53:17.081377+00:00",
   "sha256": "142e89042d88754f65245ebf7a122568e2cf85a014f6c15f35055c8985186e48",
   "size_bytes": 126462,
   "file_kind": "html",
@@ -54,6 +54,8 @@
       "DISTRICT HOSPITAL SHIVPURI"
     ]
   },
+  "content_hash": "9b7ab3cab472c3514e2404b6d5639b4131ce729b6e823ff3140dc06d96c71264",
+  "canonical_source": "https://shivpuri.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\shivpuri_nic_in_hospitals_142e89042d88.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_142e89042d88754f.json"
 }

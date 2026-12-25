@@ -1,0 +1,63 @@
+{
+  "document_id": "doc_6b1a3b7a1a1943d4",
+  "title": "Strains | Sprains | MedlinePlus",
+  "category": "medical_guidelines",
+  "organization": "U.S. National Library of Medicine (Public Domain)",
+  "source_url": "https://medlineplus.gov/healthtopics.html",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "public_domain",
+  "publication_date": "",
+  "downloaded_at": "2026-12-25T12:55:24.591188+00:00",
+  "validated_at": "2026-12-25T12:55:38.057561+00:00",
+  "sha256": "6b1a3b7a1a1943d454d0ef82478605e25da82313cad662ab56f788cd32a713e0",
+  "size_bytes": 94484,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 5300,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 99.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\medlineplus_gov_sprainsandstrains_6b1a3b7a1a19.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [
+      "Radiology",
+      "Orthopaedic",
+      "Pediatrics"
+    ],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [
+      "https://medlineplus.gov/sprainsandstrains.html"
+    ],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [
+      "MRI",
+      "Ultrasound"
+    ],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "MEDICAL ENCYCLOPEDIA"
+    ]
+  },
+  "content_hash": "5a7b7cee6fb4c69d4b79c8862385d57c933d688a01213721a84d353645b81171",
+  "canonical_source": "https://medlineplus.gov/sprainsandstrains.html",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\medlineplus_gov_sprainsandstrains_6b1a3b7a1a19.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_6b1a3b7a1a1943d4.json"
+}

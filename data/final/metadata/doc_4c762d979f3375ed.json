@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:08:27.745910+00:00",
-  "validated_at": "2026-12-21T05:26:46.723593+00:00",
+  "validated_at": "2026-12-25T12:53:12.385133+00:00",
   "sha256": "4c762d979f3375edc223123d5c23361e1db5107b988e78854b08019172dd05ca",
   "size_bytes": 198358,
   "file_kind": "html",
@@ -65,6 +65,8 @@
       "15 N/4, Main Road, Habibganj, Bhopal"
     ]
   },
+  "content_hash": "8d8a62d53bda5c81a9acf62a6c8fb14ee73bd711ad16ac5729058eeb783a5474",
+  "canonical_source": "https://bhopaldivisionmp.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\bhopaldivisionmp_nic_in_hospitals_4c762d979f33.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_4c762d979f3375ed.json"
 }

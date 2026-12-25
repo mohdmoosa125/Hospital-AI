@@ -1,0 +1,66 @@
+{
+  "document_id": "doc_6a03d53c2ab28c65",
+  "title": "Eye Diseases | Glaucoma | MedlinePlus",
+  "category": "medical_guidelines",
+  "organization": "U.S. National Library of Medicine (Public Domain)",
+  "source_url": "https://medlineplus.gov/healthtopics.html",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "public_domain",
+  "publication_date": "",
+  "downloaded_at": "2026-12-25T12:50:50.367346+00:00",
+  "validated_at": "2026-12-25T12:53:14.629140+00:00",
+  "sha256": "6a03d53c2ab28c65d95ed0eaafe0d83479d9239c54846470c70902efc3520ec6",
+  "size_bytes": 216041,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 13081,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 99.2,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 19.2,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\medlineplus_gov_eyediseases_6a03d53c2ab2.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [
+      "Ophthalmology",
+      "Pediatric",
+      "Pediatrics"
+    ],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [
+      "https://medlineplus.gov/eyediseases.html"
+    ],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [
+      "ultrasound",
+      "CT scan"
+    ],
+    "procedures": [
+      "angiography",
+      "Cataract"
+    ],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "MEDICAL ENCYCLOPEDIA"
+    ]
+  },
+  "content_hash": "bebbb0c072623ca898ccdddd9e5f7cf859adc0d91e38b6bca9977f1fd82577a5",
+  "canonical_source": "https://medlineplus.gov/eyediseases.html",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\medlineplus_gov_eyediseases_6a03d53c2ab2.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_6a03d53c2ab28c65.json"
+}

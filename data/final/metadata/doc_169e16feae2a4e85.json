@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:26:10.690168+00:00",
-  "validated_at": "2026-12-21T05:26:47.434421+00:00",
+  "validated_at": "2026-12-25T12:53:17.144681+00:00",
   "sha256": "169e16feae2a4e857b51b8d213b27bec05e7ca15b321ac3ba270345cf88a05fa",
   "size_bytes": 156791,
   "file_kind": "html",
@@ -58,6 +58,8 @@
       "NEHRU SHATABDI CHIKITSALAYA"
     ]
   },
+  "content_hash": "82cf160adc1c568198f81a6d5fc02845032d8ad4540686b4beeff095ae09e04a",
+  "canonical_source": "https://singrauli.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\singrauli_nic_in_hospitals_169e16feae2a.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_169e16feae2a4e85.json"
 }

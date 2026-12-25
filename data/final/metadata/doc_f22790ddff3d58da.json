@@ -1,0 +1,59 @@
+{
+  "document_id": "doc_f22790ddff3d58da",
+  "title": "PeoplesHospital.com is for sale - Premium Domain",
+  "category": "hospitals",
+  "organization": "Peoples Hospital Bhopal",
+  "source_url": "https://www.peopleshospital.com/",
+  "state": "Madhya Pradesh",
+  "city": "Bhopal",
+  "language": "en",
+  "license_status": "permission_not_confirmed_research_only",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T06:12:20.431738+00:00",
+  "validated_at": "2026-12-25T12:53:17.744292+00:00",
+  "sha256": "f22790ddff3d58daa400f9f54d6424165b2c57fb8716f8d9d34168db06c2a44a",
+  "size_bytes": 223887,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 10706,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 95.1,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 17.5,
+    "source_authority": 17.6,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\www_peopleshospital_com_f22790ddff3d.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [],
+    "phones": [],
+    "emails": [
+      "interested@domainmarket.com"
+    ],
+    "urls": [],
+    "pin_codes": [],
+    "currency_inr_values": [
+      3.0
+    ],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [
+      "gray-900",
+      "gray-950"
+    ],
+    "headings": []
+  },
+  "content_hash": "7cef5baf2be3a66c7dc363c67f13d142eb6c5974e921356fc53dcd401ea82463",
+  "canonical_source": "https://www.peopleshospital.com/",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\www_peopleshospital_com_f22790ddff3d.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_f22790ddff3d58da.json"
+}

@@ -10,7 +10,7 @@
   "license_status": "public_domain",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:26:12.625772+00:00",
-  "validated_at": "2026-12-21T05:26:46.839763+00:00",
+  "validated_at": "2026-12-25T12:53:13.394148+00:00",
   "sha256": "95d2a5174d6a3e60ce4befc0fe02c28cf4eb325f2279706b6d7a20be9d4befb8",
   "size_bytes": 184928,
   "file_kind": "html",
@@ -59,6 +59,8 @@
       "MEDICAL ENCYCLOPEDIA"
     ]
   },
+  "content_hash": "2f8e66f89f92ff43c1ee593a2faf9a9450fe7e83e705185b58324158be4d4ca3",
+  "canonical_source": "https://medlineplus.gov/anemia.html",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\medlineplus_gov_anemia_95d2a5174d6a.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_95d2a5174d6a3e60.json"
 }

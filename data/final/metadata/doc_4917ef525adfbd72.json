@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:23:53.135477+00:00",
-  "validated_at": "2026-12-21T05:26:46.755428+00:00",
+  "validated_at": "2026-12-25T12:53:12.676899+00:00",
   "sha256": "4917ef525adfbd72f79f21f0dd282fa1487c5075d1288c4d1bb81e16f58fb156",
   "size_bytes": 194904,
   "file_kind": "html",
@@ -56,6 +56,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "3583a0be80f97e0b2078789f8c6e32756451ead7f1e5670ee857f671a82fe353",
+  "canonical_source": "https://dhar.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\dhar_nic_in_hospitals_4917ef525adf.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_4917ef525adfbd72.json"
 }

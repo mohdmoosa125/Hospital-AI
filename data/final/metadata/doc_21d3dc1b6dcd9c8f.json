@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:26:03.900053+00:00",
-  "validated_at": "2026-12-21T05:26:47.406028+00:00",
+  "validated_at": "2026-12-25T12:53:17.002798+00:00",
   "sha256": "21d3dc1b6dcd9c8ff0be283250d272eac4e1ca301f5867f955a3cab3b3f8df1c",
   "size_bytes": 142395,
   "file_kind": "html",
@@ -53,6 +53,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "d413e91829f7784a36a35cb345019553d15b5139b15046c7798992eb6d5eee67",
+  "canonical_source": "https://seoni.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\seoni_nic_in_hospitals_21d3dc1b6dcd.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_21d3dc1b6dcd9c8f.json"
 }

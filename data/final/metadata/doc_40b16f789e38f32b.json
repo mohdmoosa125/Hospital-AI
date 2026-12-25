@@ -1,0 +1,128 @@
+{
+  "document_id": "doc_40b16f789e38f32b",
+  "title": "Hamidia Hospital Bhopal: Address & OPD Details 2026",
+  "category": "hospitals",
+  "organization": "Indian Hospitals",
+  "source_url": "https://indianhospitals.org/hamidia-hospital-bhopal/",
+  "state": "Madhya Pradesh",
+  "city": "Bhopal",
+  "language": "en",
+  "license_status": "permission_not_confirmed_research_only",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:46:19.752314+00:00",
+  "validated_at": "2026-12-25T12:53:12.904171+00:00",
+  "sha256": "40b16f789e38f32b4be0c4d045fad3e976d6446e887ac1b339680d5cab912237",
+  "size_bytes": 121195,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 23470,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 94.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 14.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\indianhospitals_org_hamidia-hospital-bhopal_40b16f789e38.html",
+  "entities": {
+    "hospital_names": [
+      "Hamidia Hospital",
+      "Government medical college",
+      "government appointment route, verify Hamidia Hospital",
+      "Hamidia pages, hospital",
+      "AIIMS Bhopal, BMHRC, JP Hospital",
+      "Hamidia is a government medical college",
+      "Bansal Hospital",
+      "government hospital"
+    ],
+    "specialties": [
+      "Orthopedics",
+      "ENT",
+      "Dermatology",
+      "Dentistry",
+      "Ophthalmology",
+      "Cardiology",
+      "neurology",
+      "nephrology",
+      "oncology",
+      "General Medicine",
+      "Paediatrics",
+      "pediatric",
+      "Psychiatry",
+      "Pathology",
+      "Obstetrics",
+      "Gynecology",
+      "radiology",
+      "Orthopaedics"
+    ],
+    "departments": [
+      "Address & OPD",
+      "Hamidia Hospital Bhopal Address & OPD",
+      "Check OPD",
+      "Use these details for first-time OPD",
+      "Hamidia Hospital Bhopal address and OPD",
+      "as an autonomous body under the Department",
+      "current Gandhi Medical College department",
+      "OPD pages list OPD",
+      "Confirm the exact department",
+      "Do not wait for routine OPD",
+      "This distinction matters because OPD",
+      "college as an autonomous body under Department",
+      "Hamidia Hospital Bhopal OPD",
+      "start with the OPD",
+      "Department OPD",
+      "and confirm your department",
+      "detail Patient action Routine OPD",
+      "Many official department",
+      "pages list OPD",
+      "Ask the counter for the correct department",
+      "your problem briefly and ask which OPD",
+      "case paper and department",
+      "Speciality clinic Medicine OPD",
+      "schedule lists speciality OPD",
+      "may not match every general OPD"
+    ],
+    "phones": [
+      "07554050450",
+      "9303123849",
+      "07552540590",
+      "07554050000"
+    ],
+    "emails": [
+      "deangmc_bpl@yahoo.co.in"
+    ],
+    "urls": [],
+    "pin_codes": [
+      "462001"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [
+      "ECG",
+      "ultrasound",
+      "MRI",
+      "X-ray",
+      "biopsy"
+    ],
+    "procedures": [
+      "endoscopy",
+      "Radiotherapy",
+      "biopsy"
+    ],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "PIN 462001",
+      "PMJAY"
+    ]
+  },
+  "content_hash": "a82e5976b3d11acd751e261b6c42e3ea3e8a94bdc135615a6e59315a6485ae66",
+  "canonical_source": "https://indianhospitals.org/hamidia-hospital-bhopal/",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\indianhospitals_org_hamidia-hospital-bhopal_40b16f789e38.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_40b16f789e38f32b.json"
+}

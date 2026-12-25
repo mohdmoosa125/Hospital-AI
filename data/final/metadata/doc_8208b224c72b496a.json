@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:25:55.735406+00:00",
-  "validated_at": "2026-12-21T05:26:47.329394+00:00",
+  "validated_at": "2026-12-25T12:53:16.510199+00:00",
   "sha256": "8208b224c72b496a2b89459ea09b76250e52e3d20458d4e1d84a283d578a2ee2",
   "size_bytes": 136566,
   "file_kind": "html",
@@ -56,6 +56,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "5127315f1786281fb340ddddefd7f1b8455f93f93590ee73832bd3a6569db945",
+  "canonical_source": "https://narsinghpur.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\narsinghpur_nic_in_hospitals_8208b224c72b.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_8208b224c72b496a.json"
 }

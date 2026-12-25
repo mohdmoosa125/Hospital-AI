@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:25:50.773109+00:00",
-  "validated_at": "2026-12-21T05:26:46.805573+00:00",
+  "validated_at": "2026-12-25T12:53:13.079415+00:00",
   "sha256": "619ade414d2b2ac31104b7d8fa278c2f774313f95499c33fe2848f45d18985a6",
   "size_bytes": 165159,
   "file_kind": "html",
@@ -55,6 +55,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "2fc63af8b567e2ab19f5952f42be8d393e99e066d86075b85429db5aa75197ae",
+  "canonical_source": "https://maihar.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\maihar_nic_in_hospitals_619ade414d2b.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_619ade414d2b2ac3.json"
 }

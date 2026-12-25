@@ -1,0 +1,93 @@
+{
+  "document_id": "doc_201f043f24b22e56",
+  "title": "Chirayu Medical College & Hospital | Best Hospital in Bhopal, MP",
+  "category": "hospitals",
+  "organization": "Chirayu Medical College & Hospital Bhopal",
+  "source_url": "https://cmchbhopal.com/",
+  "state": "Madhya Pradesh",
+  "city": "Bhopal",
+  "language": "en",
+  "license_status": "permission_not_confirmed_research_only",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T06:12:04.843672+00:00",
+  "validated_at": "2026-12-25T12:53:12.601201+00:00",
+  "sha256": "201f043f24b22e56212988232e2dda0d2e4b8396f7c576f398bb57787e7e221c",
+  "size_bytes": 56920,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 5896,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 97.6,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 17.6,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\cmchbhopal_com_201f043f24b2.html",
+  "entities": {
+    "hospital_names": [
+      "Chirayu Medical College",
+      "Chirayu Hospital",
+      "Chirayu Chirayu Covid Care Hospital"
+    ],
+    "specialties": [
+      "General Medicine",
+      "Obstetrics",
+      "Gynaecology"
+    ],
+    "departments": [
+      "Infrastructure Department",
+      "presented a published paper in department"
+    ],
+    "phones": [
+      "07552709101"
+    ],
+    "emails": [
+      "info@cmchbhopal.com"
+    ],
+    "urls": [],
+    "pin_codes": [
+      "462030"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [
+      "09 Jul 2022",
+      "29 October 2022",
+      "17 September 2022",
+      "15 August 2023",
+      "13 Aug 2023",
+      "09 Jul 2023"
+    ],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [
+      "COVID-19"
+    ],
+    "headings": [
+      "0 Chirayu Medical College & Hospital",
+      "NMC INFO",
+      "UG 2023-2025 PG 2023-2025",
+      "CHIRAYU",
+      "1992 A small 20-bed hospital",
+      "2004 Cardiac centre started",
+      "2004 Cardiac centre for critical cardiac care",
+      "MORE DETAILS",
+      "STUDENT INFO",
+      "29 October, 2022",
+      "17 September, 2022",
+      "15 August, 2023",
+      "13 August, 2022",
+      "9 July, 2022"
+    ]
+  },
+  "content_hash": "74f855f80f488e3b5ef9dc50175674f154c8fde1222771fd1909f3741e5a1d53",
+  "canonical_source": "https://cmchbhopal.com/",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\cmchbhopal_com_201f043f24b2.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_201f043f24b22e56.json"
+}

@@ -10,7 +10,7 @@
   "license_status": "permission_not_confirmed_research_only",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:26:35.008699+00:00",
-  "validated_at": "2026-12-21T05:26:46.492820+00:00",
+  "validated_at": "2026-12-25T12:53:11.276481+00:00",
   "sha256": "ff8d553b0189991ca118c10fd76022f462a8ca948885b1a4358650c6af584904",
   "size_bytes": 185951,
   "file_kind": "html",
@@ -86,6 +86,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "701f7ac0bb73a6c65b3a14f22879635fba5cbfc1ec8b57c750aabed77dd9f82e",
+  "canonical_source": "https://bansalhospital.com/departments/cardiology/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\bansalhospital_com_cardiology_ff8d553b0189.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_ff8d553b0189991c.json"
 }

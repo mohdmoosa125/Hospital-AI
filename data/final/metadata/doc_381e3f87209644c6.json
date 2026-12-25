@@ -1,0 +1,71 @@
+{
+  "document_id": "doc_381e3f87209644c6",
+  "title": "International health regulations",
+  "category": "medical_guidelines",
+  "organization": "World Health Organization (WHO)",
+  "source_url": "https://www.who.int/news-room/fact-sheets",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "open_access",
+  "publication_date": "",
+  "downloaded_at": "2026-12-25T12:50:51.553962+00:00",
+  "validated_at": "2026-12-25T12:53:19.422233+00:00",
+  "sha256": "381e3f87209644c6c92b24517c5f9fceaaf7a77d407f71ac6773614218ff675c",
+  "size_bytes": 245480,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 8487,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 92.06,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 19.96,
+    "relevance": 12.5,
+    "source_authority": 19.6,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\www_who_int_international-health-regulations_381e3f872096.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [
+      "19 September 2025",
+      "20 September 2024",
+      "1 June 2024",
+      "28 May 2024",
+      "25 June 2025",
+      "24 June 2025",
+      "6 May 2025",
+      "6 October 2023"
+    ],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [
+      "COVID-19"
+    ],
+    "headings": [
+      "19 September 2025",
+      "20 September 2024",
+      "1 June 2024",
+      "28 May 2024",
+      "25 June 2025",
+      "24 June 2025",
+      "6 May 2025"
+    ]
+  },
+  "content_hash": "f246209111c3de5c21b01338618ea8dd68f53a1410f05d37e728787d1dcab068",
+  "canonical_source": "https://www.who.int/health-topics/international-health-regulations",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\www_who_int_international-health-regulations_381e3f872096.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_381e3f87209644c6.json"
+}

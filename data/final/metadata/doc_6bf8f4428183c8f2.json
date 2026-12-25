@@ -1,0 +1,59 @@
+{
+  "document_id": "doc_6bf8f4428183c8f2",
+  "title": "Fact sheets",
+  "category": "medical_guidelines",
+  "organization": "World Health Organization (WHO)",
+  "source_url": "https://www.who.int/news-room/fact-sheets",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "open_access",
+  "publication_date": "",
+  "downloaded_at": "2026-12-25T12:50:39.228701+00:00",
+  "validated_at": "2026-12-25T12:53:18.942250+00:00",
+  "sha256": "6bf8f4428183c8f22263f284acdfa06f786dfc6d6890a3d45d797c196553b86a",
+  "size_bytes": 219386,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 5157,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 89.6,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 10.0,
+    "source_authority": 19.6,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\www_who_int_fact-sheets_6bf8f4428183.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [
+      "COVID-19",
+      "Gonorrhoea",
+      "gonorrhoeae",
+      "ICD-11"
+    ],
+    "headings": [
+      "ICD-11"
+    ]
+  },
+  "content_hash": "a5c10730b84a9b303930197bbc72c13249e4b690fbffdcb6d6339a3d92364674",
+  "canonical_source": "https://www.who.int/news-room/fact-sheets",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\www_who_int_fact-sheets_6bf8f4428183.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_6bf8f4428183c8f2.json"
+}

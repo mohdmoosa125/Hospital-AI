@@ -1,0 +1,81 @@
+{
+  "document_id": "doc_2e75dc7c5237ac35",
+  "title": "Care Health Insurance Network Hospital List in Bhopal, 2026 | Turtlemint Insurance",
+  "category": "hospitals",
+  "organization": "Turtlemint",
+  "source_url": "https://www.turtlemintinsurance.com/health-insurance/care/network-hospitals/bhopal/",
+  "state": "Madhya Pradesh",
+  "city": "Bhopal",
+  "language": "en",
+  "license_status": "permission_not_confirmed_research_only",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:46:18.276693+00:00",
+  "validated_at": "2026-12-25T12:53:17.910777+00:00",
+  "sha256": "2e75dc7c5237ac35c57872ce736daf22ddeabd7ab4bc92e3b4ae28033a319c34",
+  "size_bytes": 308457,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 7799,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 94.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 14.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\www_turtlemintinsurance_com_bhopal_2e75dc7c5237.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [],
+    "phones": [
+      "18002660101"
+    ],
+    "emails": [
+      "support@turtlemint.com"
+    ],
+    "urls": [
+      "https://www.careinsurance.com/health-plan-certified-network-hospitals.html",
+      "https://bit.ly/3iI2ZfJ",
+      "https://www.careinsurance.com/self-help-portal.html",
+      "https://www.careinsurance.com/"
+    ],
+    "pin_codes": [
+      "462008",
+      "462023",
+      "462001",
+      "462003",
+      "462021",
+      "462016",
+      "462030",
+      "462039",
+      "301001",
+      "462026",
+      "462042"
+    ],
+    "currency_inr_values": [
+      1.0
+    ],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [
+      "X-Ray",
+      "MRI",
+      "CT Scan"
+    ],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "# 106, chiklod road, jehangirbad, bhopal 462008"
+    ]
+  },
+  "content_hash": "616ddbd9c02254f75b1665b540a0ef85c2bb14db21a08f4893457c1115b1b9d1",
+  "canonical_source": "https://www.turtlemintinsurance.com/health-insurance/care/network-hospitals/bhopal/",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\www_turtlemintinsurance_com_bhopal_2e75dc7c5237.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_2e75dc7c5237ac35.json"
+}

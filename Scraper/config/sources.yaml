@@ -206,3 +206,101 @@ sources:
     license_status: "public_domain"
     authority_score: 0.92
     enabled: true
+
+  # --- 10. MVP: symptoms -> departments knowledge (Public Domain — MedlinePlus health topics) ---
+  - id: mvp-medlineplus-symptom-topics
+    name: "MedlinePlus — Symptom & Department Health Topics"
+    organization: "U.S. National Library of Medicine (Public Domain)"
+    category: medical_guidelines
+    crawl_type: website
+    url: "https://medlineplus.gov/healthtopics.html"
+    seed_urls:
+      - "https://medlineplus.gov/kneeinjuriesanddisorders.html"
+      - "https://medlineplus.gov/backpain.html"
+      - "https://medlineplus.gov/chestpain.html"
+      - "https://medlineplus.gov/headache.html"
+      - "https://medlineplus.gov/fever.html"
+      - "https://medlineplus.gov/osteoarthritis.html"
+      - "https://medlineplus.gov/sprainsandstrains.html"
+      - "https://medlineplus.gov/fractures.html"
+      - "https://medlineplus.gov/heartattack.html"
+      - "https://medlineplus.gov/stroke.html"
+      - "https://medlineplus.gov/migraine.html"
+      - "https://medlineplus.gov/cataract.html"
+      - "https://medlineplus.gov/kidneystones.html"
+      - "https://medlineplus.gov/skinconditions.html"
+      - "https://medlineplus.gov/earinfections.html"
+      - "https://medlineplus.gov/dengue.html"
+      - "https://medlineplus.gov/emergencymedicalservices.html"
+      - "https://medlineplus.gov/mriscans.html"
+    state: "ALL"
+    city: "International"
+    language: "en"
+    license_status: "public_domain"
+    authority_score: 0.95
+    enabled: true
+
+  # --- 11. MVP: Indian government health portals (official public reference; robots.txt honoured) ---
+  - id: mvp-gov-india-health
+    name: "MoHFW & National Health Authority — Public Pages"
+    organization: "Government of India (MoHFW / NHA)"
+    category: government
+    crawl_type: website
+    url: "https://nha.gov.in/"
+    seed_urls:
+      - "https://nha.gov.in/PM-JAY"
+      - "https://nha.gov.in/"
+      - "https://mohfw.gov.in/"
+      - "https://abdm.gov.in/"
+    state: "ALL"
+    city: "National"
+    language: "en"
+    license_status: "official_public_reference"
+    authority_score: 0.93
+    enabled: true
+
+  # --- 8. GOVERNMENT RATE LISTS (same kind of data as the user-supplied CGHS / AIIMS PDFs) ---
+  - id: pricing-cghs-rates
+    name: "CGHS — Revised package rates & rate lists"
+    organization: "Central Government Health Scheme, MoHFW"
+    category: pricing
+    crawl_type: website
+    url: "https://cghs.mohfw.gov.in/"
+    seed_urls:
+      - "https://cghs.mohfw.gov.in/"
+    state: "ALL"
+    city: "National"
+    language: "en"
+    license_status: "official_public_reference"
+    authority_score: 0.97
+    enabled: true
+
+  - id: pricing-aiims-bhopal
+    name: "AIIMS Bhopal — Hospital charges"
+    organization: "All India Institute of Medical Sciences, Bhopal"
+    category: pricing
+    crawl_type: website
+    url: "https://aiimsbhopal.edu.in/"
+    seed_urls:
+      - "https://aiimsbhopal.edu.in/"
+    state: "Madhya Pradesh"
+    city: "Bhopal"
+    language: "en"
+    license_status: "official_public_reference"
+    authority_score: 0.95
+    enabled: true
+
+  - id: pricing-ayushman-mp
+    name: "Ayushman Bharat Niramayam MP — Health benefit packages"
+    organization: "State Health Agency, Madhya Pradesh"
+    category: pricing
+    crawl_type: website
+    url: "https://ayushmanbharat.mp.gov.in/"
+    seed_urls:
+      - "https://ayushmanbharat.mp.gov.in/"
+    state: "Madhya Pradesh"
+    city: "ALL"
+    language: "en"
+    license_status: "official_public_reference"
+    authority_score: 0.94
+    enabled: true

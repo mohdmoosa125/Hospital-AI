@@ -1,0 +1,82 @@
+{
+  "document_id": "doc_774e6cc0ef373f79",
+  "title": "Appendicitis Tests: MedlinePlus Medical Test",
+  "category": "medical_guidelines",
+  "organization": "U.S. National Library of Medicine (Public Domain)",
+  "source_url": "https://medlineplus.gov/healthtopics.html",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "public_domain",
+  "publication_date": "",
+  "downloaded_at": "2026-12-25T12:55:12.987585+00:00",
+  "validated_at": "2026-12-25T12:55:37.426835+00:00",
+  "sha256": "774e6cc0ef373f79a3c553ab0251fac2a97974f543fcdf0fa3b9fa0652263c79",
+  "size_bytes": 43814,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 14646,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 99.2,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 19.2,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\medlineplus_gov_appendicitis-tests_774e6cc0ef37.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [
+      "Department of Health and Human Services"
+    ],
+    "phones": [],
+    "emails": [],
+    "urls": [
+      "https://medlineplus.gov/lab-tests/appendicitis-tests/",
+      "https://my.clevelandclinic.org/health/diseases/8095-appendicitis",
+      "https://my.clevelandclinic.org/health/diagnostics/22801-appendicitis-test",
+      "https://my.clevelandclinic.org/health/diagnostics/24508-blood-tests",
+      "https://my.clevelandclinic.org/health/diagnostics/4808-ct-computed-tomography-scan",
+      "https://my.clevelandclinic.org/health/diagnostics/4876-magnetic-resonance-imaging-mri",
+      "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+      "https://www.mayoclinic.org/diseases-conditions/appendicitis/symptoms-causes/syc-20369543",
+      "https://www.mayoclinic.org/tests-procedures/ct-scan/about/pac-20393675",
+      "https://www.merckmanuals.com/home/digestive-disorders/gastrointestinal-emergencies/appendicitis",
+      "https://www.cancer.gov/about-cancer/diagnosis-staging/ct-scans-fact-sheet#what-is-computed-tomography",
+      "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/ct-scan",
+      "https://www.niddk.nih.gov/health-information/digestive-diseases/appendicitis/definition-facts",
+      "https://www.niddk.nih.gov/health-information/digestive-diseases/appendicitis/symptoms-causes",
+      "https://www.niddk.nih.gov/health-information/digestive-diseases/appendicitis/treatment",
+      "https://kidshealth.org/en/parents/blood-tests.html",
+      "https://kidshealth.org/en/parents/appendicitis.html",
+      "https://www.testing.com/tests/urinalysis/"
+    ],
+    "pin_codes": [
+      "493193"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [
+      "x-ray",
+      "MRI",
+      "CT scan",
+      "ultrasound"
+    ],
+    "procedures": [
+      "appendectomy"
+    ],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "content_hash": "7d2dfa82002430cb21c090bebc3f958b011a4d527faa730c976c5463b0ab87cd",
+  "canonical_source": "https://medlineplus.gov/lab-tests/appendicitis-tests/",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\medlineplus_gov_appendicitis-tests_774e6cc0ef37.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_774e6cc0ef373f79.json"
+}

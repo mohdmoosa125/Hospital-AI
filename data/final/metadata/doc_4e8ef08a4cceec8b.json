@@ -10,7 +10,7 @@
   "license_status": "permission_not_confirmed_research_only",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:26:47.700391+00:00",
-  "validated_at": "2026-12-21T05:26:46.502100+00:00",
+  "validated_at": "2026-12-25T12:53:11.308106+00:00",
   "sha256": "4e8ef08a4cceec8b93d39573abdc27a8e5e57f90bef5305eff746eaac2422e8a",
   "size_bytes": 178345,
   "file_kind": "html",
@@ -72,6 +72,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "5555ae116d2feb6cb1bd825945a120a63884e80b1b4d40955a9c2d379ec096be",
+  "canonical_source": "https://bansalhospital.com/departments/critical-care/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\bansalhospital_com_critical-care_4e8ef08a4cce.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_4e8ef08a4cceec8b.json"
 }

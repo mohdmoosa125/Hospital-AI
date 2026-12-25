@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:23:44.455516+00:00",
-  "validated_at": "2026-12-21T05:26:47.322688+00:00",
+  "validated_at": "2026-12-25T12:53:16.480568+00:00",
   "sha256": "f52cb55f9664cb6545812ad8e9b8952c2772757f7403ad11003872a631e7a6ed",
   "size_bytes": 179807,
   "file_kind": "html",
@@ -57,6 +57,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "d94cd34843ab8240196cc5fd5761d1feb5406dcba419f5fd6160342c683a6c29",
+  "canonical_source": "https://narmadapuram.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\narmadapuram_nic_in_hospitals_f52cb55f9664.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_f52cb55f9664cb65.json"
 }

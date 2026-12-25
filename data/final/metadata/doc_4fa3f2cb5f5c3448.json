@@ -1,0 +1,80 @@
+{
+  "document_id": "doc_4fa3f2cb5f5c3448",
+  "title": "Best Private University in Bhopal, MP | People's University",
+  "category": "hospitals",
+  "organization": "Peoples Hospital Bhopal",
+  "source_url": "https://www.peopleshospital.com/",
+  "state": "Madhya Pradesh",
+  "city": "Bhopal",
+  "language": "en",
+  "license_status": "permission_not_confirmed_research_only",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T06:12:22.780061+00:00",
+  "validated_at": "2026-12-25T12:53:16.745228+00:00",
+  "sha256": "4fa3f2cb5f5c3448a8983f44f574c425a507b4598aebe978e7a4b75b63c30910",
+  "size_bytes": 131866,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 7939,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 97.6,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 17.6,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\peoplesuniversity_edu_in_4fa3f2cb5f5c.html",
+  "entities": {
+    "hospital_names": [
+      "People's Hospital",
+      "Apollo Sage Hospital"
+    ],
+    "specialties": [],
+    "departments": [],
+    "phones": [
+      "108"
+    ],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [],
+    "currency_inr_values": [
+      1.0,
+      2.5,
+      50.0,
+      90000.0
+    ],
+    "price_ranges": [
+      {
+        "min": 1.2,
+        "max": 90000.0,
+        "currency": "INR"
+      },
+      {
+        "min": 1.0,
+        "max": 1.5,
+        "currency": "INR"
+      },
+      {
+        "min": 2.5,
+        "max": 3.5,
+        "currency": "INR"
+      }
+    ],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [
+      "Dialysis"
+    ],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "content_hash": "2fd0daacc31ca9e98fc9e722f8481ce3c9cda1fb5d841e9aaea97535e22fab40",
+  "canonical_source": "https://peoplesuniversity.edu.in/",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\peoplesuniversity_edu_in_4fa3f2cb5f5c.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_4fa3f2cb5f5c3448.json"
+}

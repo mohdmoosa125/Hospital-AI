@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:25:32.187425+00:00",
-  "validated_at": "2026-12-21T05:26:46.448528+00:00",
+  "validated_at": "2026-12-25T12:53:11.060053+00:00",
   "sha256": "9e4f682c416a7c203402da82634a3ca4012aa3c1987048062efb6d3ec5642fd5",
   "size_bytes": 151004,
   "file_kind": "html",
@@ -51,6 +51,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "b858c17b3324f07ab4267bcbf3d77a103d76df5f4da58162e47b32255755fc2f",
+  "canonical_source": "https://anuppur.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\anuppur_nic_in_hospitals_9e4f682c416a.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_9e4f682c416a7c20.json"
 }

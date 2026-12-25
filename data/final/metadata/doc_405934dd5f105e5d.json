@@ -1,0 +1,59 @@
+{
+  "document_id": "doc_405934dd5f105e5d",
+  "title": "Headache | MedlinePlus",
+  "category": "medical_guidelines",
+  "organization": "U.S. National Library of Medicine (Public Domain)",
+  "source_url": "https://medlineplus.gov/healthtopics.html",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "public_domain",
+  "publication_date": "",
+  "downloaded_at": "2026-12-25T12:55:20.078009+00:00",
+  "validated_at": "2026-12-25T12:55:37.657986+00:00",
+  "sha256": "405934dd5f105e5d66ed88d212ba2f270b322e5863fea956467644b1256ef4f0",
+  "size_bytes": 110096,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 6192,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 96.5,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 17.5,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\medlineplus_gov_headache_405934dd5f10.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [
+      "Pediatric",
+      "Ophthalmology"
+    ],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [
+      "https://medlineplus.gov/headache.html"
+    ],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "MEDICAL ENCYCLOPEDIA"
+    ]
+  },
+  "content_hash": "5527ff25882e0c92091386cc98495d8a0b2ac157ce6f9cd89649b0f4295514a7",
+  "canonical_source": "https://medlineplus.gov/headache.html",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\medlineplus_gov_headache_405934dd5f10.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_405934dd5f105e5d.json"
+}

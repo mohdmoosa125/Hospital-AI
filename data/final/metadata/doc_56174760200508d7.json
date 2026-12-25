@@ -10,7 +10,7 @@
   "license_status": "public_domain",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:25:37.538729+00:00",
-  "validated_at": "2026-12-21T05:26:47.022725+00:00",
+  "validated_at": "2026-12-25T12:53:14.386911+00:00",
   "sha256": "56174760200508d709f45db4d3ff846e6a63844cc7bc3c6cf2bd4371a9a96bd7",
   "size_bytes": 41533,
   "file_kind": "html",
@@ -71,6 +71,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "5cbe9f7eea15099d4522f341e4020cd0f59d2f980f02e0b750161c4160df819f",
+  "canonical_source": "https://medlineplus.gov/lab-tests/electrocardiogram/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\diagnostics\\medlineplus_gov_electrocardiogram_561747602005.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_56174760200508d7.json"
 }

@@ -77,8 +77,15 @@ class OpenRouterGateway:
             "errors": 0,
         }
 
+    def _is_local_ollama(self) -> bool:
+        base = model_config.get_base_url().lower()
+        return base.startswith(("http://127.0.0.1", "http://localhost"))
+
     def is_configured(self) -> bool:
-        return bool(model_config.get_api_key() and model_config.get_base_url().startswith("https://"))
+        base = model_config.get_base_url()
+        if self._is_local_ollama():
+            return bool(model_config.get_primary_model())
+        return bool(model_config.get_api_key() and base.startswith("https://"))
 
     def _rate_limit(self) -> None:
         elapsed = time.monotonic() - self._last_request_ts
@@ -114,15 +121,17 @@ class OpenRouterGateway:
         self.usage_stats["requests"] += 1
         key = model_config.get_api_key()
         base = model_config.get_base_url()
-        if not key or not base.startswith("https://"):
+        is_local = self._is_local_ollama()
+        if not is_local and (not key or not base.startswith("https://")):
             self.usage_stats["fallbacks"] += 1
             return LLMResponse(text="", mode="rag_local", error="openrouter_api_key_unset")
 
-        # Sanitize outbound user/context messages for privacy
-        safe_msgs = [
-            {**m, "content": sanitize_outbound_prompt(str(m.get("content") or ""))}
-            for m in messages
-        ]
+        # Scrub PII for remote OpenRouter calls; local Ollama never leaves the machine
+        safe_msgs = (
+            messages
+            if is_local
+            else [{**m, "content": sanitize_outbound_prompt(str(m.get("content") or ""))} for m in messages]
+        )
 
         cache_key = hashlib.sha256(
             json.dumps(
@@ -147,7 +156,7 @@ class OpenRouterGateway:
                 )
 
         headers = {
-            "Authorization": f"Bearer {key}",
+            "Authorization": f"Bearer {key or 'ollama'}",
             "Content-Type": "application/json",
             "HTTP-Referer": "https://aarogyam.local",
             "X-Title": "Aarogyam Healthcare Navigator POC",
@@ -236,11 +245,11 @@ class OpenRouterGateway:
         context_lines: list[str] = []
         if structured_text:
             context_lines.append(f"[Structured Catalog Record]: {structured_text}")
-        for idx, c in enumerate(citations[:5], start=1):
+        for idx, c in enumerate(citations[:3], start=1):
             page = f"p.{c['page_number']}" if c.get("page_number") else ""
+            snip = str(c.get("snippet") or "")[:280]
             context_lines.append(
-                f"[{idx}] Title: {c.get('title')} {page} | Org: {c.get('organization')} | "
-                f"URL: {c.get('source_url')} | Excerpt: {c.get('snippet')}"
+                f"[{idx}] {c.get('title')} {page} | {snip}"
             )
         context_block = "\n".join(context_lines) if context_lines else "No documents retrieved."
         reply_lang = "Hindi (Devanagari)" if locale == "hi" else "clear simple English (matching Hinglish if user asked in Hinglish)"

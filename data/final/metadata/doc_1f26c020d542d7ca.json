@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:26:02.604616+00:00",
-  "validated_at": "2026-12-21T05:26:47.370000+00:00",
+  "validated_at": "2026-12-25T12:53:16.820158+00:00",
   "sha256": "1f26c020d542d7caacb9f706193f9c1cc1d7d40a45efe264d8db6f17dcb12833",
   "size_bytes": 228474,
   "file_kind": "html",
@@ -56,6 +56,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "acf5adb60392423a7c3f7682609250c294aac02d989e2698eb2562d68653a5a2",
+  "canonical_source": "https://rajgarh.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\rajgarh_nic_in_hospitals_1f26c020d542.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_1f26c020d542d7ca.json"
 }

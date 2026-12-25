@@ -159,9 +159,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Balaghat, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 21.817277,
+    "longitude": 80.181977,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -172,7 +172,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=Trauma+Center+%28Unit%29+Balaghat+Balaghat+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=Trauma+Center+%28Unit%29+Balaghat+Balaghat+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "Trauma Center, NH543K, Balaghat, Balagat Tahsil, Balaghat, Madhya Pradesh, 481001, India"
   },
   {
     "hospital_id": "MP-BAR-008",
@@ -659,9 +661,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Bhind, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 26.565864,
+    "longitude": 78.782723,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -672,7 +674,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=DISTRICT+HOSPITAL+BHIND+Bhind+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=DISTRICT+HOSPITAL+BHIND+Bhind+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "District Hospital Bhind, NH719, Bikrampura, Bhind, Bhind Nagar Tahsil, Bhind, Madhya Pradesh, 477001, India"
   },
   {
     "hospital_id": "MP-BHI-028",
@@ -795,9 +799,9 @@
     "state": "Madhya Pradesh",
     "locality": "Saket Nagar",
     "address": "Saket Nagar, Bhopal, Madhya Pradesh 462020",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 23.209851,
+    "longitude": 77.456069,
+    "coordinate_status": "osm_geocoded_approx",
     "coordinate_source_url": null,
     "specialties": [
       "General Medicine",
@@ -842,7 +846,9 @@
     "phone": "+91-0755-298260",
     "email": null,
     "opd_timings": "Mon–Fri: Registration ~8:00 AM – 12:00 PM | Consultation ~9:00 AM – 4:00 PM (advance online booking via ors.gov.in). Routine OPD closed Sundays.",
-    "emergency_timings": "24x7 Emergency Services"
+    "emergency_timings": "24x7 Emergency Services",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "AIIMS, Habibganj Overbridge Ramp, Durga Nagar Slums, Bhopal, Huzur Tahsil, Bhopal, Madhya Pradesh, 462001, India"
   },
   {
     "hospital_id": "BPL-BANSAL",
@@ -1027,9 +1033,11 @@
     "verification_status": "verified_public_profile",
     "doctors": null,
     "map_search": "https://www.google.com/maps/search/?api=1&query=Chirayu+Medical+College+%26+Hospital+Bhopal+Madhya+Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only"
+    "latitude": 23.268806,
+    "longitude": 77.30813,
+    "coordinate_status": "osm_geocoded_approx",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "Chirayu Medical College and Hospital, Bhopal Bypass Rd, Bhaunri, Bhopal, Huzur Tahsil, Bhopal, Madhya Pradesh, 462030, India"
   },
   {
     "hospital_id": "BPL-HAMIDIA",
@@ -1041,9 +1049,9 @@
     "state": "Madhya Pradesh",
     "locality": "Royal Market",
     "address": "Sultania Road, Royal Market, Peer Gate Area, Bhopal, Madhya Pradesh 462001",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 23.25922,
+    "longitude": 77.392116,
+    "coordinate_status": "osm_geocoded_approx",
     "coordinate_source_url": null,
     "specialties": [
       "General Medicine",
@@ -1081,7 +1089,9 @@
     "phone": "+91-755-4050450 / +91-755-2540590",
     "email": null,
     "opd_timings": "Mon–Sat: Registration ~8:00 AM – 11:30 AM / 12:00 PM | Consultation ~9:00 AM – 2:00 PM (closed Sundays & gazetted holidays). Department unit rosters posted on-site.",
-    "emergency_timings": "24x7 Emergency Services"
+    "emergency_timings": "24x7 Emergency Services",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "Gandhi Medical College and Hamidia Hospital, VIP road, Peer Gate Area, Ibrahimpura, Bhopal, Huzur Tahsil, Bhopal, Madhya Pradesh, 462001, India"
   },
   {
     "hospital_id": "BPL-JK",
@@ -1239,9 +1249,11 @@
     "verification_status": "verified_public_profile",
     "doctors": null,
     "map_search": "https://www.google.com/maps/search/?api=1&query=Narmada+Hospital+%28Narmada+Trauma+Centre%29+Bhopal+Madhya+Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only"
+    "latitude": 23.217648,
+    "longitude": 77.439161,
+    "coordinate_status": "osm_geocoded_approx",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "Narmada Advance Trauma and Critical care Institute, GG Flyover, Arera Colony, Bhopal, Huzur Tahsil, Bhopal, Madhya Pradesh, 462016, India"
   },
   {
     "hospital_id": "BPL-NATIONAL",
@@ -1304,9 +1316,11 @@
     "verification_status": "verified_public_profile",
     "doctors": null,
     "map_search": "https://www.google.com/maps/search/?api=1&query=Noble+Multispeciality+Hospital+Bhopal+Madhya+Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only"
+    "latitude": 23.1614,
+    "longitude": 77.470554,
+    "coordinate_status": "osm_geocoded_approx",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "Noble Multispeciality Hospital, NH46, Bhopal, Ratanpur, Huzur Tahsil, Bhopal, Madhya Pradesh, 462026, India"
   },
   {
     "hospital_id": "BPL-PEOPLES",
@@ -1385,9 +1399,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Bhopal, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 23.209343,
+    "longitude": 77.458455,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -1398,7 +1412,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=All+India+Institute+of+Medical+Sciences+%2CBhopal+Bhopal+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=All+India+Institute+of+Medical+Sciences+%2CBhopal+Bhopal+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "All India Institute of Medical Sciences (AIIMS), Bhopal, Habibganj Overbridge Ramp, Durga Nagar Slums, Bhopal, Huzur Tahsil, Bhopal, Madhya Pradesh, 462020, Ind"
   },
   {
     "hospital_id": "MP-BHO-031",
@@ -1435,9 +1451,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Bhopal, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 23.209343,
+    "longitude": 77.458455,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -1448,7 +1464,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=All+India+Institute+of+Medical+Sciences+Bhopal+Bhopal+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=All+India+Institute+of+Medical+Sciences+Bhopal+Bhopal+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "All India Institute of Medical Sciences (AIIMS), Bhopal, Habibganj Overbridge Ramp, Durga Nagar Slums, Bhopal, Huzur Tahsil, Bhopal, Madhya Pradesh, 462020, Ind"
   },
   {
     "hospital_id": "MP-BHO-033",
@@ -1485,9 +1503,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Bhopal, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 23.223509,
+    "longitude": 77.446765,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -1498,7 +1516,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=Kasturba+Hospital+Bhopal+Bhopal+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=Kasturba+Hospital+Bhopal+Bhopal+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "Kasturba Hospitals, MD3119, Habibganj, Bhopal, Huzur Tahsil, Bhopal, Madhya Pradesh, 462024, India"
   },
   {
     "hospital_id": "MP-BUR-035",
@@ -1560,9 +1580,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Chhatarpur, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 24.90797,
+    "longitude": 79.584236,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -1573,7 +1593,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=District+Hospital+Chhatarpur+Chhatarpur+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=District+Hospital+Chhatarpur+Chhatarpur+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "District Hospital Chhatarpur, Panna Khajuraho Road, Chhatarpur, Chhatarpur Nagar Tahsil, Chhatarpur, Madhya Pradesh, 471001, India"
   },
   {
     "hospital_id": "MP-CHH-038",
@@ -1610,9 +1632,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Chhindwara, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 22.059763,
+    "longitude": 78.946301,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -1623,7 +1645,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=Vasan+Eye+Care+Chhindwara+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=Vasan+Eye+Care+Chhindwara+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "Vasan Eye Care Hospital, MD4223, Chhindwara, Chhindwara Tahsil, Chhindwara, Madhya Pradesh, 480001, India"
   },
   {
     "hospital_id": "MP-DAM-040",
@@ -1685,9 +1709,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Damoh, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 23.83316,
+    "longitude": 79.440706,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -1698,7 +1722,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=District+Hospital%2C+Damoh+Damoh+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=District+Hospital%2C+Damoh+Damoh+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "District Hospital Blood Bank - Damoh, NH34, Damoh, Danyantinagar Tahsil, Damoh, Madhya Pradesh, 470661, India"
   },
   {
     "hospital_id": "MP-DAT-043",
@@ -1785,9 +1811,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Dewas, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 22.962211,
+    "longitude": 76.048227,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -1798,7 +1824,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=District+Hospital%2C+Dewas+Dewas+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=District+Hospital%2C+Dewas+Dewas+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "District Hospital Blood Bank - Dewas, Devas - Ujjain Highway, Dewas, Dewas Nagar Tahsil, Dewas, Madhya Pradesh, 455001, India"
   },
   {
     "hospital_id": "MP-DHA-047",
@@ -2060,9 +2088,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Dindori, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 22.946009,
+    "longitude": 81.075174,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -2073,7 +2101,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=District+Hospital+Dindori+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=District+Hospital+Dindori+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "District Hospital Dindori, NH45, Dindori, Dindori Tahsil, Dindori, Madhya Pradesh, 481880, India"
   },
   {
     "hospital_id": "MP-GUN-058",
@@ -2085,9 +2115,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Guna, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 24.648554,
+    "longitude": 77.302988,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -2098,7 +2128,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=Ashirwad+Hospital+Guna+Guna+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=Ashirwad+Hospital+Guna+Guna+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "Ashirwad Hospital, SH54, Guna, Guna NagarTahsil, Guna, Madhya Pradesh, 473001, India"
   },
   {
     "hospital_id": "MP-GWA-059",
@@ -2185,9 +2217,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Gwalior, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 26.191627,
+    "longitude": 78.160652,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -2198,7 +2230,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=Jaya+Arogya+Hospital+Gwalior+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=Jaya+Arogya+Hospital+Gwalior+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "Jaya Arogya Hospital Group, Naya Bazzar, Kampoo, Gwalior, Madhya Pradesh, 474009, India"
   },
   {
     "hospital_id": "MP-GWA-063",
@@ -2310,9 +2344,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Harda, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 22.369811,
+    "longitude": 77.223693,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -2323,7 +2357,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=CHC+Timarni+Harda+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=CHC+Timarni+Harda+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "CHC Timarni, SH67, Timarni, Timurni, Chhidgaon, Rehatgarh Tahsil, Harda, Madhya Pradesh, 461228, India"
   },
   {
     "hospital_id": "MP-HAR-068",
@@ -2460,9 +2496,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Jabalpur, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 23.161976,
+    "longitude": 79.936508,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -2473,7 +2509,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=Jabalpur+Hospital+%26+Research+Centre+Jabalpur+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=Jabalpur+Hospital+%26+Research+Centre+Jabalpur+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "Jabalpur Hospital Research Centre, Dr Barat Road, Jabalpur, Adhartal Tahsil, Jabalpur, Madhya Pradesh, 482002, India"
   },
   {
     "hospital_id": "MP-JAB-074",
@@ -2510,9 +2548,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Jabalpur, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 23.170774,
+    "longitude": 79.92873,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -2523,7 +2561,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=National+Hospital%2C+Jabalpur+Jabalpur+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=National+Hospital%2C+Jabalpur+Jabalpur+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "National Hospital, Jabalpur, Jabalpur Flyover, Vijay Nagar, Jabalpur, Adhartal Tahsil, Jabalpur, Madhya Pradesh, 482002, India"
   },
   {
     "hospital_id": "MP-JAB-076",
@@ -2585,9 +2625,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Jabalpur, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 23.184972,
+    "longitude": 79.908766,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -2598,7 +2638,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=Shalby+Hospital%2C+Jabalpur+Jabalpur+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=Shalby+Hospital%2C+Jabalpur+Jabalpur+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "Shalby Hospital, Jabalpur, Kachnar Road, Jabalpur, Adhartal Tahsil, Jabalpur, Madhya Pradesh, 482002, India"
   },
   {
     "hospital_id": "MP-JHA-079",
@@ -2660,9 +2702,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Katni, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 23.841236,
+    "longitude": 80.391847,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -2673,7 +2715,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=Dharmlok+Hospital+Katni+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=Dharmlok+Hospital+Katni+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "Dharmlok Hospital, SH63, Katni, Murwara, Katni Nagar, Katni, Madhya Pradesh, 483501, India"
   },
   {
     "hospital_id": "MP-KAT-082",
@@ -2735,9 +2779,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Katni, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 23.839672,
+    "longitude": 80.396872,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -2748,7 +2792,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=Katni+Nursing+Home+Katni+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=Katni+Nursing+Home+Katni+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "Katni Nursing Home, SH63, Katni, Murwara, Katni Nagar, Katni, Madhya Pradesh, 483501, India"
   },
   {
     "hospital_id": "MP-KAT-085",
@@ -3210,9 +3256,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Mandsaur, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 24.068986,
+    "longitude": 75.073903,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -3223,7 +3269,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=Mewar+Orthopedic+Hospital+Mandsaur+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=Mewar+Orthopedic+Hospital+Mandsaur+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "Mewar Orthopedic Hospital, SH58, Mandsaur, Mandsaur Nagar Tahsil, Mandsaur, Madhya Pradesh, 458001, India"
   },
   {
     "hospital_id": "MP-MAU-104",
@@ -4110,9 +4158,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Raisen, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 23.104239,
+    "longitude": 77.522216,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -4123,7 +4171,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=Govt.+Hospital%2C+Mandideep+Raisen+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=Govt.+Hospital%2C+Mandideep+Raisen+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "Government Hospital Mandideep, NH46, Mandideep, Goharganj Tahsil, Raisen, Madhya Pradesh, 462046, India"
   },
   {
     "hospital_id": "MP-RAJ-140",
@@ -4360,9 +4410,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Rewa, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 24.531,
+    "longitude": 81.302569,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -4373,7 +4423,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=City+Hospital+Rewa+Rewa+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=City+Hospital+Rewa+Rewa+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "City Hospital, Rewa, Dr. Mukta Sharma, Jail Road, Rewa, Huzur Tahsil, Rewa, Madhya Pradesh, 486001, India"
   },
   {
     "hospital_id": "MP-REW-150",
@@ -4435,9 +4487,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Rewa, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 24.539392,
+    "longitude": 81.314932,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -4448,7 +4500,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=Rewa+Hospital+and+Research+Centre+Rewa+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=Rewa+Hospital+and+Research+Centre+Rewa+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "Rewa Hospital and Research Centre, Allahabad Road, Saman, Rewa, Huzur Tahsil, Rewa, Madhya Pradesh, 486001, India"
   },
   {
     "hospital_id": "MP-REW-153",
@@ -4460,9 +4514,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Rewa, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 24.533524,
+    "longitude": 81.297327,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -4473,7 +4527,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=Sanjay+Gandhi+Memorial+Hospital+Rewa+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=Sanjay+Gandhi+Memorial+Hospital+Rewa+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "Sanjay Gandhi Memorial Hospital, Sanjay Gandhi Hospital Road, Rewa, Huzur Tahsil, Rewa, Madhya Pradesh, 486001, India"
   },
   {
     "hospital_id": "MP-REW-154",
@@ -4560,9 +4616,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Sagar, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 23.864363,
+    "longitude": 78.801767,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -4573,7 +4629,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=Bansal+Hospital+Sagar+Sagar+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=Bansal+Hospital+Sagar+Sagar+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "Bansal Hospital, NH934, Makronya, Sagar, Sagar Nagar Tahsil, Sagar, Madhya Pradesh, 470004, India"
   },
   {
     "hospital_id": "MP-SAG-158",
@@ -4585,9 +4643,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Sagar, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 23.820946,
+    "longitude": 78.754363,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -4598,7 +4656,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=Bundelkhand+Medical+College+Sagar+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=Bundelkhand+Medical+College+Sagar+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "Bundelkhand medical college & Hospital, Jyotesh Pandey Road, Tilli, Sagar, Sagar Nagar Tahsil, Sagar, Madhya Pradesh, 470001, India"
   },
   {
     "hospital_id": "MP-SAG-159",
@@ -4660,9 +4720,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Satna, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 24.585805,
+    "longitude": 80.857749,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -4673,7 +4733,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=Birla+Hospital%2C+Satna+Satna+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=Birla+Hospital%2C+Satna+Satna+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "Birla Vikas Hospital, Satna Bypass, Bela, Raghurajnagar Nagareey Tahsil, Satna, Madhya Pradesh, 485001, India"
   },
   {
     "hospital_id": "MP-SAT-162",
@@ -4935,9 +4997,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Singrauli, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 24.108772,
+    "longitude": 82.641744,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -4948,7 +5010,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=NEHRU+SHATABDI+CHIKITSALAYA+Singrauli+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=NEHRU+SHATABDI+CHIKITSALAYA+Singrauli+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "Nehru Jan shatabdi Chikitsalaya Blood Bank, NH39, Vindhyanagar, Waidhan, Singrauli, Singrauli Tahsil, Singrauli, Madhya Pradesh, 486661, India"
   },
   {
     "hospital_id": "MP-SIN-173",
@@ -4960,9 +5024,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Singrauli, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 24.092537,
+    "longitude": 82.655716,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -4973,7 +5037,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=NTPC+Hospital+Vindhyanagar+Singrauli+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=NTPC+Hospital+Vindhyanagar+Singrauli+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "NTPC Vindhyanagar Hospital, NH39, Vindhyanagar, Waidhan, Singrauli, Singrauli Tahsil, Singrauli, Madhya Pradesh, 486886, India"
   },
   {
     "hospital_id": "MP-TIK-174",
@@ -5160,9 +5226,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Ujjain, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 23.168299,
+    "longitude": 75.795616,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -5173,7 +5239,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=Pushpa+Mission+Hospital+Ujjain+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=Pushpa+Mission+Hospital+Ujjain+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "Pushpa Mission Hospital, Dewas - Ujjain Highway, Freeganj, Ujjain, Ujjain NagarTahsil, Ujjain, Madhya Pradesh, 456010, India"
   },
   {
     "hospital_id": "MP-UMA-182",
@@ -5260,9 +5328,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Vidisha, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 24.1184,
+    "longitude": 78.042536,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -5273,7 +5341,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=CHC+Kurwai+Vidisha+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=CHC+Kurwai+Vidisha+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "CHC Kurwai, MD2903, kurwai, Korwai, Mandi Bamora, Kurwai Tahsil, Vidisha, Madhya Pradesh, 464224, India"
   },
   {
     "hospital_id": "MP-VID-186",
@@ -5385,9 +5455,9 @@
     "state": "Madhya Pradesh",
     "locality": null,
     "address": "Vidisha, Madhya Pradesh",
-    "latitude": null,
-    "longitude": null,
-    "coordinate_status": "address_only",
+    "latitude": 23.805386,
+    "longitude": 78.196147,
+    "coordinate_status": "osm_geocoded_approx",
     "specialties": [],
     "facilities": [
       "OPD"
@@ -5398,7 +5468,9 @@
     "phone": null,
     "email": null,
     "doctors": null,
-    "map_search": "https://www.google.com/maps/search/?api=1&query=CHC+Tyonda+Vidisha+Madhya+Pradesh"
+    "map_search": "https://www.google.com/maps/search/?api=1&query=CHC+Tyonda+Vidisha+Madhya+Pradesh",
+    "coordinate_source": "OpenStreetMap Nominatim (© OpenStreetMap contributors, ODbL); approximate, confirm on arrival",
+    "coordinate_match": "CHC Tyonda, MD2912, Teonda, Murara, Tyonda Tahsil, Vidisha, Madhya Pradesh, 464331, India"
   },
   {
     "hospital_id": "MP-VID-191",

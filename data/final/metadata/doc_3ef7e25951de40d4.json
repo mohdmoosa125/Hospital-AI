@@ -10,7 +10,7 @@
   "license_status": "open_access",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:25:46.212011+00:00",
-  "validated_at": "2026-12-21T05:26:47.588576+00:00",
+  "validated_at": "2026-12-25T12:53:19.195368+00:00",
   "sha256": "3ef7e25951de40d4d826c1bb5a4f42452285acfc2a160f07ce49d5d0812ea442",
   "size_bytes": 226777,
   "file_kind": "html",
@@ -61,6 +61,8 @@
       "6 October 2026"
     ]
   },
+  "content_hash": "3d808842ebeb4e1f52e62cf50744594f1fc999645b49829943b6df8be6378c57",
+  "canonical_source": "https://www.who.int/news-room/fact-sheets/detail/hypertension",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\www_who_int_hypertension_3ef7e25951de.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_3ef7e25951de40d4.json"
 }

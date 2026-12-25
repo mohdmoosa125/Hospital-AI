@@ -10,7 +10,7 @@
   "license_status": "public_domain",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:26:09.973143+00:00",
-  "validated_at": "2026-12-21T05:26:47.239234+00:00",
+  "validated_at": "2026-12-25T12:53:16.012355+00:00",
   "sha256": "47ed56080fa49454a6c3d3b272bb2cdd61ff88e5c8e129640e17ebf9257e40bd",
   "size_bytes": 175440,
   "file_kind": "html",
@@ -62,6 +62,8 @@
       "MEDICAL ENCYCLOPEDIA"
     ]
   },
+  "content_hash": "a3268f69790a5c9d429f1f0e26373bc4bd2e45ac2936e14640694e236240c2ca",
+  "canonical_source": "https://medlineplus.gov/stroke.html",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\medlineplus_gov_stroke_47ed56080fa4.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_47ed56080fa49454.json"
 }

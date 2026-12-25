@@ -1,0 +1,61 @@
+{
+  "document_id": "doc_4230476e84623c63",
+  "title": "Autosomal dominant optic atrophy and cataract: MedlinePlus Genetics",
+  "category": "medical_guidelines",
+  "organization": "U.S. National Library of Medicine (Public Domain)",
+  "source_url": "https://medlineplus.gov/healthtopics.html",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "public_domain",
+  "publication_date": "",
+  "downloaded_at": "2026-12-25T12:50:53.664832+00:00",
+  "validated_at": "2026-12-25T12:53:13.511051+00:00",
+  "sha256": "4230476e84623c63166fa6496dcbf6335c82ff69aa205c05bb48cfb63a525147",
+  "size_bytes": 41113,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 8804,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 91.7,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 12.5,
+    "source_authority": 19.2,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\medlineplus_gov_autosomal-dominant-optic-atrophy-and-cataract_4230476e8462.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [
+      "https://medlineplus.gov/genetics/condition/autosomal-dominant-optic-atrophy-and-cataract/"
+    ],
+    "pin_codes": [
+      "101774"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [
+      "cataract"
+    ],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "2013 Dec;50(12):848-58. doi: 10.1136/jmedgenet-2013-101774. Epub 2013 Oct 17.",
+      "MEDICAL ENCYCLOPEDIA"
+    ]
+  },
+  "content_hash": "2bcda6ba5bb1ff6a176c47bc5c41d36cf381514938b3e0c99f633d82fa5ba611",
+  "canonical_source": "https://medlineplus.gov/genetics/condition/autosomal-dominant-optic-atrophy-and-cataract/",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\medlineplus_gov_autosomal-dominant-optic-atrophy-and-cataract_4230476e8462.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_4230476e84623c63.json"
+}

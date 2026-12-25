@@ -1,0 +1,89 @@
+{
+  "document_id": "doc_ff809aa58c250521",
+  "title": "Doctors - Bansal Hospital Bhopal",
+  "category": "hospitals",
+  "organization": "Bansal Hospital Bhopal",
+  "source_url": "https://bansalhospital.com/",
+  "state": "Madhya Pradesh",
+  "city": "Bhopal",
+  "language": "en",
+  "license_status": "permission_not_confirmed_research_only",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T06:11:57.629653+00:00",
+  "validated_at": "2026-12-25T12:53:11.406776+00:00",
+  "sha256": "ff809aa58c250521c87ff6515e619a8a08a786546a478ceed1b2e8825642d0d5",
+  "size_bytes": 279196,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 12130,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 97.6,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 17.6,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\bansalhospital_com_doctors_ff809aa58c25.html",
+  "entities": {
+    "hospital_names": [
+      "Bansal Hospital"
+    ],
+    "specialties": [
+      "Cardiology",
+      "Neurology",
+      "Neurosurgery",
+      "Internal Medicine",
+      "Gastroenterology",
+      "Nephrology",
+      "Radiology",
+      "Urology",
+      "Pediatrics",
+      "Paediatrics",
+      "Paediatric",
+      "Orthopedic",
+      "Orthopedics",
+      "ENT",
+      "Oncology",
+      "Anaesthesiology",
+      "Dentistry",
+      "Ophthalmology",
+      "Obstetrics",
+      "Gynaecology",
+      "Pediatric",
+      "Dermatology",
+      "Gynecology",
+      "Pathology"
+    ],
+    "departments": [
+      "Dr Farhat Khan Consultant - Department"
+    ],
+    "phones": [],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [
+      "USG",
+      "MRI",
+      "Echocardiogram"
+    ],
+    "procedures": [
+      "Angioplasty",
+      "Radiotherapy",
+      "Caesarean"
+    ],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "content_hash": "f703426d8896a8aa544e62825e88f3dfe5087f08b312747fd15367c684b7711f",
+  "canonical_source": "https://bansalhospital.com/doctors/",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\bansalhospital_com_doctors_ff809aa58c25.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_ff809aa58c250521.json"
+}

@@ -10,7 +10,7 @@
   "license_status": "open_access",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:25:53.431231+00:00",
-  "validated_at": "2026-12-21T05:26:47.501427+00:00",
+  "validated_at": "2026-12-25T12:53:18.052443+00:00",
   "sha256": "7a925505abf928fee0c2f398ad3e459fdddff05c2a7b6f2c81524931ea26e2df",
   "size_bytes": 223882,
   "file_kind": "html",
@@ -64,6 +64,8 @@
       "2 May 2023"
     ]
   },
+  "content_hash": "691cc20bf108ca2506d214f951032568704c2aaae697bc552cb51fc9ad654ee2",
+  "canonical_source": "https://www.who.int/news-room/fact-sheets/detail/asthma",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\www_who_int_asthma_7a925505abf9.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_7a925505abf928fe.json"
 }

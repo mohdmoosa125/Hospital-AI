@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:26:08.628467+00:00",
-  "validated_at": "2026-12-21T05:26:47.428437+00:00",
+  "validated_at": "2026-12-25T12:53:17.111388+00:00",
   "sha256": "256a3eddc0ace28201df766f3d5dccd21f85f795d830ce214f6c52f992626288",
   "size_bytes": 149728,
   "file_kind": "html",
@@ -55,6 +55,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "eaccf3be2e37d9dc6e76a3655420d6606df21edc4c330d32a7ce75e7c09a9d06",
+  "canonical_source": "https://sidhi.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\sidhi_nic_in_hospitals_256a3eddc0ac.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_256a3eddc0ace282.json"
 }

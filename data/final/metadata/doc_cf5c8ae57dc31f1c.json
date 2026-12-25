@@ -1,0 +1,80 @@
+{
+  "document_id": "doc_cf5c8ae57dc31f1c",
+  "title": "Contact R.K. Hospital Bhopal | Call 0755-4260605 | Indrapuri",
+  "category": "pricing",
+  "organization": "R.K. Hospital and Research Centre",
+  "source_url": "https://www.rkhospital.com/contact",
+  "state": "ALL",
+  "city": "National",
+  "language": "en",
+  "license_status": "permission_not_confirmed_research_only",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:38:49.459535+00:00",
+  "validated_at": "2026-12-25T12:53:17.803366+00:00",
+  "sha256": "cf5c8ae57dc31f1c3717d57db454fbeec7ee4663dcbc997edbca5526543b3d4e",
+  "size_bytes": 79894,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 2398,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 94.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 14.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\www_rkhospital_com_contact_cf5c8ae57dc3.html",
+  "entities": {
+    "hospital_names": [
+      "R.K. Hospital"
+    ],
+    "specialties": [
+      "General Surgery",
+      "Pathology"
+    ],
+    "departments": [
+      "in Standard OPD",
+      "Hours View Sunday OPD",
+      "Evening OPD",
+      "inpatient room & recovery ward"
+    ],
+    "phones": [
+      "07554260605",
+      "9826038183"
+    ],
+    "emails": [
+      "r_k_hospital.bhopal@yahoo.co.in"
+    ],
+    "urls": [],
+    "pin_codes": [
+      "462022"
+    ],
+    "currency_inr_values": [
+      500.0
+    ],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [
+      "ultrasound",
+      "X-Ray",
+      "ECG"
+    ],
+    "procedures": [
+      "Endoscopy",
+      "Laparoscopic Surgery"
+    ],
+    "room_categories": [
+      "ICU"
+    ],
+    "document_ids": [],
+    "headings": []
+  },
+  "content_hash": "1618e3582bb1d505c9bc13e1844e03546c64786a56259f1a286f10d987a30ad6",
+  "canonical_source": "https://www.rkhospital.com/contact",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\www_rkhospital_com_contact_cf5c8ae57dc3.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_cf5c8ae57dc31f1c.json"
+}

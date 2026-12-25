@@ -116,25 +116,34 @@ def rerank_candidates(
         )
         out = dict(c)
         out["rerank_score"] = round(final, 4)
-        out["source_verified"] = bool(meta.get("source_url") and meta.get("document_id"))
+        out["source_verified"] = bool(_http_only(meta.get("source_url")) and meta.get("document_id"))
         scored.append(out)
 
     scored.sort(key=lambda x: x["rerank_score"], reverse=True)
     return scored[:top_k]
 
 
+
+def _http_only(url):
+    """Only real web links are shown as sources (never placeholders such as file names)."""
+    u = str(url or "")
+    return u if u.startswith(("http://", "https://")) else None
+
 class HybridRetriever:
     """Combines ChromaDB vector search + BM25 + metadata filters + RRF + reranking."""
 
-    def __init__(self, store: ChromaVectorStore) -> None:
+    def __init__(self, store: ChromaVectorStore, *, cache_size: int = 256) -> None:
         self.store = store
         self.bm25 = BM25Index()
         self._bm25_ready = False
+        self._cache_size = cache_size
+        self._cache: dict[tuple, dict[str, Any]] = {}
 
     def refresh_bm25(self) -> int:
         items = self.store.export_all_for_bm25()
         self.bm25.build(items)
         self._bm25_ready = True
+        self._cache.clear()
         return len(items)
 
     def retrieve(
@@ -145,19 +154,27 @@ class HybridRetriever:
         district: str | None = None,
         collections: list[str] | None = None,
         top_k: int = 5,
-        candidate_k: int = 12,
+        candidate_k: int = 10,
     ) -> dict[str, Any]:
         if not self._bm25_ready:
             self.refresh_bm25()
+
+        cache_key = (raw_query.strip().lower(), locale, (district or "").lower(), tuple(collections or ()), top_k)
+        cached = self._cache.get(cache_key)
+        if cached is not None:
+            return cached
 
         analyzed = analyze_multilingual_query(raw_query, requested_locale=locale)
         if district and not analyzed.district:
             analyzed.district = district
 
-        target_cols = collections or list(COLLECTIONS)
-        # Search across all requested collections so cross-category info is never missed
+        # Fast path: search preferred collections first (2-3 instead of all 7); fall back if sparse
+        target_cols = collections or (analyzed.preferred_collections if analyzed.preferred_collections else list(COLLECTIONS))
         vec_hits = self.store.query(analyzed.expanded_query, collections=target_cols, top_k=candidate_k)
         bm25_hits = self.bm25.search(analyzed.expanded_query, top_k=candidate_k, collections=set(target_cols))
+        if len(vec_hits) + len(bm25_hits) < top_k and collections is None and len(target_cols) < len(COLLECTIONS):
+            vec_hits = self.store.query(analyzed.expanded_query, collections=list(COLLECTIONS), top_k=candidate_k)
+            bm25_hits = self.bm25.search(analyzed.expanded_query, top_k=candidate_k, collections=set(COLLECTIONS))
 
         fused = reciprocal_rank_fusion([vec_hits, bm25_hits], k=60)
         ranked = rerank_candidates(analyzed, fused, top_k=top_k)
@@ -168,7 +185,7 @@ class HybridRetriever:
                 "document_id": (r.get("metadata") or {}).get("document_id"),
                 "title": (r.get("metadata") or {}).get("document_title"),
                 "organization": (r.get("metadata") or {}).get("organization"),
-                "source_url": (r.get("metadata") or {}).get("source_url"),
+                "source_url": _http_only((r.get("metadata") or {}).get("source_url")),
                 "page_number": (r.get("metadata") or {}).get("page_number"),
                 "section": (r.get("metadata") or {}).get("section"),
                 "collection": r.get("collection"),
@@ -183,7 +200,7 @@ class HybridRetriever:
             for r in ranked
         ]
 
-        return {
+        out = {
             "query": raw_query,
             "detected_language": analyzed.detected_language,
             "reply_locale": analyzed.reply_locale,
@@ -198,3 +215,7 @@ class HybridRetriever:
             "results": ranked,
             "citations": citations,
         }
+        if len(self._cache) >= self._cache_size:
+            self._cache.pop(next(iter(self._cache)))
+        self._cache[cache_key] = out
+        return out

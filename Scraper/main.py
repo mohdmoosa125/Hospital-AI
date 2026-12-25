@@ -48,14 +48,26 @@ def build_pipeline(cfg: dict) -> ValidationPipeline:
         reports_root=BASE_DIR / paths.get("reports", "Scraper/reports"),
         approve_threshold=float(val.get("approve_threshold", 65.0)),
         quarantine_threshold=float(val.get("quarantine_threshold", 40.0)),
+        near_dup_threshold=float(val.get("duplicate_similarity_threshold", 0.90)),
         enable_ocr=bool(val.get("enable_ocr_fallback", True)),
         ocr_lang=str(val.get("ocr_languages", "eng+hin")),
     )
 
 
+def _use_os_trust_store() -> None:
+    """Verify TLS against the OS certificate store (corporate/AV interception roots). Never disables verification."""
+    try:
+        import truststore  # optional dependency
+
+        truststore.inject_into_ssl()
+    except Exception:
+        pass
+
+
 def main(argv: list[str] | None = None) -> int:
+    _use_os_trust_store()
     parser = argparse.ArgumentParser(description="Aarogyam Healthcare Scraper & Validation Pipeline")
-    parser.add_argument("--mode", choices=["list-sources", "crawl", "ingest-local", "validate", "all"], required=True)
+    parser.add_argument("--mode", choices=["list-sources", "crawl", "ingest-local", "validate", "validate-incremental", "all"], required=True)
     parser.add_argument("--category", default=None, help="Filter sources by category")
     parser.add_argument("--max-sources", type=int, default=5, help="Max sources to crawl per run")
     parser.add_argument("--max-pdfs-per-page", type=int, default=3, help="Max linked PDFs per crawled page")
@@ -118,6 +130,11 @@ def main(argv: list[str] | None = None) -> int:
         rep_dir.mkdir(parents=True, exist_ok=True)
         (rep_dir / "crawl_report.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
         print(json.dumps({k: v for k, v in summary.items() if k != "results"}, indent=2))
+
+    if args.mode == "validate-incremental":
+        report = build_pipeline(cfg).run_incremental()
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+        return 0
 
     if args.mode in ("validate", "all"):
         pipeline = build_pipeline(cfg)

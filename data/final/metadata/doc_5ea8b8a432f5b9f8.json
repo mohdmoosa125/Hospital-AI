@@ -10,7 +10,7 @@
   "license_status": "public_domain",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:26:03.712927+00:00",
-  "validated_at": "2026-12-21T05:26:46.855756+00:00",
+  "validated_at": "2026-12-25T12:53:13.444263+00:00",
   "sha256": "5ea8b8a432f5b9f8c3782fabee50b5628116e628660167d7da7c0f4a9c770175",
   "size_bytes": 81146,
   "file_kind": "html",
@@ -57,6 +57,8 @@
       "MEDICAL ENCYCLOPEDIA"
     ]
   },
+  "content_hash": "57b7e265e1909237e3188c8b561098e51156e1a20f19b61df8e9c97815a863b0",
+  "canonical_source": "https://medlineplus.gov/appendicitis.html",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\medlineplus_gov_appendicitis_5ea8b8a432f5.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_5ea8b8a432f5b9f8.json"
 }

@@ -1,0 +1,69 @@
+{
+  "document_id": "doc_5d4fcd128842e428",
+  "title": "MedlinePlus: Medical Tests",
+  "category": "medical_guidelines",
+  "organization": "U.S. National Library of Medicine (Public Domain)",
+  "source_url": "https://medlineplus.gov/healthtopics.html",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "public_domain",
+  "publication_date": "",
+  "downloaded_at": "2026-12-25T12:50:39.805727+00:00",
+  "validated_at": "2026-12-25T12:53:15.509922+00:00",
+  "sha256": "5d4fcd128842e42859c54a2174079b47776e350b05fa40b74233ed47b617c799",
+  "size_bytes": 86333,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 8032,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 99.2,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 19.2,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\medlineplus_gov_lab-tests_5d4fcd128842.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [
+      "https://medlineplus.gov/lab-tests/"
+    ],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [
+      "Glucose",
+      "Biopsy",
+      "Complete Blood Count",
+      "CBC",
+      "Ultrasound",
+      "Electrocardiogram",
+      "Hemoglobin",
+      "HbA1c",
+      "TSH"
+    ],
+    "procedures": [
+      "Biopsy"
+    ],
+    "room_categories": [],
+    "document_ids": [
+      "CA-125",
+      "Gonorrhea"
+    ],
+    "headings": []
+  },
+  "content_hash": "0f222a5200a976c2c0dfea65fe92b4026c244346a3c7d0df73ced9435f4a176e",
+  "canonical_source": "https://medlineplus.gov/lab-tests/",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\medlineplus_gov_lab-tests_5d4fcd128842.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_5d4fcd128842e428.json"
+}

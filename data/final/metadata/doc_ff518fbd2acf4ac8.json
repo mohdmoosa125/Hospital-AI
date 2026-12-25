@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:26:16.313495+00:00",
-  "validated_at": "2026-12-21T05:26:46.788317+00:00",
+  "validated_at": "2026-12-25T12:53:12.944380+00:00",
   "sha256": "ff518fbd2acf4ac8724c9ae2813f64391c0f084207f7ae0d30868b30e696ddf1",
   "size_bytes": 252399,
   "file_kind": "html",
@@ -57,6 +57,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "891d8d77898e0daea62509f8da23423839a5b75d8d82da013271e5c10c9790bd",
+  "canonical_source": "https://jabalpur.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\jabalpur_nic_in_hospitals_ff518fbd2acf.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_ff518fbd2acf4ac8.json"
 }

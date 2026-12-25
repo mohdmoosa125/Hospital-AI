@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:25:28.679857+00:00",
-  "validated_at": "2026-12-21T05:26:46.443082+00:00",
+  "validated_at": "2026-12-25T12:53:10.978168+00:00",
   "sha256": "83dd302f97cc1cac0eae6ff9397d6410d568ce644c068cd29b45f5909a90887d",
   "size_bytes": 147109,
   "file_kind": "html",
@@ -56,6 +56,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "d552d89acecabdb4d385e495c132039829f61e2265023f34430a41c9488ed423",
+  "canonical_source": "https://agarmalwa.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\agarmalwa_nic_in_hospitals_83dd302f97cc.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_83dd302f97cc1cac.json"
 }

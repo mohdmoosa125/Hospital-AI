@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:26:22.666045+00:00",
-  "validated_at": "2026-12-21T05:26:47.389020+00:00",
+  "validated_at": "2026-12-25T12:53:16.931290+00:00",
   "sha256": "39b93dfda9eebfbc16957ed43cb51aa71e85af03387757355c9be22a9c0a5ecb",
   "size_bytes": 171624,
   "file_kind": "html",
@@ -62,6 +62,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "8869cbb86d5da06a57e3a6cacf0e928cc0f58d36c04ead63505e0c0fc5d893ad",
+  "canonical_source": "https://sagar.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\sagar_nic_in_hospitals_39b93dfda9ee.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_39b93dfda9eebfbc.json"
 }

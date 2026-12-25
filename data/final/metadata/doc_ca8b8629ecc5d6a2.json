@@ -10,7 +10,7 @@
   "license_status": "public_domain",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:26:01.924220+00:00",
-  "validated_at": "2026-12-21T05:26:46.921756+00:00",
+  "validated_at": "2026-12-25T12:53:13.761560+00:00",
   "sha256": "ca8b8629ecc5d6a24a56bc9d7dfee0f5c395953d4cb120738319af9cdd55437e",
   "size_bytes": 115655,
   "file_kind": "html",
@@ -55,6 +55,8 @@
       "MEDICAL ENCYCLOPEDIA"
     ]
   },
+  "content_hash": "47eac8c3559075dfc63388285b60c953750026b77bf9f80232115c94c238b40b",
+  "canonical_source": "https://medlineplus.gov/cataract.html",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\medlineplus_gov_cataract_ca8b8629ecc5.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_ca8b8629ecc5d6a2.json"
 }

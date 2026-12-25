@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:26:17.534253+00:00",
-  "validated_at": "2026-12-21T05:26:46.771136+00:00",
+  "validated_at": "2026-12-25T12:53:12.762181+00:00",
   "sha256": "ef503b8e0e11ef1f4c88c646fcae5713b7d8412f8a017eff4147b8e98e9dd646",
   "size_bytes": 179352,
   "file_kind": "html",
@@ -62,6 +62,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "fb91c0e658a4ed36bfeb373e87662162d4c4ea89c5a2f894d6bd352fee281032",
+  "canonical_source": "https://gwalior.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\gwalior_nic_in_hospitals_ef503b8e0e11.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_ef503b8e0e11ef1f.json"
 }

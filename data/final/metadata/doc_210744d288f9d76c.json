@@ -10,7 +10,7 @@
   "license_status": "open_access",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:25:50.383831+00:00",
-  "validated_at": "2026-12-21T05:26:47.558805+00:00",
+  "validated_at": "2026-12-25T12:53:18.578222+00:00",
   "sha256": "210744d288f9d76ccecb3ca72fc4e9ef85a2bdb820ede68b4bfd796cc5abfc34",
   "size_bytes": 239892,
   "file_kind": "html",
@@ -69,6 +69,8 @@
       "21 December 2023"
     ]
   },
+  "content_hash": "a9b04235b34b1723affe5ec96532eaa7f9952ab99f295124964d38ffa3707ffa",
+  "canonical_source": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\www_who_int_dengue-and-severe-dengue_210744d288f9.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_210744d288f9d76c.json"
 }

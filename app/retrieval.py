@@ -840,6 +840,30 @@ class GuideRetriever:
         wants_proximity = _matches_any(combined, PROXIMITY_PATTERNS) or wants_nearest_ctx
         is_followup_ref = wants_compare_ctx or wants_total_ctx or wants_nearest_ctx or _matches_any(norm_raw, FOLLOWUP_SAME_DISTRICT_PATTERNS)
 
+        # Out of scope: nothing healthcare-related recognised -> honest "no data" reply (never a guessed estimate)
+        if (not (resolved_service or resolved_specialty or explicit_district or mentioned_hospitals or explicit_budget or is_followup_ref or wants_cheapest)
+                and not re.search(r"ayushman|pm-?jay|cghs|scheme|yojana|योजना|insurance|bima|बीमा|bill|बिल|plan|budget|bajat|card|कार्ड|niramayam", combined, re.I)):
+            from app.care_assistant import classify as _care_classify
+            if _care_classify(raw_query if isinstance(raw_query, str) else norm_raw) == "off_topic":
+                return {
+                    "action": "out_of_scope", "intent": None, "locale": eff_locale, "similarity": None,
+                    "approved_text": (
+                        "क्षमा करें, हमारे पास इस विषय का डेटा नहीं है। मैं एक स्वास्थ्य सहायक हूँ — मैं अस्पताल, डॉक्टर, विभाग, "
+                        "स्वास्थ्य सुविधाएँ, इलाज का खर्च और सरकारी स्वास्थ्य योजनाओं की जानकारी दे सकता हूँ। कृपया स्वास्थ्य से जुड़ा प्रश्न पूछें।"
+                        if eff_locale == "hi"
+                        else "Sorry, we don't have data on that. I'm a specialist healthcare assistant: I can help with hospitals, "
+                             "doctors, medical departments, healthcare facilities, treatment costs and government health schemes. "
+                             "Please ask a healthcare-related question."
+                    ),
+                    "cited_ids": [], "source_urls": [], "evidence_cards": [],
+                    "alternatives": [
+                        {"intent": "provider_search", "label": INTENT_LABELS["provider_search"][eff_locale]},
+                        {"intent": "cost_estimate", "label": INTENT_LABELS["cost_estimate"][eff_locale]},
+                    ],
+                    "target_tab": None, "resolved_service": None, "resolved_specialty": None, "corrections": corrections,
+                    "context": _ctx(None, previous_district, None, None, previous_hospitals or []),
+                }
+
         active_district = explicit_district or (previous_district if (is_followup_ref or (not explicit_district and previous_district and previous_intent)) else None) or "Bhopal"
         active_service = resolved_service or (previous_service if (wants_compare_ctx or wants_total_ctx) else None)
         d_info = get_district_info(active_district)
@@ -920,7 +944,7 @@ class GuideRetriever:
                 pool = [
                     f for f in facilities
                     if (not spec_pick or spec_pick in (f.get("specialties") or []))
-                    and (not explicit_district or f.get("district") == explicit_district)
+                    and (not (explicit_district or active_district) or f.get("district") == (explicit_district or active_district))
                 ]
             if distances_km and pool:
                 geocoded = [f for f in pool if f.get("latitude") is not None and f["hospital_id"] in distances_km]
@@ -974,8 +998,8 @@ class GuideRetriever:
                     if eff_locale == "hi"
                     else "Please clarify which chest X-ray view you need: PA view or AP & lateral view. Their published rates differ and are never mixed."
                 ),
-                "cited_ids": ["BPL-XR_CHEST_PA", "RK-XR_CHEST_PA", "BPL-XR_CHEST_AP_LAT", "RK-XR_CHEST_AP_LAT"] if is_bpl else [],
-                "source_urls": ["https://www.rkhospital.com/cost/x-ray-cost-in-bhopal"] if is_bpl else ([d_info["nic_url"]] if d_info else []),
+                "cited_ids": [],  # no chest X-ray tariffs in the verified dataset: cite nothing rather than phantom IDs
+                "source_urls": [d_info["nic_url"]] if d_info else [],
                 "evidence_cards": [],
                 "alternatives": [
                     {"intent": "cost_estimate", "query": f"Chest X-ray PA view cost in {active_district}", "label": "छाती एक्स-रे — PA व्यू" if eff_locale == "hi" else "Chest X-ray — PA view"},

@@ -10,7 +10,7 @@
   "license_status": "permission_not_confirmed_research_only",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:26:38.184653+00:00",
-  "validated_at": "2026-12-21T05:26:46.672497+00:00",
+  "validated_at": "2026-12-25T12:53:12.117841+00:00",
   "sha256": "422aabdce875e4806ff03def3757227aa5af3485587286e8ce1c4580e98ab8c6",
   "size_bytes": 168638,
   "file_kind": "html",
@@ -74,6 +74,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "2676db9f7517e775f8e06c586198592090ecc20cd20adfa386cbe370bac625c3",
+  "canonical_source": "https://bansalhospital.com/departments/orthopedics/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\bansalhospital_com_orthopedics_422aabdce875.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_422aabdce875e480.json"
 }

@@ -1,0 +1,72 @@
+{
+  "document_id": "doc_f0129ff7ca050e5b",
+  "title": "Central Government Health Scheme",
+  "category": "pricing",
+  "organization": "Central Government Health Scheme, MoHFW",
+  "source_url": "https://cghs.mohfw.gov.in/",
+  "state": "ALL",
+  "city": "National",
+  "language": "en",
+  "license_status": "official_public_reference",
+  "publication_date": "",
+  "downloaded_at": "2026-12-25T13:18:06.926915+00:00",
+  "validated_at": "2026-12-25T13:20:53.064828+00:00",
+  "sha256": "f0129ff7ca050e5b561b147dcbd9c35a7f49bd31b16771e97cfcedce210ba90d",
+  "size_bytes": 130822,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 4734,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 99.4,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 19.4,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\cghs_mohfw_gov_in_f0129ff7ca05.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [
+      "NON-NABH SUPER SPECIALITY Select Ward",
+      "Type Select Ward General Ward",
+      "Semi-Private Ward Private Ward",
+      "Panel Heading Select Ward",
+      "MRC User Manual User Manual for OPD",
+      "Select Ward Type General Ward",
+      "Classification Tier Facility Ward"
+    ],
+    "phones": [
+      "18001803024",
+      "18002088900"
+    ],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [
+      "General Ward",
+      "Semi-Private Ward",
+      "Private Ward"
+    ],
+    "document_ids": [],
+    "headings": [
+      "NON-NABH",
+      "SUPER SPECIALITY",
+      "HFR ID",
+      "NON STC"
+    ]
+  },
+  "content_hash": "33844215a4fe137dc66a6cf1f0cd2911d64c4d337d2b695b210b554dac365e53",
+  "canonical_source": "https://cghs.mohfw.gov.in/",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\cghs_mohfw_gov_in_f0129ff7ca05.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_f0129ff7ca050e5b.json"
+}

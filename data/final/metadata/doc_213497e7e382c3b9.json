@@ -1,0 +1,135 @@
+{
+  "document_id": "doc_213497e7e382c3b9",
+  "title": "Cashless Hospitals in Bhopal (132) | Network & PPN List 2026",
+  "category": "hospitals",
+  "organization": "MC Healthcare Insurance Services",
+  "source_url": "https://mchealthcareinsuranceservices.com/cashless-hospitals/bhopal/",
+  "state": "Madhya Pradesh",
+  "city": "Bhopal",
+  "language": "en",
+  "license_status": "permission_not_confirmed_research_only",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:46:36.129087+00:00",
+  "validated_at": "2026-12-25T12:53:13.290748+00:00",
+  "sha256": "213497e7e382c3b9ba2737e98b539c7e1fb5287af91fa95f47e25764863200ef",
+  "size_bytes": 109596,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 26690,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 94.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 14.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\mchealthcareinsuranceservices_com_bhopal_213497e7e382.html",
+  "entities": {
+    "hospital_names": [
+      "Apollo Sage Hospital",
+      "Bansal Hospital",
+      "Chirayu Medical College",
+      "Narmada Trauma Centre",
+      "Noble MultiSpeciality Hospital",
+      "Peoples Care Hospital",
+      "Peoples General Hospital",
+      "Peoples Hospital",
+      "R.K. Hospital",
+      "RK Hospital"
+    ],
+    "specialties": [
+      "Gastroenterology",
+      "Urology"
+    ],
+    "departments": [
+      "Cashless Apollo Sage Hospital A Unit",
+      "Cashless Bansal Hospital A Unit",
+      "Cashless Bels Hospital Unit",
+      "Hospital And Multispeciality Unit",
+      "Gut Gi And Liver Hospital A Unit",
+      "Cashless Miracles Hospital Unit",
+      "Cashless Neo Gastroplus A Unit",
+      "Sagar Multispeciality Hospital A Unit"
+    ],
+    "phones": [
+      "108",
+      "9300712423",
+      "9926370527",
+      "8959640889",
+      "8875020154",
+      "8357998767",
+      "7554086010",
+      "9893226375",
+      "8435503777",
+      "9560018994",
+      "6363948331",
+      "7000051700",
+      "8438860957",
+      "7987281437",
+      "9977093456",
+      "9827145436",
+      "8085153802",
+      "9827224463",
+      "7999237189",
+      "9893086699"
+    ],
+    "emails": [
+      "narinder.khanna@mchealthcareinsuranceservices.com"
+    ],
+    "urls": [],
+    "pin_codes": [
+      "462042",
+      "462003",
+      "462016",
+      "462001",
+      "462018",
+      "462021",
+      "462026",
+      "462030",
+      "462022",
+      "462039",
+      "462023",
+      "462011",
+      "461001",
+      "462043",
+      "462038",
+      "466445",
+      "462041",
+      "462025",
+      "462037",
+      "462024"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [
+      "30 September 2026",
+      "98/3-99"
+    ],
+    "diagnostic_tests": [],
+    "procedures": [
+      "Endoscopy"
+    ],
+    "room_categories": [],
+    "document_ids": [
+      "No-01",
+      "Mig-14"
+    ],
+    "headings": [
+      "24 By 7 Rudraksha Multispeciality Hospital Pvt. Ltd",
+      "17 Patel Nagar Raisen Road In Front Of Oriental College",
+      "60 Sahyog Vihar, Near Shahpura Thana",
+      "73 TAJUL MASJID ROAD MOTIA TALAB BHOPAL",
+      "11 Meel, Near IPS School, Main Hoshangabad Road",
+      "347 Mandakini Colony Kolar Road",
+      "19 A Ratnagiri, Raisen Road"
+    ]
+  },
+  "content_hash": "ba43c1b74a2708f166afbc45d00dfc732c502bbabb0a4684add9428de0a95b9c",
+  "canonical_source": "https://mchealthcareinsuranceservices.com/cashless-hospitals/bhopal/",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\mchealthcareinsuranceservices_com_bhopal_213497e7e382.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_213497e7e382c3b9.json"
+}

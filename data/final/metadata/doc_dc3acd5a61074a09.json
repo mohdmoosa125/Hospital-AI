@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:24:04.487132+00:00",
-  "validated_at": "2026-12-21T05:26:47.413060+00:00",
+  "validated_at": "2026-12-25T12:53:17.032214+00:00",
   "sha256": "dc3acd5a61074a0992141e9bfca033fbf9da7acf8895cafe752f57d8bb9bebfe",
   "size_bytes": 149569,
   "file_kind": "html",
@@ -53,6 +53,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "0e651ef584d38421228c110f823a9aad32c1024ea1635cb5b599e2333ab72dc4",
+  "canonical_source": "https://shahdol.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\shahdol_nic_in_hospitals_dc3acd5a6107.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_dc3acd5a61074a09.json"
 }

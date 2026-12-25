@@ -27,10 +27,8 @@ try:
 except ImportError:  # pragma: no cover
     Image = None  # type: ignore[assignment]
 
-try:
-    import pytesseract
-except ImportError:  # pragma: no cover
-    pytesseract = None  # type: ignore[assignment]
+# Document OCR is deliberately out of scope (MVP exclusion list): bills are checked from pasted
+# text or .txt/.csv files only. Fraud checks are limited to arithmetic and duplicate charges.
 
 # Clearly labelled [SYNTHETIC] sample bills for safe testing & demos
 SYNTHETIC_BILL_SAMPLES: list[dict[str, Any]] = [
@@ -134,7 +132,7 @@ PII_PATTERNS = (
 
 
 def is_ocr_available() -> bool:
-    return bool(Image is not None and pytesseract is not None and shutil.which("tesseract"))
+    return False  # OCR excluded from scope
 
 
 def render_synthetic_bill_png(sample_id: str) -> bytes:
@@ -192,19 +190,6 @@ def _normalize_service_key(desc: str) -> str | None:
             if len(a) >= 4 and sc > best_score:
                 best_sk, best_score = sk, sc
     return best_sk if best_score >= 88 else None
-
-
-def extract_text_from_image_bytes(raw_bytes: bytes) -> str:
-    if not is_ocr_available():
-        raise RuntimeError(
-            "Local Tesseract OCR binary is not installed on this host. "
-            "Paste bill text, upload a .txt/.csv bill, or test a synthetic sample."
-        )
-    assert Image is not None and pytesseract is not None
-    with Image.open(io.BytesIO(raw_bytes)) as img:
-        gray = img.convert("L")
-        text = pytesseract.image_to_string(gray, lang="eng")
-    return text or ""
 
 
 def parse_bill_text(raw_text: str) -> dict[str, Any]:
@@ -452,6 +437,17 @@ def analyze_bill_text(
                 "(उप-योग + कर − छूट) से भिन्न है। बिलिंग डेस्क से स्पष्टीकरण लें।"
             ),
         })
+
+    # Informational government benchmark (CGHS 2025 ceiling for the district's city tier).
+    try:
+        from app import reference_rates
+
+        for item in items:
+            ref = reference_rates.best_match(item.get("description") or "", district)
+            if ref:
+                item["cghs_reference"] = ref
+    except Exception:  # reference data is optional
+        pass
 
     return {
         "engine_used": engine,

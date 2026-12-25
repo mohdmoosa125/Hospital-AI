@@ -10,7 +10,7 @@
   "license_status": "open_access",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:25:44.294682+00:00",
-  "validated_at": "2026-12-21T05:26:47.580576+00:00",
+  "validated_at": "2026-12-25T12:53:18.694514+00:00",
   "sha256": "5aaa83604dc09ef8db765a8fe211409274a3e07bfcd9b6aa0df407f8c095321a",
   "size_bytes": 226861,
   "file_kind": "html",
@@ -70,6 +70,8 @@
       "4 November 2026"
     ]
   },
+  "content_hash": "d888e8bb720d7c41e71e2ed77067e2ab759fe49dc68f05d22fc20b4bdb4f35bc",
+  "canonical_source": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\www_who_int_diabetes_5aaa83604dc0.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_5aaa83604dc09ef8.json"
 }

@@ -1,0 +1,101 @@
+{
+  "document_id": "doc_d00462644076b003",
+  "title": "Gandhi Medical College (GMC), Bhopal Contact No. | India Customer Care",
+  "category": "hospitals",
+  "organization": "India Customer Care",
+  "source_url": "https://www.indiacustomercare.com/gandhi-medical-college-gmc-bhopal-contact-no",
+  "state": "Madhya Pradesh",
+  "city": "Bhopal",
+  "language": "en",
+  "license_status": "permission_not_confirmed_research_only",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:46:18.701880+00:00",
+  "validated_at": "2026-12-25T12:53:17.537134+00:00",
+  "sha256": "d00462644076b00384971876776bcc09f5f3812dab1d4fa5e3213a1ae6e78a26",
+  "size_bytes": 30002,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 5541,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 94.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 14.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\www_indiacustomercare_com_gandhi-medical-college-gmc-bhopal-contact-no_d00462644076.html",
+  "entities": {
+    "hospital_names": [
+      "Hamidia Hospital"
+    ],
+    "specialties": [
+      "Cardiology",
+      "Dentistry",
+      "Dermatology",
+      "Obstetrics",
+      "Gynaecology",
+      "Ophthalmology",
+      "Orthopedics",
+      "Paediatrics",
+      "Pediatric",
+      "Psychiatry",
+      "Anesthesiology",
+      "Emergency Medicine",
+      "Pathology"
+    ],
+    "departments": [
+      "Hospitals OPD",
+      "Schedule Hamidia Hospital OPD",
+      "Department OPD",
+      "TB Hospital OPD"
+    ],
+    "phones": [
+      "07555234101",
+      "07555234100",
+      "07552577365",
+      "108",
+      "07555257602",
+      "07552778434",
+      "07552646789",
+      "07555256303",
+      "07552540590",
+      "9303123849",
+      "07554050000",
+      "07554050500",
+      "07552541376",
+      "07554050002",
+      "9479971506",
+      "07554050042",
+      "07552665749",
+      "07552551719",
+      "07552550186",
+      "07554075389"
+    ],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [
+      "462001",
+      "482003"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [
+      "7 October 2026"
+    ],
+    "diagnostic_tests": [],
+    "procedures": [
+      "Radiotherapy"
+    ],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "content_hash": "3a00a49aacbac71f49635572d0bc32515f5f83f7850ffa2ede0631383494e75e",
+  "canonical_source": "https://www.indiacustomercare.com/gandhi-medical-college-gmc-bhopal-contact-no",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\www_indiacustomercare_com_gandhi-medical-college-gmc-bhopal-contact-no_d00462644076.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_d00462644076b003.json"
+}

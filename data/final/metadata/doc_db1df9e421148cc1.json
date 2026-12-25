@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:25:35.135519+00:00",
-  "validated_at": "2026-12-21T05:26:46.475839+00:00",
+  "validated_at": "2026-12-25T12:53:11.193201+00:00",
   "sha256": "db1df9e421148cc15bf5949484ea0117a116ce3ddae1b47b6a8c42edf17d41ee",
   "size_bytes": 159111,
   "file_kind": "html",
@@ -49,6 +49,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "1e74c6dad1e0f0ec5fc95057bfaf759b26557421de71cfb21934c72d705534e9",
+  "canonical_source": "https://balaghat.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\balaghat_nic_in_hospitals_db1df9e42114.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_db1df9e421148cc1.json"
 }

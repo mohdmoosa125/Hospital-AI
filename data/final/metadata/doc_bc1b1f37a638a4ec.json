@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:25:44.591398+00:00",
-  "validated_at": "2026-12-21T05:26:46.760757+00:00",
+  "validated_at": "2026-12-25T12:53:12.694071+00:00",
   "sha256": "bc1b1f37a638a4ec9b825c5209dd87e7e144b95952797be31d495309fa2dc4e1",
   "size_bytes": 126443,
   "file_kind": "html",
@@ -52,6 +52,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "b8b0771011f78d9d44a96853ca1ade498c22c95c835ed5759a7110c5fa3a232b",
+  "canonical_source": "https://dindori.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\dindori_nic_in_hospitals_bc1b1f37a638.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_bc1b1f37a638a4ec.json"
 }

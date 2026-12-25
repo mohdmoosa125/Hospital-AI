@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:26:24.442286+00:00",
-  "validated_at": "2026-12-21T05:26:47.389321+00:00",
+  "validated_at": "2026-12-25T12:53:16.955102+00:00",
   "sha256": "6e33c1fe8402d590f8b864b4a9675504fa9ee87a75552e2cfcb286a223652be2",
   "size_bytes": 194057,
   "file_kind": "html",
@@ -59,6 +59,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "d0027457682d8769d5c8e530bde4af29f0fee3f5b33bc52bf037ae0ad285baee",
+  "canonical_source": "https://satna.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\satna_nic_in_hospitals_6e33c1fe8402.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_6e33c1fe8402d590.json"
 }

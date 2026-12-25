@@ -1663,6 +1663,7 @@ function renderGuideResult(res) {
   if (res.action === "emergency") { cls = "notice-err"; heading = t("asst_head_emerg"); }
   else if (res.action === "block_pii") { cls = "notice-err"; heading = t("asst_head_pii"); }
   else if (res.action === "refuse_clinical" || res.action === "urgent_clinical_advice") { cls = "notice-warn"; heading = t("asst_head_refuse"); }
+  else if (res.action === "out_of_scope") { cls = "notice-warn"; heading = t("asst_head_out_of_scope"); }
   else if (res.action === "clarify" || res.action === "clarify_service") { cls = "notice-warn"; heading = t("asst_head_clarify"); }
 
   const corrHtml = (res.corrections || []).length
@@ -2016,6 +2017,79 @@ function bindVoice() {
   const chat = { start: el("voice-input"), stop: el("voice-stop"), status: el("voice-status") };
   let surface = chat;
   const panel = el("home-conversation");
+  const micButtons = ["hero-mic", "voice-input", "home-start"].map(el).filter(Boolean);
+  // Visual proof the microphone works: idle | requesting | listening | hearing | thinking | speaking
+  // Full-screen voice overlay: orb + bars react to the real microphone level (analysed locally, never recorded).
+  const vo = { root: el("voice-overlay"), orb: el("vo-orb"), bars: [...document.querySelectorAll("#vo-bars .vo-bar")],
+    status: el("vo-status"), text: el("vo-transcript"), close: el("vo-close") };
+  const viz = { stream: null, ctx: null, analyser: null, data: null, raf: 0, live: false };
+  async function vizStart() {
+    if (viz.stream || !navigator.mediaDevices?.getUserMedia) return;
+    try {
+      viz.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+      const AC = window.AudioContext || window.webkitAudioContext;
+      viz.ctx = new AC();
+      const src = viz.ctx.createMediaStreamSource(viz.stream);
+      viz.analyser = viz.ctx.createAnalyser();
+      viz.analyser.fftSize = 256;
+      viz.analyser.smoothingTimeConstant = 0.75;
+      src.connect(viz.analyser);
+      viz.data = new Uint8Array(viz.analyser.frequencyBinCount);
+      vizLoop();
+    } catch { vizStop(); } // permission denied etc.: CSS-only animation still runs
+  }
+  function vizLoop() {
+    viz.raf = requestAnimationFrame(vizLoop);
+    if (!viz.analyser || !viz.live) return;
+    viz.analyser.getByteFrequencyData(viz.data);
+    const n = vo.bars.length, usable = Math.floor(viz.data.length * 0.6);
+    let total = 0;
+    for (let i = 0; i < n; i++) {
+      const from = Math.floor((i / n) * usable), to = Math.floor(((i + 1) / n) * usable);
+      let sum = 0;
+      for (let j = from; j < to; j++) sum += viz.data[j];
+      const level = Math.min(1, sum / Math.max(1, to - from) / 170);
+      total += level;
+      vo.bars[(i * 3) % n].style.transform = `scaleY(${(0.18 + level * 1.5).toFixed(3)})`;
+    }
+    const avg = total / n;
+    vo.orb.style.transform = `scale(${(1 + avg * 0.55).toFixed(3)})`;
+    vo.root.style.setProperty("--vo-level", avg.toFixed(3));
+  }
+  function vizStop() {
+    cancelAnimationFrame(viz.raf);
+    viz.stream?.getTracks().forEach(tr => tr.stop());
+    viz.ctx?.close().catch(() => {});
+    Object.assign(viz, { stream: null, ctx: null, analyser: null, data: null, raf: 0, live: false });
+  }
+  function resetVizStyles() {
+    vo.orb.style.transform = "";
+    vo.bars.forEach(b => { b.style.transform = ""; });
+  }
+  const voStatus = { requesting: "voice_listening", listening: "voice_listening", hearing: "voice_listening",
+    thinking: "asst_searching", speaking: "voice_speaking" };
+  if (vo.close) vo.close.onclick = () => endVoice();
+  vo.root?.addEventListener("keydown", e => { if (e.key === "Escape") endVoice(); });
+  function setMic(stateName) {
+    for (const b of micButtons) {
+      b.dataset.mic = stateName;
+      b.classList.toggle("mic-live", stateName !== "idle");
+    }
+    if (!vo.root) return;
+    if (stateName === "idle") {
+      vo.root.hidden = true;
+      vo.root.dataset.state = "idle";
+      vizStop();
+      resetVizStyles();
+      return;
+    }
+    if (vo.root.hidden) { vo.root.hidden = false; vo.text.textContent = ""; vo.close.focus(); }
+    vo.root.dataset.state = stateName;
+    vo.status.textContent = t(voStatus[stateName] || "voice_listening");
+    viz.live = stateName === "listening" || stateName === "hearing";
+    if (!viz.live) resetVizStyles();
+    if (stateName === "requesting") vizStart();
+  }
   function openPanel() {
     panel.hidden = false;
     el("home-voice").setAttribute("aria-expanded", "true");
@@ -2042,6 +2116,7 @@ function bindVoice() {
       controls.status.textContent = !supported ? t("voice_unavailable") : "";
     }
     surface.status.textContent = message;
+    setMic("idle");
   }
   function listen(id) {
     if (!active || id !== session) return;
@@ -2049,13 +2124,21 @@ function bindVoice() {
     recognition = mic;
     mic.lang = state.locale === "hi" ? "hi-IN" : "en-IN";
     let words = "";
-    mic.onresult = event => { words = event.results[0][0].transcript.trim(); };
+    mic.onaudiostart = () => { if (id === session) setMic("listening"); };
+    mic.onspeechstart = () => { if (id === session) setMic("hearing"); };
+    mic.onspeechend = () => { if (id === session) setMic("listening"); };
+    mic.interimResults = true;
+    mic.onresult = event => {
+      words = Array.from(event.results).map(r => r[0].transcript).join("").trim();
+      if (vo.text) vo.text.textContent = words;
+    };
     mic.onerror = () => { if (id === session) finish(t("voice_error")); };
     mic.onend = async () => {
       if (id !== session) return;
       recognition = null;
       if (!words || words.length > 300) return finish(t("voice_error"));
       surface.status.textContent = t("asst_searching");
+      setMic("thinking");
       if (surface === home) el("hero-search-input").value = words;
       const result = await submitGuide(words);
       if (id !== session) return;
@@ -2067,6 +2150,7 @@ function bindVoice() {
       }
       reply.lang = mic.lang;
       surface.status.textContent = t("voice_read");
+      setMic("speaking");
       reply.onerror = () => { if (id === session) finish(t("voice_error")); };
       reply.onend = () => {
         if (id !== session) return;
@@ -2076,6 +2160,7 @@ function bindVoice() {
       synth.speak(reply);
     };
     surface.status.textContent = t("voice_listening");
+    setMic("requesting");
     try { mic.start(); } catch { finish(t("voice_error")); }
   }
   endVoice = () => finish(supported ? "" : t("voice_unavailable"));
@@ -2342,40 +2427,4 @@ async function init() {
 
 init();
 
-const reportForm = document.getElementById("report-form");
-const reportOutput = document.getElementById("report-output");
-let reportRequest;
-reportForm.addEventListener("reset", () => {
-  reportRequest?.abort();
-  reportOutput.replaceChildren();
-});
-reportForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const file = document.getElementById("report-file").files[0];
-  const button = reportForm.querySelector(".btn-primary");
-  reportRequest = new AbortController();
-  button.disabled = true;
-  reportOutput.textContent = t("asst_searching");
-  try {
-    if (!file || file.size > 2097152) throw new Error();
-    const response = await fetch("/api/medical-documents/summarize?locale=" + state.locale, {
-      method: "POST", body: file, signal: reportRequest.signal,
-      headers: {"Content-Type":"application/pdf", "X-Sample-Consent":"yes"}
-    });
-    if (!response.ok) throw new Error();
-    const data = await response.json();
-    reportOutput.textContent = data.title + " · " + t(data.mode === "openrouter" ? "report_ai" : "report_local");
-    for (const row of data.rows) {
-      const item = document.createElement("p");
-      const value = document.createElement("strong");
-      value.textContent = row.term + " " + row.value;
-      item.append(value, " — " + row.meaning + " · " + t("report_page") + " " + row.page);
-      reportOutput.append(item);
-    }
-    reportOutput.append(t("report_review"));
-  } catch (error) {
-    if (error.name !== "AbortError") reportOutput.textContent = t("report_error");
-  } finally {
-    button.disabled = false;
-  }
-});
+// Medical report summarization was removed: it is on the MVP exclusion list.

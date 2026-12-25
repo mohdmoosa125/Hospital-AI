@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:26:18.999093+00:00",
-  "validated_at": "2026-12-21T05:26:47.445248+00:00",
+  "validated_at": "2026-12-25T12:53:17.210229+00:00",
   "sha256": "758987fe28bc41f826f1352b0dda6c08531bfbffe97aedb4c709be043877aa60",
   "size_bytes": 151823,
   "file_kind": "html",
@@ -57,6 +57,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "47aaac04feca56ee28b1716a4f139dbc627202bcbb9042ca330d9d0acaa18d8c",
+  "canonical_source": "https://ujjain.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\ujjain_nic_in_hospitals_758987fe28bc.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_758987fe28bc41f8.json"
 }

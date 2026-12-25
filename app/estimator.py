@@ -401,7 +401,9 @@ def compute_estimate(
             continue
 
         # Alternative clinician / competing service_key (e.g. H14 four OPD_INTERNAL clinicians!)
-        if (sk, rec_hid) in seen_service_provider or sk in seen_service_keys:
+        # Distinct diagnostic tests (e.g. MRI brain + MRI knee) are separate items, not alternatives;
+        # an identical procedure_id is already blocked above as duplicate_line.
+        if cat != "diagnostic" and ((sk, rec_hid) in seen_service_provider or sk in seen_service_keys):
             _exclude(
                 rec,
                 qty,

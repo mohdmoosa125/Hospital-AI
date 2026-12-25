@@ -10,7 +10,7 @@
   "license_status": "open_access",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:25:59.831622+00:00",
-  "validated_at": "2026-12-21T05:26:47.605871+00:00",
+  "validated_at": "2026-12-25T12:53:19.278156+00:00",
   "sha256": "cd55baab4cc3392ba9863f8926f0b66f0f3b60ccb0d400f3d09d5e695965bca3",
   "size_bytes": 219947,
   "file_kind": "html",
@@ -51,6 +51,8 @@
       "15 July 2026"
     ]
   },
+  "content_hash": "5c0014ecba84c9b29253398e56ae43c91d00a77aaca814f6731c6291d8d6c5bc",
+  "canonical_source": "https://www.who.int/news-room/fact-sheets/detail/immunization-coverage",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\www_who_int_immunization-coverage_cd55baab4cc3.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_cd55baab4cc3392b.json"
 }

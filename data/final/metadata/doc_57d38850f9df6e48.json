@@ -1,0 +1,56 @@
+{
+  "document_id": "doc_57d38850f9df6e48",
+  "title": "World Health Survey Plus - WHO",
+  "category": "medical_guidelines",
+  "organization": "World Health Organization (WHO)",
+  "source_url": "https://www.who.int/news-room/fact-sheets",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "open_access",
+  "publication_date": "",
+  "downloaded_at": "2026-12-25T12:55:05.824216+00:00",
+  "validated_at": "2026-12-25T12:55:38.646101+00:00",
+  "sha256": "57d38850f9df6e4836d69296ab09ba2dd574e47b7f7c4f7343c163679dc4110e",
+  "size_bytes": 206056,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 8558,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 84.6,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 5.0,
+    "source_authority": 19.6,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\www_who_int_world-health-survey-plus_57d38850f9df.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [
+      "29 April 2025"
+    ],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "29 April 2025"
+    ]
+  },
+  "content_hash": "23a63b36170e6ea6ddb001ecec1a86ba994c8472536fb2df2f4f50f08acdc1cc",
+  "canonical_source": "https://www.who.int/data/data-collection-tools/world-health-survey-plus",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\www_who_int_world-health-survey-plus_57d38850f9df.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_57d38850f9df6e48.json"
+}

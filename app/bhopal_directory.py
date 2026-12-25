@@ -31,8 +31,11 @@ def lookup(req, result, district):
     if (district or req.previous_district or "Bhopal").lower() != "bhopal":
         return
     hi = req.locale == "hi"
+    # Follow-up comparisons ("इन दोनों अस्पतालों में कौन सा सस्ता है?") belong to the conversation context, not a new search.
+    if req.previous_hospitals and re.search(r"दोनों|इन में|इनमें|कौन सा|kaun sa|which of (these|them|the two)|both|compare|तुलना|dono", q):
+        return
     named = [r for r in ROWS if re.search(r[3], q)]
-    selected = [r for r in ROWS if "BPL-"+r[0] in req.previous_hospitals]
+    selected = [r for r in ROWS if "BPL-"+r[0].upper() in req.previous_hospitals]
     prior = req.previous_intent == "bhopal_directory"
     mri = bool(MRI.search(q))
     joint = (bool(re.search(r"\bknee\b|घुटन|ghutn|orthop",q)) or req.previous_specialty == "Orthopaedics" and bool(district)) and not mri
@@ -57,7 +60,7 @@ def lookup(req, result, district):
         rows = [r for r in rows if r[0] == "bansal"]
     distances = req.distances_km
     if nearby and distances:
-        rows = sorted(rows,key=lambda r: distances.get("BPL-"+r[0],float("inf")))
+        rows = sorted(rows,key=lambda r: distances.get("BPL-"+r[0].upper(),float("inf")))
     cards, speech = [], []
     for key,name,area,_,source in rows:
         text = area
@@ -87,9 +90,9 @@ def lookup(req, result, district):
                 text = "MRI सेवा और शुल्क की पुष्टि उपलब्ध नहीं है।" if hi else "MRI service and fee unconfirmed."
         elif fee:
             text = "इस सेवा का शुल्क उपलब्ध नहीं है।" if hi else "No sourced fee for that service."
-        if nearby and key in COORDS and "BPL-"+key in distances:
-            text += f" · {distances['BPL-'+key]:.1f} km"
-        cards.append(dict(id="BPL-"+key,name=name,address=area+", Bhopal",specialties=[],fees=fees,price=text,links=links))
+        if nearby and key in COORDS and "BPL-"+key.upper() in distances:
+            text += f" · {distances["BPL-"+key.upper()]:.1f} km"
+        cards.append(dict(id="BPL-"+key.upper(),name=name,address=area+", Bhopal",specialties=[],fees=fees,price=text,links=links))
         speech.append(name+", "+text)
     note = ""
     if nearby and not named:

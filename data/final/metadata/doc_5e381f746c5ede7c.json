@@ -1,0 +1,66 @@
+{
+  "document_id": "doc_5e381f746c5ede7c",
+  "title": "Osteoarthritis | OA | MedlinePlus",
+  "category": "medical_guidelines",
+  "organization": "U.S. National Library of Medicine (Public Domain)",
+  "source_url": "https://medlineplus.gov/healthtopics.html",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "public_domain",
+  "publication_date": "",
+  "downloaded_at": "2026-12-25T12:55:23.032363+00:00",
+  "validated_at": "2026-12-25T12:55:37.891949+00:00",
+  "sha256": "5e381f746c5ede7cb2990510ac280c91c20c38beee1bf1a4e3df067b9098adc3",
+  "size_bytes": 108783,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 8463,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 99.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\medlineplus_gov_osteoarthritis_5e381f746c5e.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [
+      "Radiology",
+      "Orthopaedic"
+    ],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [
+      "https://medlineplus.gov/osteoarthritis.html"
+    ],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [
+      "X-Ray",
+      "MRI"
+    ],
+    "procedures": [
+      "Hip Replacement",
+      "Knee Replacement"
+    ],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "7 Things to Know about Complementary Health Approaches for Osteoarthritis",
+      "MEDICAL ENCYCLOPEDIA"
+    ]
+  },
+  "content_hash": "c3b26442bb807368e0ec56461768fe260aa8e466eba1d6eef7df048b601c13ba",
+  "canonical_source": "https://medlineplus.gov/osteoarthritis.html",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\medlineplus_gov_osteoarthritis_5e381f746c5e.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_5e381f746c5ede7c.json"
+}

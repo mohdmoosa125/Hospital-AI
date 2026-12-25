@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:24:02.481778+00:00",
-  "validated_at": "2026-12-21T05:26:46.789339+00:00",
+  "validated_at": "2026-12-25T12:53:12.993363+00:00",
   "sha256": "4910b1485fc145d4f699d6623adb0469a6adefd0bb5ca469f240501a9587006f",
   "size_bytes": 151908,
   "file_kind": "html",
@@ -55,6 +55,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "caa36b15aa7320039be927cff51070609edaed3f6fc07c020b13d5c71c2f9232",
+  "canonical_source": "https://katni.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\katni_nic_in_hospitals_4910b1485fc1.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_4910b1485fc145d4.json"
 }

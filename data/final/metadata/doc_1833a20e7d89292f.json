@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:23:54.295279+00:00",
-  "validated_at": "2026-12-21T05:26:46.805573+00:00",
+  "validated_at": "2026-12-25T12:53:13.054790+00:00",
   "sha256": "1833a20e7d89292f0ee93438f74378af43a0c00e46757ff65d7107b73a7b5b47",
   "size_bytes": 219145,
   "file_kind": "html",
@@ -69,6 +69,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "3fa078f219eed71867ce54e48bc74332e9061ea5a7b367b99d900af634b42220",
+  "canonical_source": "https://khargone.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\khargone_nic_in_hospitals_1833a20e7d89.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_1833a20e7d89292f.json"
 }

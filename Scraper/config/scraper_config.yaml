@@ -33,7 +33,7 @@ validation:
   min_text_chars_per_page: 40
   min_readable_ratio: 0.70
   duplicate_similarity_threshold: 0.90
-  enable_ocr_fallback: true
+  enable_ocr_fallback: false   # Document OCR is out of MVP scope: scanned PDFs go to pending review
   ocr_languages: "eng+hin"
   require_provenance_url: true
   require_organization: true

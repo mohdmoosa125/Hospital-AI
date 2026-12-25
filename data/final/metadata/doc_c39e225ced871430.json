@@ -10,7 +10,7 @@
   "license_status": "public_domain",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:26:08.150270+00:00",
-  "validated_at": "2026-12-21T05:26:47.087499+00:00",
+  "validated_at": "2026-12-25T12:53:14.972113+00:00",
   "sha256": "c39e225ced8714304a8c753830596639430bab09aab8aabe981cd0dd5d1ea6fb",
   "size_bytes": 159868,
   "file_kind": "html",
@@ -58,6 +58,8 @@
       "MEDICAL ENCYCLOPEDIA"
     ]
   },
+  "content_hash": "f4c17ea393c35d2ae4d2f09e9adc64425b578d0cb50013dafeee46ffdb51fc38",
+  "canonical_source": "https://medlineplus.gov/heartattack.html",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\medlineplus_gov_heartattack_c39e225ced87.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_c39e225ced871430.json"
 }

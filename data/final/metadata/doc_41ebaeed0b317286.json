@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:23:58.382209+00:00",
-  "validated_at": "2026-12-21T05:26:46.822303+00:00",
+  "validated_at": "2026-12-25T12:53:13.093122+00:00",
   "sha256": "41ebaeed0b31728692a42910043442ee89f02b931324417b42117d1e415a5962",
   "size_bytes": 135283,
   "file_kind": "html",
@@ -55,6 +55,8 @@
     ],
     "headings": []
   },
+  "content_hash": "7b2ee97d2f82a39532e482384cf4cf18d675790c6ba6572076ae4cbc5f99af67",
+  "canonical_source": "https://mandsaur.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\mandsaur_nic_in_hospitals_41ebaeed0b31.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_41ebaeed0b317286.json"
 }

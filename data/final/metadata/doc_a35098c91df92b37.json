@@ -10,7 +10,7 @@
   "license_status": "open_access",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:25:55.177656+00:00",
-  "validated_at": "2026-12-21T05:26:47.684793+00:00",
+  "validated_at": "2026-12-25T12:53:19.776777+00:00",
   "sha256": "a35098c91df92b372c48d61aba1b5c718d2cd064e0692fd92402b52847172ed3",
   "size_bytes": 214244,
   "file_kind": "html",
@@ -60,6 +60,8 @@
       "21 December 2023"
     ]
   },
+  "content_hash": "bb606ba9ea3e345bdd38a0dbaa4db9efe9ce53596a25e0dd214cdbb4ae26b457",
+  "canonical_source": "https://www.who.int/news-room/fact-sheets/detail/pneumonia",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\www_who_int_pneumonia_a35098c91df9.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_a35098c91df92b37.json"
 }

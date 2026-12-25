@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:24:01.531523+00:00",
-  "validated_at": "2026-12-21T05:26:46.741102+00:00",
+  "validated_at": "2026-12-25T12:53:12.626746+00:00",
   "sha256": "f409f5dd7c37ab6e6356b726d58d953f013fd4dc93313394aaf27e30e1ad2db6",
   "size_bytes": 143498,
   "file_kind": "html",
@@ -57,6 +57,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "7d841e52ef46773de4b0715a64c505d210bc401920b9346f0f1a6a013609f35e",
+  "canonical_source": "https://damoh.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\damoh_nic_in_hospitals_f409f5dd7c37.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_f409f5dd7c37ab6e.json"
 }

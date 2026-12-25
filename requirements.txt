@@ -4,8 +4,9 @@ scikit-learn>=1.5.0
 rapidfuzz>=3.9.0
 pydantic>=2.8.0
 Pillow>=11.0.0
-pytesseract>=0.3.13
 python-multipart>=0.0.12
 httpx>=0.27.0
 pytest>=8.0.0
 pypdfium2==5.15.2
+truststore>=0.9
+pdfplumber>=0.11  # Scraper/ingest_user_pdfs.py (rate-list PDF parsing)

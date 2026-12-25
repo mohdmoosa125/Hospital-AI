@@ -1,0 +1,60 @@
+{
+  "document_id": "doc_80936a4f0ceb42bd",
+  "title": "Hyperferritinemia-cataract syndrome: MedlinePlus Genetics",
+  "category": "medical_guidelines",
+  "organization": "U.S. National Library of Medicine (Public Domain)",
+  "source_url": "https://medlineplus.gov/healthtopics.html",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "public_domain",
+  "publication_date": "",
+  "downloaded_at": "2026-12-25T12:55:06.258072+00:00",
+  "validated_at": "2026-12-25T12:55:37.722206+00:00",
+  "sha256": "80936a4f0ceb42bd8743c8990ecadfedb10debe44ada58da2214eff2463c00c9",
+  "size_bytes": 36897,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 7600,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 89.2,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 10.0,
+    "source_authority": 19.2,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\medlineplus_gov_hyperferritinemia-cataract-syndrome_80936a4f0ceb.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [
+      "https://medlineplus.gov/genetics/condition/hyperferritinemia-cataract-syndrome/"
+    ],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [
+      "4-4-250"
+    ],
+    "diagnostic_tests": [],
+    "procedures": [
+      "cataract"
+    ],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "MEDICAL ENCYCLOPEDIA"
+    ]
+  },
+  "content_hash": "5f943931bf99278663d267c2908f6589db39e48a8f2de4d22141fcc12feb397f",
+  "canonical_source": "https://medlineplus.gov/genetics/condition/hyperferritinemia-cataract-syndrome/",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\medlineplus_gov_hyperferritinemia-cataract-syndrome_80936a4f0ceb.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_80936a4f0ceb42bd.json"
+}

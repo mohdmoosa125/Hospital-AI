@@ -10,7 +10,7 @@
   "license_status": "public_domain",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:26:14.130782+00:00",
-  "validated_at": "2026-12-21T05:26:47.158129+00:00",
+  "validated_at": "2026-12-25T12:53:15.408572+00:00",
   "sha256": "05586b6a78769134523d0d45bf7a6b4314eec1bea2c25ee839135bdd691b4711",
   "size_bytes": 115726,
   "file_kind": "html",
@@ -55,6 +55,8 @@
       "MEDICAL ENCYCLOPEDIA"
     ]
   },
+  "content_hash": "50b4c768e62ff793aab5ae5da6d77eced0492339af7f2200307f9512807936b3",
+  "canonical_source": "https://medlineplus.gov/kidneystones.html",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\medlineplus_gov_kidneystones_05586b6a7876.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_05586b6a78769134.json"
 }

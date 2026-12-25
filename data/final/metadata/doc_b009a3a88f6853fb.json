@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:23:46.527100+00:00",
-  "validated_at": "2026-12-21T05:26:46.706201+00:00",
+  "validated_at": "2026-12-25T12:53:12.295730+00:00",
   "sha256": "b009a3a88f6853fbd1852bc71962df1ba67e110fc2a507d6510f38d65141f239",
   "size_bytes": 193448,
   "file_kind": "html",
@@ -62,6 +62,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "4210032fe179da6a785fe8f11685199bc6f7776c255b3c7d2cb7da805f28278c",
+  "canonical_source": "https://betul.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\betul_nic_in_hospitals_b009a3a88f68.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_b009a3a88f6853fb.json"
 }

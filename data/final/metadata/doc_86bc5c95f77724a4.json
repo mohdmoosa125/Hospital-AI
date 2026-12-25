@@ -1,0 +1,65 @@
+{
+  "document_id": "doc_86bc5c95f77724a4",
+  "title": "Knee Injuries | Knee Disorders | MedlinePlus",
+  "category": "medical_guidelines",
+  "organization": "U.S. National Library of Medicine (Public Domain)",
+  "source_url": "https://medlineplus.gov/healthtopics.html",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "public_domain",
+  "publication_date": "",
+  "downloaded_at": "2026-12-25T12:55:16.132552+00:00",
+  "validated_at": "2026-12-25T12:55:37.792504+00:00",
+  "sha256": "86bc5c95f77724a4f7bb1c778c746779a4f586c204783b04d82b5f3f175048fb",
+  "size_bytes": 133733,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 7695,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 99.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\medlineplus_gov_kneeinjuriesanddisorders_86bc5c95f777.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [
+      "Orthopaedic",
+      "Radiology"
+    ],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [
+      "https://medlineplus.gov/kneeinjuriesanddisorders.html"
+    ],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [
+      "MRI",
+      "X-Ray",
+      "CT scan"
+    ],
+    "procedures": [
+      "knee replacement"
+    ],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "MEDICAL ENCYCLOPEDIA"
+    ]
+  },
+  "content_hash": "7fe3834e58cbba877c44e6cc6787953423f5c70d69578128f0e4b4902365a891",
+  "canonical_source": "https://medlineplus.gov/kneeinjuriesanddisorders.html",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\medlineplus_gov_kneeinjuriesanddisorders_86bc5c95f777.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_86bc5c95f77724a4.json"
+}

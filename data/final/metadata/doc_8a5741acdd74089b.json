@@ -10,7 +10,7 @@
   "license_status": "public_domain",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:25:50.916872+00:00",
-  "validated_at": "2026-12-21T05:26:47.213100+00:00",
+  "validated_at": "2026-12-25T12:53:15.810692+00:00",
   "sha256": "8a5741acdd74089b3e199f9b40dce364c54706a65cdd4f2fd35dac73733c6e1c",
   "size_bytes": 46185,
   "file_kind": "html",
@@ -81,6 +81,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "7752c4b65ae515c1e18a10db6a5561d0618097077ce0a7131bad99b5a286ee23",
+  "canonical_source": "https://medlineplus.gov/lab-tests/platelet-tests/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\diagnostics\\medlineplus_gov_platelet-tests_8a5741acdd74.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_8a5741acdd74089b.json"
 }

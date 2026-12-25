@@ -10,7 +10,7 @@
   "license_status": "public_domain",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:27:03.656529+00:00",
-  "validated_at": "2026-12-21T05:26:47.056100+00:00",
+  "validated_at": "2026-12-25T12:53:14.793343+00:00",
   "sha256": "a16d9c4d3db4e06b753ee5e0d729dd89302446d97367ca3f66b7cb19c7493142",
   "size_bytes": 65128,
   "file_kind": "html",
@@ -49,6 +49,8 @@
       "MEDICAL ENCYCLOPEDIA"
     ]
   },
+  "content_hash": "fe6e782cc3fa39485c7e4fb5a01f01b1f6a6d5f1060d99284f57f36fe3b5eead",
+  "canonical_source": "https://medlineplus.gov/healthinsurance.html",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\insurance\\medlineplus_gov_healthinsurance_a16d9c4d3db4.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_a16d9c4d3db4e06b.json"
 }

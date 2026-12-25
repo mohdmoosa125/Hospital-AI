@@ -50,6 +50,8 @@
           <label for="city-select" class="sr-only" data-t="city_aria">Select city</label>
           <select id="city-select" data-t-aria="city_aria" aria-label="Select city"></select>
         </div>
+        <a class="btn-primary btn-sm" href="/finder" id="care-finder-link">AI Care Finder &amp; Map</a>
+        <a class="btn-outline btn-sm" href="/static/admin.html" id="hospital-admin-link">Hospital admin</a>
         <a class="urgent-link" href="tel:112" id="urgent-btn" data-t="emergency">Emergency 112</a>
         <button type="button" class="btn-outline" id="header-plan-btn">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H4v16h16V5h-4M8 3h8v4H8zM8 13l3 3 5-5"/></svg>
@@ -700,18 +702,6 @@
         <strong data-t="bill_priv_title">Zero-retention privacy:</strong> <span data-t="bill_priv_body">Uploaded files and bill text are processed in memory only — never stored, logged or sent to external services.</span>
       </div>
 
-      <details class="panel mb-3">
-        <summary data-t="report_title">Sample blood count summary</summary>
-        <form id="report-form" class="mt-2">
-          <label class="field-label" for="report-file" data-t="report_file">Sample CBC PDF · up to 4 pages / 2 MB</label>
-          <a href="/static/sample-cbc.pdf" download data-t="report_sample">Download synthetic sample</a>
-          <input class="field" id="report-file" type="file" accept="application/pdf" required>
-          <p><label><input type="checkbox" required> <span data-t="report_consent">I consent to processing a synthetic sample only. No patient data.</span></label></p>
-          <button class="btn-primary btn-sm" data-t="report_run">Summarize</button>
-          <button type="reset" class="btn-outline btn-sm" data-t="report_clear">Clear</button>
-          <div role="status" id="report-output" class="mt-2"></div>
-        </form>
-      </details>
       <form class="panel mb-3" id="bill-form">
         <div class="row mb-2">
           <h3 data-t="bill_samples_title">Try a labelled synthetic sample bill</h3>
@@ -724,8 +714,8 @@
             <select id="bill-district" class="field"></select>
           </div>
           <div>
-            <label class="field-label" for="bill-file" data-t="lbl_bill_file">Upload bill (.png, .jpg, .webp, .txt, .csv — max 5 MB)</label>
-            <input type="file" id="bill-file" class="bill-file-input" accept=".png,.jpg,.jpeg,.webp,.txt,.csv">
+            <label class="field-label" for="bill-file" data-t="lbl_bill_file">Upload bill (.txt, .csv — max 5 MB)</label>
+            <input type="file" id="bill-file" class="bill-file-input" accept=".txt,.csv">
           </div>
         </div>
 
@@ -905,6 +895,21 @@
     <div class="mt-1" data-t="footer_review">Medical wording and regional translations require human clinical review before live deployment.</div>
     <div class="mt-1" data-t="footer_osm">Map attribution: © OpenStreetMap contributors (ODbL) via Mapcarta.</div>
   </footer>
+
+  <div id="voice-overlay" class="vo" hidden role="dialog" aria-modal="true" aria-labelledby="vo-status">
+    <div class="vo-panel">
+      <div class="vo-orb-wrap" aria-hidden="true">
+        <div class="vo-halo"></div>
+        <div class="vo-orb" id="vo-orb"><div class="vo-orb-core"></div></div>
+      </div>
+      <div class="vo-bars" id="vo-bars" aria-hidden="true">
+        <span class="vo-bar"></span><span class="vo-bar"></span><span class="vo-bar"></span><span class="vo-bar"></span><span class="vo-bar"></span><span class="vo-bar"></span><span class="vo-bar"></span>
+      </div>
+      <p class="vo-status" id="vo-status" role="status" aria-live="polite">Listening…</p>
+      <p class="vo-transcript" id="vo-transcript" aria-live="polite"></p>
+      <button type="button" class="vo-close" id="vo-close" data-t="voice_stop">Stop</button>
+    </div>
+  </div>
 
   <script type="module" src="/static/app.js"></script>
 </body>

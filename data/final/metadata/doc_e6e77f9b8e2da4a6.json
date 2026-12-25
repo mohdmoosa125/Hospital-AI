@@ -1,0 +1,66 @@
+{
+  "document_id": "doc_e6e77f9b8e2da4a6",
+  "title": "National Health Mission — Madhya Pradesh",
+  "category": "government",
+  "organization": "NHM Madhya Pradesh",
+  "source_url": "https://www.nhmmp.gov.in/",
+  "state": "Madhya Pradesh",
+  "city": "Bhopal",
+  "language": "en",
+  "license_status": "public_government",
+  "publication_date": "",
+  "downloaded_at": "2026-12-25T12:55:32.517519+00:00",
+  "validated_at": "2026-12-25T12:55:37.023767+00:00",
+  "sha256": "e6e77f9b8e2da4a6740b8a8de7da81e19420b23b09306fa0e9c5d2ba5239afa4",
+  "size_bytes": 61241,
+  "file_kind": "pdf",
+  "page_count": 1,
+  "total_chars": 2261,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 96.5,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 17.5,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\pdfs\\www_nhmmp_gov_in_email-id-Form_0_e6e77f9b8e2d.pdf",
+  "entities": {
+    "hospital_names": [
+      "Civil Hospital"
+    ],
+    "specialties": [],
+    "departments": [
+      "of the concerned department",
+      "Public Health & Family Welfare Department",
+      "HOD of the Department",
+      "Contractual with our department",
+      "sub-ordinate office of our department"
+    ],
+    "phones": [],
+    "emails": [
+      "nodalhealth@mp.gov.in"
+    ],
+    "urls": [],
+    "pin_codes": [],
+    "currency_inr_values": [
+      1.0
+    ],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "FOR ADMIN OFFICE USE"
+    ]
+  },
+  "content_hash": "259d30f8b7398111f90f73c9b2da4b175d2f649d3f84805c24d03a2ad6378b2a",
+  "canonical_source": "https://www.nhmmp.gov.in/WebContent/IT/email-id-Form_0.pdf",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\government\\www_nhmmp_gov_in_email-id-Form_0_e6e77f9b8e2d.pdf",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_e6e77f9b8e2da4a6.json"
+}

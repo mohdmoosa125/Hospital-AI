@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:26:15.733881+00:00",
-  "validated_at": "2026-12-21T05:26:47.450248+00:00",
+  "validated_at": "2026-12-25T12:53:17.246404+00:00",
   "sha256": "c1a5204afe6e79559c4a1c3b8187f472234646678f4566e76718e0ef9a183e3b",
   "size_bytes": 142279,
   "file_kind": "html",
@@ -52,6 +52,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "48b1772a6ef57193b842f7e8e3fb5f91101c7101bb486279d71f9a15be58f863",
+  "canonical_source": "https://umaria.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\umaria_nic_in_hospitals_c1a5204afe6e.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_c1a5204afe6e7955.json"
 }

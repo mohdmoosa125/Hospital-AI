@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:25:54.681618+00:00",
-  "validated_at": "2026-12-21T05:26:46.827579+00:00",
+  "validated_at": "2026-12-25T12:53:13.120281+00:00",
   "sha256": "de1acbb7cb8ada49e50b3a2b0dacb7aa75d849bc50bc211c51f46739189aff11",
   "size_bytes": 163736,
   "file_kind": "html",
@@ -55,6 +55,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "ec704233f088d7dd8e1eb0bf5f87adb0263b0de2976044614485285977142bb1",
+  "canonical_source": "https://mauganj.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\mauganj_nic_in_hospitals_de1acbb7cb8a.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_de1acbb7cb8ada49.json"
 }

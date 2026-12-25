@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:26:27.010403+00:00",
-  "validated_at": "2026-12-21T05:26:46.750420+00:00",
+  "validated_at": "2026-12-25T12:53:12.659639+00:00",
   "sha256": "2774afae7387b4b0268afa86c59dc3874a15aee6398ecd5a3d250e4228a116f9",
   "size_bytes": 193969,
   "file_kind": "html",
@@ -57,6 +57,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "e52eb6d0371685cdb92718fd25fc2c7b12e56c030694d5ed8afb9d6bae7a3407",
+  "canonical_source": "https://dewas.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\dewas_nic_in_hospitals_2774afae7387.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_2774afae7387b4b0.json"
 }

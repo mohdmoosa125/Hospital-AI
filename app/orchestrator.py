@@ -90,7 +90,7 @@ def navigate(req: Any, result: dict[str, Any], repo: Any, rag_retriever: Any | N
     result["mode"] = "deterministic_demo"
 
     # Priority 1: Hard safety gates NEVER hit RAG or external LLMs
-    if result.get("action") in {"block_pii", "emergency", "urgent_clinical_advice", "refuse_clinical"}:
+    if result.get("action") in {"block_pii", "emergency", "urgent_clinical_advice", "refuse_clinical", "out_of_scope"}:
         return result
 
     text = normalize_text(req.query)

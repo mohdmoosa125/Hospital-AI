@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:25:42.754356+00:00",
-  "validated_at": "2026-12-21T05:26:46.732037+00:00",
+  "validated_at": "2026-12-25T12:53:12.537455+00:00",
   "sha256": "9ed73c7094788043e5b460f8c3089e4474705c74182dae5ec58ec34ad3c37f57",
   "size_bytes": 135550,
   "file_kind": "html",
@@ -53,6 +53,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "b23e999fc931d3916ea3bbad718f2093884d73017d2e4c44760570824ddf84be",
+  "canonical_source": "https://chhatarpur.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\chhatarpur_nic_in_hospitals_9ed73c709478.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_9ed73c7094788043.json"
 }

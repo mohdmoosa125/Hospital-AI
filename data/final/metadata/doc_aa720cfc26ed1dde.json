@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:23:50.830459+00:00",
-  "validated_at": "2026-12-21T05:26:47.307572+00:00",
+  "validated_at": "2026-12-25T12:53:16.443579+00:00",
   "sha256": "aa720cfc26ed1dde75418e8202eaa57a698c8b0fd4a640c857fb022d81f8d12d",
   "size_bytes": 128059,
   "file_kind": "html",
@@ -48,6 +48,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "a262b3dd85d6ea0e418d2accf8c8ef8ee9981f947e010b8494e72c55cd8aa966",
+  "canonical_source": "https://morena.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\morena_nic_in_hospitals_aa720cfc26ed.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_aa720cfc26ed1dde.json"
 }

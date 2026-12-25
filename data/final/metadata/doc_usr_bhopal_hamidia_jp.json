@@ -1,0 +1,22 @@
+{
+  "document_id": "doc_usr_bhopal_hamidia_jp",
+  "title": "Hamidia Hospital and Jai Prakash Hospital, Bhopal (user-supplied, unverified)",
+  "category": "hospitals",
+  "organization": "User supplied",
+  "source_url": "",
+  "source_note": "User-supplied PDF (User supplied)",
+  "state": "Madhya Pradesh",
+  "city": "Bhopal",
+  "language": "en",
+  "license_status": "user_supplied_unverified",
+  "downloaded_at": "2026-12-25T14:55:26.650635+00:00",
+  "validated_at": "2026-12-25T14:55:26.650635+00:00",
+  "sha256": "255ed9e6a31baa7e18fbc061f09e07b56c5ddc60c01adf2c9d6a22649e93e1ce",
+  "file_kind": "pdf",
+  "page_count": 2,
+  "decision": "approved",
+  "source": "user_supplied",
+  "verification": "unverified: confirm contact, PIN and OPD details with the hospital",
+  "authority_score": 0.6,
+  "quality_score": 65
+}

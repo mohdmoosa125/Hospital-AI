@@ -1,0 +1,65 @@
+{
+  "document_id": "doc_6617f8fddb4397ac",
+  "title": "Diabetic Retinopathy | Diabetic Eye Disease | MedlinePlus",
+  "category": "medical_guidelines",
+  "organization": "U.S. National Library of Medicine (Public Domain)",
+  "source_url": "https://medlineplus.gov/healthtopics.html",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "public_domain",
+  "publication_date": "",
+  "downloaded_at": "2026-12-25T12:50:47.314440+00:00",
+  "validated_at": "2026-12-25T12:53:14.260565+00:00",
+  "sha256": "6617f8fddb4397ac8f80c09bb2417e73184a6a8ef7264ef8e0795f26f6ee0c08",
+  "size_bytes": 114847,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 9157,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 99.2,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 19.2,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\medlineplus_gov_diabeticeyeproblems_6617f8fddb43.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [
+      "Ophthalmology",
+      "Pediatric"
+    ],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [
+      "https://medlineplus.gov/diabeticeyeproblems.html"
+    ],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [
+      "glucose",
+      "blood sugar"
+    ],
+    "procedures": [
+      "Cataract",
+      "angiography"
+    ],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "MEDICAL ENCYCLOPEDIA"
+    ]
+  },
+  "content_hash": "4c46c91db9eebaa901c1e4cde359690253c95ccb8e1367ec058a511261054453",
+  "canonical_source": "https://medlineplus.gov/diabeticeyeproblems.html",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\medlineplus_gov_diabeticeyeproblems_6617f8fddb43.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_6617f8fddb4397ac.json"
+}

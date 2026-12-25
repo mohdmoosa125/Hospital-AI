@@ -5,12 +5,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1 \
     PORT=8000
 
-# Install local Tesseract OCR engine (English + Hindi) for zero-retention bill analysis
+# curl for health checks (document OCR is out of MVP scope, so no Tesseract)
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-       tesseract-ocr \
-       tesseract-ocr-eng \
-       tesseract-ocr-hin \
        curl \
     && rm -rf /var/lib/apt/lists/*
 

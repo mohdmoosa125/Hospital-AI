@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:23:40.143699+00:00",
-  "validated_at": "2026-12-21T05:26:47.400742+00:00",
+  "validated_at": "2026-12-25T12:53:16.978663+00:00",
   "sha256": "c06f805fddd063b44c9eaad22cf517bf3825f4376cb1f01db1285c29c1af5557",
   "size_bytes": 146965,
   "file_kind": "html",
@@ -55,6 +55,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "28c1ae1c706729176c86b41cfe8aa252e87bf6412ecc44e05f93cce7b38c7c24",
+  "canonical_source": "https://sehore.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\sehore_nic_in_hospitals_c06f805fddd0.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_c06f805fddd063b4.json"
 }

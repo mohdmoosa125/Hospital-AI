@@ -1,0 +1,62 @@
+{
+  "document_id": "doc_d961031f4ec22bd4",
+  "title": "Health Inequality Monitor",
+  "category": "medical_guidelines",
+  "organization": "World Health Organization (WHO)",
+  "source_url": "https://www.who.int/news-room/fact-sheets",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "open_access",
+  "publication_date": "",
+  "downloaded_at": "2026-12-25T12:51:09.262588+00:00",
+  "validated_at": "2026-12-25T12:53:19.348641+00:00",
+  "sha256": "d961031f4ec22bd4c99976421374c8f6cb4fbeb199f98b738a10736d541d2d72",
+  "size_bytes": 227113,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 4542,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 82.1,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 2.5,
+    "source_authority": 19.6,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\www_who_int_inequality-monitor_d961031f4ec2.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [],
+    "phones": [],
+    "emails": [
+      "inequality_monitoring@who.int"
+    ],
+    "urls": [],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [
+      "24 November 2026",
+      "20 October 2026",
+      "5 December 2024"
+    ],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "24 November 2026",
+      "20 October 2026",
+      "5 December 2024"
+    ]
+  },
+  "content_hash": "313f309d1f6b93c568a793f443599a339e745e76a24bb2dd960b084815f9f737",
+  "canonical_source": "https://www.who.int/data/inequality-monitor",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\www_who_int_inequality-monitor_d961031f4ec2.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_d961031f4ec22bd4.json"
+}

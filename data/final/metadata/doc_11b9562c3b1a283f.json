@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:24:07.297113+00:00",
-  "validated_at": "2026-12-21T05:26:46.745943+00:00",
+  "validated_at": "2026-12-25T12:53:12.641857+00:00",
   "sha256": "11b9562c3b1a283fdb543137d165fd4b73a5aba1f119f4854d78e3d8c0259787",
   "size_bytes": 135463,
   "file_kind": "html",
@@ -52,6 +52,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "7218c7f810f5d53704634e0306d769fcdcba19f6c2b4ff8e6fd865f7b552e5af",
+  "canonical_source": "https://datia.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\datia_nic_in_hospitals_11b9562c3b1a.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_11b9562c3b1a283f.json"
 }

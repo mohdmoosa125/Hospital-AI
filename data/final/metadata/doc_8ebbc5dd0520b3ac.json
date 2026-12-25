@@ -1,0 +1,59 @@
+{
+  "document_id": "doc_8ebbc5dd0520b3ac",
+  "title": "Contact",
+  "category": "hospitals",
+  "organization": "AB Hospital Bhopal",
+  "source_url": "https://abhospital.in/",
+  "state": "Madhya Pradesh",
+  "city": "Bhopal",
+  "language": "en",
+  "license_status": "permission_not_confirmed_research_only",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T06:11:53.241883+00:00",
+  "validated_at": "2026-12-25T12:53:10.955195+00:00",
+  "sha256": "8ebbc5dd0520b3ac0bd02214cbba612315d85d686c2192655fc6cb9e1225c036",
+  "size_bytes": 42933,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 570,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 90.1,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 12.5,
+    "source_authority": 17.6,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\abhospital_in_contact_8ebbc5dd0520.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [],
+    "phones": [
+      "9201278857",
+      "8269138506"
+    ],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [
+      "462001"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [
+      "DEC-2019"
+    ],
+    "headings": []
+  },
+  "content_hash": "ac2dd3f50887e28876942f1fdd753c059906b4a1eead5584795c8b46a365d6dc",
+  "canonical_source": "https://abhospital.in/contact/",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\abhospital_in_contact_8ebbc5dd0520.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_8ebbc5dd0520b3ac.json"
+}

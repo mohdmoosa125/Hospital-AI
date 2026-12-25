@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:23:47.976505+00:00",
-  "validated_at": "2026-12-21T05:26:46.736003+00:00",
+  "validated_at": "2026-12-25T12:53:12.553327+00:00",
   "sha256": "163018b6e6727d6450e10da53987fea67a4f8085bbce19a3a400edf3e6087724",
   "size_bytes": 136664,
   "file_kind": "html",
@@ -54,6 +54,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "4f2cb50f78211b2b6cd4ef33d22778ad93a1f0b0d6a261a4a7bbb262eb4e6bff",
+  "canonical_source": "https://chhindwara.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\chhindwara_nic_in_hospitals_163018b6e672.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_163018b6e6727d64.json"
 }

@@ -1,0 +1,102 @@
+{
+  "status": "unverified_user_supplied",
+  "generated_at": "2026-12-25T14:55:26.650635+00:00",
+  "hospitals": [
+    {
+      "name": "Hamidia Hospital",
+      "status": "unverified_user_supplied",
+      "catalogue_id": "BPL-HAMIDIA",
+      "supplied": {
+        "phones": "0755-2540590; 0755-4050000",
+        "pin_codes": [
+          "462001"
+        ],
+        "website": "https://gmcbhopal.net"
+      },
+      "checks": [
+        "phones matching catalogue: ['2540590']; only in PDF: ['4050000']; only in catalogue: ['4050450']",
+        "PIN consistent with catalogue"
+      ],
+      "published_opd_hours": [
+        {
+          "department": "Medicine",
+          "hours": "8:30 am–2:00 pm, Monday–Saturday"
+        },
+        {
+          "department": "Surgery",
+          "hours": "8:30 am–2:00 pm, Monday–Saturday"
+        },
+        {
+          "department": "Orthopaedics",
+          "hours": "8:30 am–2:00 pm; each unit on two fixed days"
+        },
+        {
+          "department": "Paediatrics",
+          "hours": "8:30 am–2:00 pm; each unit on a fixed day"
+        },
+        {
+          "department": "Obstetrics & Gynaecology",
+          "hours": "8:30 am–2:00 pm, Monday–Saturday"
+        },
+        {
+          "department": "ENT, Ophthalmology, Dermatology, Psychiatry",
+          "hours": "8:30 am–2:00 pm, Monday–Saturday"
+        },
+        {
+          "department": "TB and Chest (Respiratory Medicine)",
+          "hours": "8:30 am–3:00 pm; specialty clinics 10:30 am–12:30 pm"
+        },
+        {
+          "department": "Cardiology",
+          "hours": "Monday–Saturday; hours not provided"
+        },
+        {
+          "department": "Emergency Medicine",
+          "hours": "24 hours, every day"
+        }
+      ]
+    },
+    {
+      "name": "Jai Prakash Hospital",
+      "status": "unverified_user_supplied",
+      "catalogue_id": "BPL-JP",
+      "supplied": {
+        "phones": "0755-2660248; 0755-2556812",
+        "pin_codes": [
+          "462003",
+          "462001"
+        ],
+        "website": "http://www.jphospital.org"
+      },
+      "checks": [
+        "phones matching catalogue: ['2556812']; only in PDF: ['2660248']; only in catalogue: none",
+        "PDF gives conflicting PIN codes ['462003', '462001']; catalogue has ['462001']"
+      ]
+    }
+  ],
+  "disease_records": {
+    "rows": [
+      {
+        "disease": "Dengue",
+        "reported_cases": 232,
+        "period": "1 Jan-4 Dec 2026"
+      },
+      {
+        "disease": "Chikungunya",
+        "reported_cases": 32,
+        "period": "1 Jan-4 Dec 2026"
+      },
+      {
+        "disease": "Malaria",
+        "reported_cases": 15,
+        "period": "1 Jan-4 Dec 2026"
+      },
+      {
+        "disease": "H1N1",
+        "reported_cases": 82,
+        "period": "up to 25 Oct 2026"
+      }
+    ],
+    "caveat": "Reported cases for different cumulative periods, not monthly totals. Not independently verified. Do not rank diseases by these figures."
+  }
+}

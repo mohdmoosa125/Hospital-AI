@@ -1,0 +1,67 @@
+{
+  "document_id": "doc_69160124c28a6709",
+  "title": "Back Pain",
+  "category": "medical_guidelines",
+  "organization": "U.S. National Library of Medicine (Public Domain)",
+  "source_url": "https://medlineplus.gov/healthtopics.html",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "public_domain",
+  "publication_date": "",
+  "downloaded_at": "2026-12-25T12:55:18.624105+00:00",
+  "validated_at": "2026-12-25T12:55:37.527323+00:00",
+  "sha256": "69160124c28a670942c7c55cdb3dd2c57375292db423d2d7e9b9017aa683d8c9",
+  "size_bytes": 120094,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 7298,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 99.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\medlineplus_gov_backpain_69160124c28a.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [
+      "Radiology",
+      "Orthopaedic"
+    ],
+    "departments": [
+      "Department of Veterans Affairs"
+    ],
+    "phones": [],
+    "emails": [],
+    "urls": [
+      "https://medlineplus.gov/backpain.html"
+    ],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [
+      "MRI",
+      "x-ray"
+    ],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "6 Things To Know About Massage Therapy for Health Purposes",
+      "9 Things To Know About Chronic Low-Back Pain and Complementary Health Practices",
+      "MEDICAL ENCYCLOPEDIA",
+      "6 Exercises You Can Do in Your Office"
+    ]
+  },
+  "content_hash": "361d4f5fb21318f216f3f6497b6d5e3602e39ce274c46b322c5e41b0445a538d",
+  "canonical_source": "https://medlineplus.gov/backpain.html",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\medlineplus_gov_backpain_69160124c28a.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_69160124c28a6709.json"
+}

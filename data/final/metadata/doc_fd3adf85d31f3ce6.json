@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:25:57.937206+00:00",
-  "validated_at": "2026-12-21T05:26:47.343023+00:00",
+  "validated_at": "2026-12-25T12:53:16.576385+00:00",
   "sha256": "fd3adf85d31f3ce64c02d8c28d427c6fe4857890abb7ca81a357bc3489c4bf49",
   "size_bytes": 132704,
   "file_kind": "html",
@@ -50,6 +50,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "668a199344b90dd50b720777a7deba953a630775110c34819826fab6fa68aa6a",
+  "canonical_source": "https://niwari.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\niwari_nic_in_hospitals_fd3adf85d31f.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_fd3adf85d31f3ce6.json"
 }

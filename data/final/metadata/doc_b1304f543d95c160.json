@@ -10,7 +10,7 @@
   "license_status": "permission_not_confirmed_research_only",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:26:49.035021+00:00",
-  "validated_at": "2026-12-21T05:26:46.511194+00:00",
+  "validated_at": "2026-12-25T12:53:11.451416+00:00",
   "sha256": "b1304f543d95c160bd608d4029ab152ab72c6801612980eff51968faa555c1a6",
   "size_bytes": 167117,
   "file_kind": "html",
@@ -73,6 +73,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "64cff6054842c47132df22a956f65cf909e0982273f6006f06117c784a354c77",
+  "canonical_source": "https://bansalhospital.com/departments/ent/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\bansalhospital_com_ent_b1304f543d95.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_b1304f543d95c160.json"
 }

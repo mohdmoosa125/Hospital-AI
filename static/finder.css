@@ -1,0 +1,90 @@
+/* Care Finder page specifics (builds on styles.css) */
+.cf-nav { gap: 8px; }
+.cf-emergency-link {
+  background: var(--crimson);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-weight: 800;
+  white-space: nowrap;
+}
+.cf-emergency-link:hover { background: #8e2531; color: #fff; }
+
+.cf-main { padding: 18px 0 40px; display: flex; flex-direction: column; gap: 16px; }
+
+.cf-location.cf-highlight { box-shadow: 0 0 0 3px var(--saffron-bar); }
+.cf-loc-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.cf-geo-form { display: flex; gap: 8px; flex: 1 1 320px; }
+.cf-geo-form .field { flex: 1; }
+.cf-district { flex: 0 1 240px; }
+#cf-loc-prompt { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+#cf-loc-prompt.hidden { display: none; }
+.cf-geo-results { list-style: none; margin: 8px 0 0; padding: 0; border: 1px solid var(--border); border-radius: var(--radius-sm); max-height: 220px; overflow-y: auto; }
+.cf-geo-results li + li { border-top: 1px solid var(--border); }
+.cf-geo-results button { width: 100%; text-align: start; padding: 8px 12px; font-weight: 500; }
+.cf-geo-results button:hover { background: var(--mint); }
+.cf-msg-err { color: var(--err-fg); }
+
+.cf-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 980px) {
+  .cf-grid { grid-template-columns: minmax(340px, 5fr) 7fr; align-items: start; }
+  .cf-chat { position: sticky; top: 12px; }
+}
+
+.cf-chat { display: flex; flex-direction: column; gap: 10px; }
+.cf-messages { display: flex; flex-direction: column; gap: 10px; min-height: 260px; max-height: 56vh; overflow-y: auto; padding: 6px 2px; }
+.cf-msg { display: flex; flex-direction: column; max-width: 92%; }
+.cf-msg-user { align-self: flex-end; align-items: flex-end; }
+.cf-msg-assistant { align-self: flex-start; }
+.cf-bubble { padding: 10px 13px; border-radius: 14px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.93rem; }
+.cf-msg-user .cf-bubble { background: var(--teal); color: #fff; border-bottom-right-radius: 4px; }
+.cf-msg-assistant .cf-bubble { background: var(--bg); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+.cf-msg-assistant.cf-msg-emergency .cf-bubble { background: var(--err-bg); border-color: var(--err-border); color: var(--err-fg); }
+.cf-msg-assistant.cf-loading .cf-bubble { color: var(--muted); font-style: italic; }
+.cf-sources { margin: 6px 0 0; padding-inline-start: 18px; font-size: 0.8rem; }
+.cf-sources a { font-weight: 600; }
+.cf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cf-chip { border: 1px solid var(--mint-border); background: var(--mint); color: var(--teal-hover); border-radius: 999px; padding: 5px 11px; font-size: 0.8rem; font-weight: 600; text-align: start; }
+.cf-chip:hover { background: #cfeae1; }
+.cf-chat-form { display: flex; gap: 8px; }
+.cf-chat-form .field { flex: 1; }
+.cf-disclaimer { border-top: 1px solid var(--border); padding-top: 8px; }
+
+.cf-results { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.cf-emergency-banner { background: var(--crimson); color: #fff; border-radius: var(--radius); padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 1.1rem; }
+.cf-emergency-banner.hidden { display: none; }
+.cf-emergency-call { background: #fff; color: var(--crimson); padding: 10px 20px; border-radius: var(--radius-sm); font-size: 1.25rem; font-weight: 800; }
+.cf-emergency-call:hover { color: #7a1c26; background: #ffecee; }
+.cf-map-panel { padding: 0; overflow: hidden; }
+.cf-map { height: 380px; width: 100%; }
+@media (max-width: 979px) { .cf-map { height: 300px; } }
+.cf-browse-form { display: flex; flex-wrap: wrap; gap: 8px; }
+.cf-browse-form .field { flex: 1 1 180px; width: auto; }
+
+.cf-cards { display: flex; flex-direction: column; gap: 12px; }
+.cf-card { cursor: pointer; border: 2px solid transparent; }
+.cf-card.cf-selected { border-color: var(--teal); box-shadow: var(--shadow-hover); }
+.cf-card h3 { font-size: 1.05rem; color: var(--navy-heading); }
+.cf-card-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+.cf-card-section { margin-top: 10px; }
+.cf-card-section h4 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 4px; }
+.cf-card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.cf-card-actions button:disabled { opacity: 0.5; cursor: not-allowed; }
+.cf-reason { background: var(--info-bg); color: var(--info-fg); }
+.cf-fac-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.cf-fac { display: inline-flex; flex-direction: column; }
+.cf-fac small { font-size: 0.7rem; }
+
+.cf-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; white-space: nowrap; }
+.cf-ok { background: var(--ok-bg); color: var(--ok-fg); }
+.cf-warn { background: var(--warn-bg); color: var(--warn-fg); }
+.cf-err { background: var(--err-bg); color: var(--err-fg); }
+.cf-grey { background: #edf2f5; color: #4b5f70; }
+
+.cf-table-wrap { overflow-x: auto; }
+.cf-doctors { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+.cf-doctors th, .cf-doctors td { text-align: start; padding: 5px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.cf-doctors th { font-size: 0.75rem; color: var(--muted); font-weight: 700; }
+.cf-doctors td small { display: block; font-size: 0.72rem; }
+.cf-toggle { color: var(--teal); font-size: 0.82rem; margin-top: 6px; }
+.cf-popup a { display: inline-block; margin-top: 4px; margin-inline-end: 8px; }

@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:26:21.250105+00:00",
-  "validated_at": "2026-12-21T05:26:47.372260+00:00",
+  "validated_at": "2026-12-25T12:53:16.890919+00:00",
   "sha256": "eed95a4d37f11aa70c032670452d83de3e55ba8794d1c2072594ee97d848cc26",
   "size_bytes": 228222,
   "file_kind": "html",
@@ -68,6 +68,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "2bcb785c4e5214314854e1f976b19676f069ceb2115f84c53e6a9086141f7f93",
+  "canonical_source": "https://rewa.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\rewa_nic_in_hospitals_eed95a4d37f1.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_eed95a4d37f11aa7.json"
 }

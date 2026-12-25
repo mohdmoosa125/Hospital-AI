@@ -10,7 +10,7 @@
   "license_status": "public_domain",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:25:49.537019+00:00",
-  "validated_at": "2026-12-21T05:26:47.139397+00:00",
+  "validated_at": "2026-12-25T12:53:15.292951+00:00",
   "sha256": "c57b4dcf668eae58d7fdab4592c80569c3c506ae268a09f941d23293c1722423",
   "size_bytes": 38582,
   "file_kind": "html",
@@ -69,6 +69,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "b6a1bb9acfd2dfa6b20c781af9c3776757c55c141644d94fb5659c401e39f684",
+  "canonical_source": "https://medlineplus.gov/lab-tests/iron-tests/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\diagnostics\\medlineplus_gov_iron-tests_c57b4dcf668e.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_c57b4dcf668eae58.json"
 }

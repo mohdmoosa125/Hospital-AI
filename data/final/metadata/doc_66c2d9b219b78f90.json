@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:23:42.051300+00:00",
-  "validated_at": "2026-12-21T05:26:47.361132+00:00",
+  "validated_at": "2026-12-25T12:53:16.778926+00:00",
   "sha256": "66c2d9b219b78f90c874347da3e2842e9657e1ce9688fff4654425a3ae83ab5b",
   "size_bytes": 190466,
   "file_kind": "html",
@@ -67,6 +67,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "fae2db1004c069a2f01e0fcb523458cb8f2f6ecba73a0a6979ad396ca818b23f",
+  "canonical_source": "https://raisen.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\raisen_nic_in_hospitals_66c2d9b219b7.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_66c2d9b219b78f90.json"
 }

@@ -10,7 +10,7 @@
   "license_status": "public_domain",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:27:05.480617+00:00",
-  "validated_at": "2026-12-21T05:26:47.039452+00:00",
+  "validated_at": "2026-12-25T12:53:14.675745+00:00",
   "sha256": "70ace29ad527ea628d83b74b0740ca5dbf55758a09ee9aa56e70488123b47e5d",
   "size_bytes": 59703,
   "file_kind": "html",
@@ -51,6 +51,8 @@
       "MEDICAL ENCYCLOPEDIA"
     ]
   },
+  "content_hash": "2d126c6f487731f670f81ca721a9ad6c5144d81bc4e3da21c5dd75b9dbed28b7",
+  "canonical_source": "https://medlineplus.gov/financialassistance.html",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\insurance\\medlineplus_gov_financialassistance_70ace29ad527.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_70ace29ad527ea62.json"
 }

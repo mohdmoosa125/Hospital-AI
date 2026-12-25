@@ -10,7 +10,7 @@
   "license_status": "public_domain",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:26:15.975069+00:00",
-  "validated_at": "2026-12-21T05:26:47.228628+00:00",
+  "validated_at": "2026-12-25T12:53:15.897894+00:00",
   "sha256": "e26e94dc459eaff23956081abe7fe31356676433a61214fe1e8c7048b1c75fc7",
   "size_bytes": 89288,
   "file_kind": "html",
@@ -53,6 +53,8 @@
       "MEDICAL ENCYCLOPEDIA"
     ]
   },
+  "content_hash": "d2a8e44184f0ef8d4227f3c7dd85bf854b7cc73c7b4f880c90861415f3b2aa42",
+  "canonical_source": "https://medlineplus.gov/prenatalcare.html",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\medlineplus_gov_prenatalcare_e26e94dc459e.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_e26e94dc459eaff2.json"
 }

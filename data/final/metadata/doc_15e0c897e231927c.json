@@ -10,7 +10,7 @@
   "license_status": "public_domain",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:25:46.368351+00:00",
-  "validated_at": "2026-12-21T05:26:47.006092+00:00",
+  "validated_at": "2026-12-25T12:53:14.160628+00:00",
   "sha256": "15e0c897e231927c9b9797ee7b0fb5f4ce866729f6c7f2eb81b171b7a9ab476c",
   "size_bytes": 43632,
   "file_kind": "html",
@@ -67,6 +67,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "64dc9588b7a5ebbb2dca74c97b80f6a7560c0c7ccce5203aa64acdd134cac6ad",
+  "canonical_source": "https://medlineplus.gov/lab-tests/creatinine-test/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\diagnostics\\medlineplus_gov_creatinine-test_15e0c897e231.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_15e0c897e231927c.json"
 }

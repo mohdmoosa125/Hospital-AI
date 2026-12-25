@@ -90,11 +90,12 @@ Remove-Item (Join-Path $DeployDir "static") -Recurse -Force -ErrorAction Silentl
 Copy-Item (Join-Path $Root "static\index.html") (Join-Path $DeployDir "index.html") -Force
 Copy-Item (Join-Path $Root "static") (Join-Path $DeployDir "static") -Recurse -Force
 
-$csp = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';"
+$csp = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; object-src 'none'; base-uri 'self';"
 $config = [ordered]@{
     rewrites = @(
         [ordered]@{ source = "/api/:path*"; destination = "$TunnelUrl/api/:path*" },
-        [ordered]@{ source = "/health"; destination = "$TunnelUrl/health" }
+        [ordered]@{ source = "/health"; destination = "$TunnelUrl/health" },
+        [ordered]@{ source = "/finder"; destination = "/static/finder.html" }
     )
     headers = @(
         [ordered]@{

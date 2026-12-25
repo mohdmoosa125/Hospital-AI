@@ -1,0 +1,90 @@
+{
+  "document_id": "doc_90c38a71410bccee",
+  "title": "Cashless hospital check in Bhopal: which insurers each hospital accepts | CoverTiger",
+  "category": "hospitals",
+  "organization": "CoverTiger",
+  "source_url": "https://www.covertiger.com/cashless-hospital-check/bhopal",
+  "state": "Madhya Pradesh",
+  "city": "Bhopal",
+  "language": "en",
+  "license_status": "permission_not_confirmed_research_only",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:46:34.752003+00:00",
+  "validated_at": "2026-12-25T12:53:17.442960+00:00",
+  "sha256": "90c38a71410bccee4b97fdd4ca663ca7eba7318d26d0237192d6544faffabff7",
+  "size_bytes": 181208,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 21087,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 94.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 14.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\www_covertiger_com_bhopal_90c38a71410b.html",
+  "entities": {
+    "hospital_names": [
+      "Apollo Sage Hospital",
+      "Bansal Hospital",
+      "Bombay Children Hospital",
+      "Noble Multispeciality Hospital",
+      "Peoples Hospital",
+      "Civil Hospital",
+      "Narmada Trauma Centre",
+      "Max Care Children Hospital",
+      "my hospital"
+    ],
+    "specialties": [
+      "Gastroenterology",
+      "Urology"
+    ],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [
+      "462016",
+      "462026",
+      "523002",
+      "462002",
+      "462020",
+      "462001",
+      "462038",
+      "462021",
+      "462037",
+      "462003",
+      "462023",
+      "462011",
+      "462024",
+      "462030",
+      "461111",
+      "462043",
+      "462008",
+      "462042",
+      "462039"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [
+      "6 December 2026",
+      "15 July 2026"
+    ],
+    "diagnostic_tests": [],
+    "procedures": [
+      "Dialysis"
+    ],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "content_hash": "b77283740654b7769f4dbf6dd6800a5341598eea050b2d987a716a320e5748af",
+  "canonical_source": "https://www.covertiger.com/cashless-hospital-check/bhopal",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\www_covertiger_com_bhopal_90c38a71410b.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_90c38a71410bccee.json"
+}

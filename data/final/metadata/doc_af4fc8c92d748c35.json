@@ -10,7 +10,7 @@
   "license_status": "public_domain",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:25:31.177275+00:00",
-  "validated_at": "2026-12-21T05:26:46.955680+00:00",
+  "validated_at": "2026-12-25T12:53:13.933548+00:00",
   "sha256": "af4fc8c92d748c355e177313c8070fa1dcc4af5c99b25e4e368c0a6f03948a3b",
   "size_bytes": 47174,
   "file_kind": "html",
@@ -74,6 +74,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "136fd5afd7a2bf777ba49317988840e66674034878bffb55121f84138526285d",
+  "canonical_source": "https://medlineplus.gov/lab-tests/cholesterol-levels/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\diagnostics\\medlineplus_gov_cholesterol-levels_af4fc8c92d74.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_af4fc8c92d748c35.json"
 }

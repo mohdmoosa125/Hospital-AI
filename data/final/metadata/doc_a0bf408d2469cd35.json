@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:25:37.497902+00:00",
-  "validated_at": "2026-12-21T05:26:46.690781+00:00",
+  "validated_at": "2026-12-25T12:53:12.268384+00:00",
   "sha256": "a0bf408d2469cd358134a43f94954764820c4572fa6d60e83144e5f8a5b3e700",
   "size_bytes": 315650,
   "file_kind": "html",
@@ -71,6 +71,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "1a6fb402d304984a4761790adc1d615f780dbf922524da337ef6b3799e4f4a39",
+  "canonical_source": "https://barwani.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\barwani_nic_in_hospitals_a0bf408d2469.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_a0bf408d2469cd35.json"
 }

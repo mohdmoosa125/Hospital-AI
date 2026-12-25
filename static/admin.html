@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Aarogyam | Protected Evidence Audit</title>
+  <title>Aarogyam | Hospital Admin Dashboard</title>
   <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/static/admin.css">
 </head>
 <body>
   <header class="masthead">
@@ -16,43 +18,316 @@
           <path d="M1 36Q19 40 32 58Q45 40 63 36Q58 56 32 61Q6 56 1 36" fill="#123d58"/>
           <path fill="#ffffff" d="M29 30h6v7h7v6h-7v7h-6v-7h-7v-6h7z"/>
         </svg>
-        <span>Aarogyam<small>Protected Technical Evidence Audit</small></span>
+        <span>Aarogyam<small>Hospital Admin Dashboard</small></span>
       </div>
-      <a href="/" class="btn-outline btn-sm">Patient View</a>
+      <div class="wrap-row">
+        <span id="whoami" class="ad-whoami hidden"></span>
+        <button type="button" id="logout-btn" class="btn-danger btn-sm hidden">Logout</button>
+        <a href="/" class="btn-outline btn-sm">Patient View</a>
+      </div>
     </div>
   </header>
 
-  <main class="admin-shell">
-    <section id="admin-login-card" class="panel admin-login-box">
-      <h2>Administrator Sign In</h2>
-      <p class="note-sm mt-1">Read-only catalogue audit protected by environment credentials (<span class="mono">ADMIN_USERNAME</span> / <span class="mono">ADMIN_PASSWORD</span>). Administrators never see patient queries or plans.</p>
-      <form id="admin-login-form" class="stack-sm mt-3">
+  <div id="toast-area" class="ad-toasts" role="status" aria-live="polite"></div>
+
+  <main class="admin-shell ad-shell">
+    <!-- Login -->
+    <section id="login-card" class="panel admin-login-box">
+      <h2>Hospital Admin Sign In</h2>
+      <form id="login-form" class="stack-sm mt-3">
         <div>
-          <label class="field-label" for="admin-user">Username</label>
-          <input type="text" id="admin-user" class="field" autocomplete="username" required>
+          <label class="field-label" for="login-user">Username</label>
+          <input type="text" id="login-user" class="field" autocomplete="username" required>
         </div>
         <div>
-          <label class="field-label" for="admin-pass">Password</label>
-          <input type="password" id="admin-pass" class="field" autocomplete="current-password" required>
+          <label class="field-label" for="login-pass">Password</label>
+          <input type="password" id="login-pass" class="field" autocomplete="current-password" required>
         </div>
-        <button type="submit" class="btn-navy btn-full mt-1">Sign In</button>
+        <button type="submit" id="login-submit" class="btn-primary btn-full mt-1">Sign In</button>
       </form>
-      <div id="admin-error" class="notice notice-err mt-2 hidden"></div>
+      <div id="login-error" class="notice notice-err mt-2 hidden"></div>
+      <p class="note-sm mt-2">Hospital admins only see and edit their own hospital. Accounts are created by the platform admin (or with <span class="mono">scripts/create_admin.py</span>).</p>
+      <p class="note-sm mt-1"><a class="link-btn" href="/static/audit.html">Open evidence audit</a></p>
     </section>
 
-    <section id="admin-panel" class="hidden stack-md">
-      <div class="row">
-        <div class="notice notice-ok"><strong>Authenticated:</strong> Read-only catalogue audit. No patient data is collected or displayed.</div>
-        <div class="wrap-row">
-          <button type="button" id="admin-check-export" class="btn-outline btn-sm">Test Commercial Export Gate</button>
-          <button type="button" id="admin-logout" class="btn-danger btn-sm">Sign Out</button>
+    <!-- App shell -->
+    <section id="app" class="hidden stack-md">
+      <div class="panel ad-hospbar">
+        <div class="ad-hospbar-grid">
+          <div>
+            <label class="field-label" for="hosp-search">Hospital</label>
+            <input type="search" id="hosp-search" class="field" placeholder="Filter hospitals by name or district">
+          </div>
+          <div>
+            <label class="field-label" for="hosp-select">Selected hospital</label>
+            <select id="hosp-select" class="field"></select>
+          </div>
         </div>
+        <p id="hosp-fixed-note" class="note-sm mt-1 hidden">Your account is linked to this hospital only.</p>
       </div>
-      <div id="admin-export-result" class="hidden"></div>
-      <div id="admin-content" class="stack-md"></div>
+
+      <nav class="ad-tabs" role="tablist" aria-label="Dashboard sections">
+        <button type="button" class="ad-tab active" role="tab" data-tab="overview">Overview</button>
+        <button type="button" class="ad-tab" role="tab" data-tab="profile">Hospital profile</button>
+        <button type="button" class="ad-tab" role="tab" data-tab="doctors">Doctors</button>
+        <button type="button" class="ad-tab" role="tab" data-tab="facilities">Facilities</button>
+        <button type="button" class="ad-tab super-only hidden" role="tab" data-tab="pipeline">Data pipeline</button>
+        <button type="button" class="ad-tab super-only hidden" role="tab" data-tab="users">Admin users</button>
+      </nav>
+
+      <!-- Overview -->
+      <section id="tab-overview" class="ad-pane stack-md">
+        <div class="row">
+          <h2 class="ad-h2">Overview</h2>
+          <button type="button" id="ov-refresh" class="btn-outline btn-sm">Refresh</button>
+        </div>
+        <div id="ov-tiles" class="ad-tiles"></div>
+        <div class="panel">
+          <h2>Recent updates</h2>
+          <ul id="ov-recent" class="ad-list mt-2"></ul>
+        </div>
+      </section>
+
+      <!-- Profile -->
+      <section id="tab-profile" class="ad-pane hidden stack-md">
+        <div class="row">
+          <h2 class="ad-h2">Hospital profile</h2>
+          <span id="pf-meta" class="note-sm"></span>
+        </div>
+        <div class="ad-profile-grid">
+          <form id="pf-form" class="panel stack-sm">
+            <div>
+              <label class="field-label" for="pf-name">Hospital name</label>
+              <input type="text" id="pf-name" class="field" required>
+            </div>
+            <div>
+              <label class="field-label" for="pf-address">Address</label>
+              <textarea id="pf-address" class="field" rows="2"></textarea>
+            </div>
+            <div>
+              <label class="field-label" for="pf-phone">Phone</label>
+              <input type="text" id="pf-phone" class="field">
+            </div>
+            <div class="grid-2">
+              <div>
+                <label class="field-label" for="pf-lat">Latitude</label>
+                <input type="number" step="any" min="-90" max="90" id="pf-lat" class="field">
+              </div>
+              <div>
+                <label class="field-label" for="pf-lng">Longitude</label>
+                <input type="number" step="any" min="-180" max="180" id="pf-lng" class="field">
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="pf-depts">Departments (comma-separated)</label>
+              <textarea id="pf-depts" class="field" rows="2"></textarea>
+              <div id="pf-depts-tags" class="tag-list"></div>
+            </div>
+            <div>
+              <label class="field-label" for="pf-facs">Facilities (comma-separated)</label>
+              <textarea id="pf-facs" class="field" rows="2"></textarea>
+              <p class="note-sm mt-1">Set availability for each facility in the Facilities tab.</p>
+            </div>
+            <div class="wrap-row">
+              <button type="submit" class="btn-primary">Save profile</button>
+              <button type="button" id="pf-reset" class="btn-outline">Discard changes</button>
+            </div>
+          </form>
+          <div class="panel stack-sm">
+            <h2>Location</h2>
+            <p class="note-sm">Click the map or drag the marker to set the coordinates. Press <strong>Save profile</strong> to confirm.</p>
+            <div id="pf-map" class="ad-map"></div>
+            <div class="wrap-row">
+              <button type="button" id="pf-geoloc" class="btn-outline btn-sm">Use my current location</button>
+              <button type="button" id="pf-geocode" class="btn-outline btn-sm">Find from address</button>
+            </div>
+            <div id="pf-geo-results" class="stack-sm"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Doctors -->
+      <section id="tab-doctors" class="ad-pane hidden stack-md">
+        <div class="row">
+          <h2 class="ad-h2">Doctors</h2>
+          <div class="wrap-row">
+            <label class="note-sm ad-inline-check"><input type="checkbox" id="dr-show-inactive"> Show deactivated</label>
+            <button type="button" id="dr-refresh" class="btn-outline btn-sm">Refresh</button>
+            <button type="button" id="dr-add-toggle" class="btn-primary btn-sm">Add doctor</button>
+          </div>
+        </div>
+        <form id="dr-add-form" class="panel hidden">
+          <h2>Add doctor</h2>
+          <div class="form-grid mt-2">
+            <div><label class="field-label" for="dr-add-name">Name</label><input id="dr-add-name" class="field" required></div>
+            <div><label class="field-label" for="dr-add-spec">Specialization</label><input id="dr-add-spec" class="field" required></div>
+            <div><label class="field-label" for="dr-add-dept">Department</label><input id="dr-add-dept" class="field" list="dept-options"></div>
+            <div><label class="field-label" for="dr-add-hours">Consultation hours</label><input id="dr-add-hours" class="field" placeholder="Mon-Sat 10:00-14:00"></div>
+            <div>
+              <label class="field-label" for="dr-add-status">Initial status</label>
+              <select id="dr-add-status" class="field">
+                <option value="">Not confirmed</option>
+                <option value="available">Available</option>
+                <option value="unavailable">Unavailable</option>
+                <option value="busy">Busy</option>
+                <option value="on_leave">On Leave</option>
+              </select>
+            </div>
+          </div>
+          <div class="wrap-row mt-2">
+            <button type="submit" class="btn-primary btn-sm">Add doctor</button>
+            <button type="button" id="dr-add-cancel" class="btn-outline btn-sm">Cancel</button>
+          </div>
+        </form>
+        <datalist id="dept-options"></datalist>
+        <div class="panel table-wrap">
+          <table class="ad-table">
+            <thead><tr><th>Doctor</th><th>Department</th><th>Consultation hours</th><th>Status</th><th>Last updated</th><th>Set status</th><th>Actions</th></tr></thead>
+            <tbody id="dr-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Facilities -->
+      <section id="tab-facilities" class="ad-pane hidden stack-md">
+        <div class="row">
+          <h2 class="ad-h2">Facilities</h2>
+          <button type="button" id="fc-refresh" class="btn-outline btn-sm">Refresh</button>
+        </div>
+        <p class="note-sm"><span class="tag tag-neutral">Listed</span> means the catalogue lists the facility but nobody at the hospital has confirmed it yet.</p>
+        <div class="panel table-wrap">
+          <table class="ad-table">
+            <thead><tr><th>Facility</th><th>Current</th><th>Set status</th><th>Note</th><th>Last updated</th><th></th></tr></thead>
+            <tbody id="fc-tbody"></tbody>
+          </table>
+        </div>
+        <form id="fc-add-form" class="panel">
+          <h2>Add other facility</h2>
+          <div class="form-grid mt-2">
+            <div><label class="field-label" for="fc-add-name">Facility name</label><input id="fc-add-name" class="field" required></div>
+            <div>
+              <label class="field-label" for="fc-add-status">Status</label>
+              <select id="fc-add-status" class="field">
+                <option value="available">Available</option>
+                <option value="limited">Limited</option>
+                <option value="unavailable">Unavailable</option>
+              </select>
+            </div>
+            <div><label class="field-label" for="fc-add-note">Note (optional)</label><input id="fc-add-note" class="field"></div>
+            <div><button type="submit" class="btn-primary">Add facility</button></div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Pipeline -->
+      <section id="tab-pipeline" class="ad-pane hidden stack-md">
+        <h2 class="ad-h2">Data pipeline</h2>
+        <div class="panel stack-sm">
+          <div class="row">
+            <h2>Scraper</h2>
+            <div class="wrap-row">
+              <button type="button" id="sc-start" class="btn-primary btn-sm">Start</button>
+              <button type="button" id="sc-pause" class="btn-outline btn-sm">Pause</button>
+              <button type="button" id="sc-resume" class="btn-outline btn-sm">Resume</button>
+              <button type="button" id="sc-stop" class="btn-danger btn-sm">Stop</button>
+              <button type="button" id="sc-refresh" class="btn-outline btn-sm">Refresh status</button>
+            </div>
+          </div>
+          <details class="disclosure" open>
+            <summary>Run options</summary>
+            <form id="sc-options" class="disclosure-body stack-sm">
+              <fieldset class="ad-fieldset">
+                <legend class="field-label">Categories</legend>
+                <div class="wrap-row" id="sc-cats"></div>
+              </fieldset>
+              <div class="form-grid">
+                <div><label class="field-label" for="sc-max-sources">Max sources</label><input type="number" min="1" id="sc-max-sources" class="field" placeholder="all"></div>
+                <div><label class="field-label" for="sc-max-pages">Max pages per source</label><input type="number" min="1" id="sc-max-pages" class="field" placeholder="default"></div>
+              </div>
+              <div class="wrap-row">
+                <label class="ad-inline-check"><input type="checkbox" id="sc-discover"> Discover links</label>
+                <label class="ad-inline-check"><input type="checkbox" id="sc-force"> Force re-fetch</label>
+              </div>
+            </form>
+          </details>
+          <div id="sc-status" class="stack-sm"></div>
+        </div>
+
+        <div class="panel stack-sm">
+          <div class="row">
+            <h2>Validation report</h2>
+            <div class="wrap-row">
+              <button type="button" id="vr-refresh" class="btn-outline btn-sm">Refresh</button>
+              <button type="button" id="vr-run" class="btn-primary btn-sm">Validate new data</button>
+            </div>
+          </div>
+          <div id="vr-body"></div>
+        </div>
+
+        <div class="panel stack-sm">
+          <div class="row">
+            <h2>RAG index</h2>
+            <div class="wrap-row">
+              <button type="button" id="rag-health-btn" class="btn-outline btn-sm">Check health</button>
+              <button type="button" id="rag-index" class="btn-primary btn-sm">Re-index RAG (incremental)</button>
+            </div>
+          </div>
+          <div id="rag-health"></div>
+          <div id="rag-result"></div>
+        </div>
+      </section>
+
+      <!-- Users -->
+      <section id="tab-users" class="ad-pane hidden stack-md">
+        <div class="row">
+          <h2 class="ad-h2">Admin users</h2>
+          <button type="button" id="us-refresh" class="btn-outline btn-sm">Refresh</button>
+        </div>
+        <form id="us-form" class="panel">
+          <h2>Create admin account</h2>
+          <div class="form-grid mt-2">
+            <div><label class="field-label" for="us-name">Username</label><input id="us-name" class="field" autocomplete="off" required></div>
+            <div><label class="field-label" for="us-pass">Password (min 8)</label><input type="password" id="us-pass" class="field" minlength="8" autocomplete="new-password" required></div>
+            <div>
+              <label class="field-label" for="us-role">Role</label>
+              <select id="us-role" class="field">
+                <option value="hospital_admin">Hospital admin</option>
+                <option value="super_admin">Super admin</option>
+              </select>
+            </div>
+            <div id="us-hosp-wrap">
+              <label class="field-label" for="us-hosp">Hospital</label>
+              <select id="us-hosp" class="field"></select>
+            </div>
+            <div><button type="submit" class="btn-primary">Create</button></div>
+          </div>
+        </form>
+        <div class="panel table-wrap">
+          <table class="ad-table">
+            <thead><tr><th>Username</th><th>Role</th><th>Hospital</th><th>Created</th><th></th></tr></thead>
+            <tbody id="us-tbody"></tbody>
+          </table>
+        </div>
+      </section>
     </section>
   </main>
 
-  <script type="module" src="/static/admin.js"></script>
+  <!-- Edit doctor modal -->
+  <dialog id="dr-edit-dialog" class="ad-dialog">
+    <form id="dr-edit-form" method="dialog" class="stack-sm">
+      <h2>Edit doctor</h2>
+      <div><label class="field-label" for="dr-edit-name">Name</label><input id="dr-edit-name" class="field" required></div>
+      <div><label class="field-label" for="dr-edit-spec">Specialization</label><input id="dr-edit-spec" class="field" required></div>
+      <div><label class="field-label" for="dr-edit-dept">Department</label><input id="dr-edit-dept" class="field" list="dept-options"></div>
+      <div><label class="field-label" for="dr-edit-hours">Consultation hours</label><input id="dr-edit-hours" class="field"></div>
+      <div class="wrap-row">
+        <button type="submit" value="save" class="btn-primary btn-sm">Save</button>
+        <button type="button" id="dr-edit-cancel" class="btn-outline btn-sm">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/static/vendor/leaflet/leaflet.js"></script>
+  <script src="/static/admin.js"></script>
 </body>
 </html>

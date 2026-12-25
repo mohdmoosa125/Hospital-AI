@@ -1,0 +1,57 @@
+{
+  "document_id": "doc_0e8bf07495f64e3a",
+  "title": "Introduction",
+  "category": "medical_guidelines",
+  "organization": "World Health Organization (WHO)",
+  "source_url": "https://www.who.int/news-room/fact-sheets",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "open_access",
+  "publication_date": "",
+  "downloaded_at": "2026-12-25T12:55:08.462181+00:00",
+  "validated_at": "2026-12-25T12:55:38.475874+00:00",
+  "sha256": "0e8bf07495f64e3a45d0cbf69aa84860c97d764e373f55b6fd35a3f798fbb4b0",
+  "size_bytes": 181250,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 2605,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 84.6,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 5.0,
+    "source_authority": 19.6,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\www_who_int_toolkit-for-routine-health-information-system-data_0e8bf07495f6.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [],
+    "phones": [],
+    "emails": [
+      "healthinfo@who.int"
+    ],
+    "urls": [],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "SCORE",
+      "DHIS2"
+    ]
+  },
+  "content_hash": "4ba76ab52a992aeb2b579719f6e98e34f68ec483358f7c55151cba5cdb84438e",
+  "canonical_source": "https://www.who.int/data/data-collection-tools/health-service-data/toolkit-for-routine-health-information-system-data",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\www_who_int_toolkit-for-routine-health-information-system-data_0e8bf07495f6.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_0e8bf07495f64e3a.json"
+}

@@ -1,0 +1,56 @@
+{
+  "document_id": "doc_297b0e5dfb532fd8",
+  "title": "Fever: MedlinePlus",
+  "category": "medical_guidelines",
+  "organization": "U.S. National Library of Medicine (Public Domain)",
+  "source_url": "https://medlineplus.gov/healthtopics.html",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "public_domain",
+  "publication_date": "",
+  "downloaded_at": "2026-12-25T12:55:21.611662+00:00",
+  "validated_at": "2026-12-25T12:55:37.591260+00:00",
+  "sha256": "297b0e5dfb532fd81bcca68dec8d14b3b0f29efffd9163eecd5f2a507fb96472",
+  "size_bytes": 96419,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 5535,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 91.5,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 12.5,
+    "source_authority": 19.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\medlineplus_gov_fever_297b0e5dfb53.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [],
+    "phones": [],
+    "emails": [],
+    "urls": [
+      "https://medlineplus.gov/fever.html"
+    ],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "MEDICAL ENCYCLOPEDIA"
+    ]
+  },
+  "content_hash": "9149a7dd63db0a03f7acc7c1cf94d23a95c61e3d35b6e23550bd13fd920cf42f",
+  "canonical_source": "https://medlineplus.gov/fever.html",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\medlineplus_gov_fever_297b0e5dfb53.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_297b0e5dfb532fd8.json"
+}

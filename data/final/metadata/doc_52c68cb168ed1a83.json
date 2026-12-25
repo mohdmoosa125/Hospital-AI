@@ -1,0 +1,77 @@
+{
+  "document_id": "doc_52c68cb168ed1a83",
+  "title": "Health Checkup Packages | Bhopal Multispeciality Hospital",
+  "category": "hospitals",
+  "organization": "Bhopal Multispeciality Hospital",
+  "source_url": "https://bmhbhopal.com/health-packages",
+  "state": "ALL",
+  "city": "National",
+  "language": "en",
+  "license_status": "permission_not_confirmed_research_only",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:35:47.213245+00:00",
+  "validated_at": "2026-12-25T12:53:12.420692+00:00",
+  "sha256": "52c68cb168ed1a8391669c0e7f7e6d6810e22f80fec51b1bae5ec799deb4d7b1",
+  "size_bytes": 16958,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 2408,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 94.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 14.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\bmhbhopal_com_health-packages_52c68cb168ed.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [
+      "Pathology",
+      "Pediatric"
+    ],
+    "departments": [],
+    "phones": [
+      "7470898928",
+      "07554094119"
+    ],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [],
+    "currency_inr_values": [
+      7.0
+    ],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [
+      "ECG",
+      "chest X-Ray",
+      "ultrasound",
+      "HbA1c",
+      "Glucose",
+      "Hemogram",
+      "CBC",
+      "Urine Routine",
+      "TMT",
+      "Lipid Profile",
+      "USG",
+      "TSH",
+      "Blood Sugar",
+      "LFT",
+      "KFT",
+      "2D Echo"
+    ],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "content_hash": "86ddacc432d050a6898d8739f7b18c1976e500059d8dc9fe005f7a0693e0047f",
+  "canonical_source": "https://bmhbhopal.com/health-packages",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\bmhbhopal_com_health-packages_52c68cb168ed.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_52c68cb168ed1a83.json"
+}

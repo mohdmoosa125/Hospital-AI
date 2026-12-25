@@ -10,7 +10,7 @@
   "license_status": "public_domain",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:25:47.863071+00:00",
-  "validated_at": "2026-12-21T05:26:47.307572+00:00",
+  "validated_at": "2026-12-25T12:53:16.411954+00:00",
   "sha256": "cdab91619a4b0d085ee148b46bdba39db07e63acbc1e2ddfaf73b25cfc4d853e",
   "size_bytes": 38888,
   "file_kind": "html",
@@ -61,6 +61,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "cc5cc3c05695c96eb66bb414f05499b33802f846e249b16d5eb88a0f1860f294",
+  "canonical_source": "https://medlineplus.gov/lab-tests/vitamin-d-test/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\diagnostics\\medlineplus_gov_vitamin-d-test_cdab91619a4b.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_cdab91619a4b0d08.json"
 }

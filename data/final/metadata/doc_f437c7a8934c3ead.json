@@ -10,7 +10,7 @@
   "license_status": "public_domain",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:27:08.449676+00:00",
-  "validated_at": "2026-12-21T05:26:47.291216+00:00",
+  "validated_at": "2026-12-25T12:53:16.199695+00:00",
   "sha256": "f437c7a8934c3eadc12cbcfe688988f14a5cf6f4ce43492608f40b71ccf35895",
   "size_bytes": 64448,
   "file_kind": "html",
@@ -47,6 +47,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "1ebad47941166125496067e7c5ffb0fc2ad209ea70bcad19ad293cb60a56b752",
+  "canonical_source": "https://medlineplus.gov/understandingmedicalresearch.html",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\insurance\\medlineplus_gov_understandingmedicalresearch_f437c7a8934c.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_f437c7a8934c3ead.json"
 }

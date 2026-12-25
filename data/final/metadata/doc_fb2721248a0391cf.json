@@ -10,7 +10,7 @@
   "license_status": "public_domain",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:25:28.167571+00:00",
-  "validated_at": "2026-12-21T05:26:46.972403+00:00",
+  "validated_at": "2026-12-25T12:53:14.069635+00:00",
   "sha256": "fb2721248a0391cf14ad0d4e75b64d4cae8c468cfa9d3680f890f2bdfd2ad997",
   "size_bytes": 39234,
   "file_kind": "html",
@@ -65,6 +65,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "82a56562f452bf13f36a5f032232051e6c609fa83738996abd2086df2a2f9108",
+  "canonical_source": "https://medlineplus.gov/lab-tests/comprehensive-metabolic-panel-cmp/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\diagnostics\\medlineplus_gov_comprehensive-metabolic-panel-cmp_fb2721248a03.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_fb2721248a0391cf.json"
 }

@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:24:06.237147+00:00",
-  "validated_at": "2026-12-21T05:26:46.762767+00:00",
+  "validated_at": "2026-12-25T12:53:12.738864+00:00",
   "sha256": "d4831b668630a3e18c9e881ae022dd605cdda9d0e0e961a142e9b276026bdbb9",
   "size_bytes": 148403,
   "file_kind": "html",
@@ -49,6 +49,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "fa87f1583d903844a77c3e0599420d9db5719dc31290d708919a361e00cad544",
+  "canonical_source": "https://guna.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\guna_nic_in_hospitals_d4831b668630.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_d4831b668630a3e1.json"
 }

@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:26:13.669776+00:00",
-  "validated_at": "2026-12-21T05:26:47.440255+00:00",
+  "validated_at": "2026-12-25T12:53:17.185260+00:00",
   "sha256": "c15e3c87913dc221088132b558d74cfc5751863f638655d5dcf2e218ca927fc0",
   "size_bytes": 150829,
   "file_kind": "html",
@@ -54,6 +54,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "c207ce3c6d8fb6b6cf063a8ca4ab67afa07af5fbada5540d422deabc5eadd239",
+  "canonical_source": "https://tikamgarh.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\tikamgarh_nic_in_hospitals_c15e3c87913d.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_c15e3c87913dc221.json"
 }

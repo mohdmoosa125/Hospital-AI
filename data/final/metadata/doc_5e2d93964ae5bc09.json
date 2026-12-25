@@ -1,0 +1,62 @@
+{
+  "document_id": "doc_5e2d93964ae5bc09",
+  "title": "Ayushman Bharat",
+  "category": "pricing",
+  "organization": "State Health Agency, Madhya Pradesh",
+  "source_url": "https://ayushmanbharat.mp.gov.in/",
+  "state": "Madhya Pradesh",
+  "city": "ALL",
+  "language": "mixed",
+  "license_status": "official_public_reference",
+  "publication_date": "",
+  "downloaded_at": "2026-12-25T13:18:24.443504+00:00",
+  "validated_at": "2026-12-25T13:20:53.016270+00:00",
+  "sha256": "5e2d93964ae5bc09296db83ee77f5034c406c970bd4f6b31e232677545b0894c",
+  "size_bytes": 179827,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 6036,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 88.75,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 19.95,
+    "relevance": 10.0,
+    "source_authority": 18.8,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\ayushmanbharat_mp_gov_in_5e2d93964ae5.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [
+      "District Implementation Unit"
+    ],
+    "phones": [],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [
+      "16 October 2025",
+      "2026-05-25",
+      "2025-12-05",
+      "2026-12-22"
+    ],
+    "diagnostic_tests": [],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": [
+      "CHECK ELIGIBILITY",
+      "70 AND 70+"
+    ]
+  },
+  "content_hash": "80caa00be8bc04e558602763a063df384db650365c23b34daea250fd21286a29",
+  "canonical_source": "https://ayushmanbharat.mp.gov.in/",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\ayushmanbharat_mp_gov_in_5e2d93964ae5.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_5e2d93964ae5bc09.json"
+}

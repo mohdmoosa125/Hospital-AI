@@ -10,7 +10,7 @@
   "license_status": "public_domain",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:07:57.313529+00:00",
-  "validated_at": "2026-12-21T05:26:47.175646+00:00",
+  "validated_at": "2026-12-25T12:53:15.611686+00:00",
   "sha256": "1b81b8bb5d29d18941e67fc36337c98d4406261c5fdafe412c6d9b0bb48adc8e",
   "size_bytes": 39155,
   "file_kind": "html",
@@ -70,6 +70,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "617f6dcd585573362f06bffd1bfd48d3d8c309f0bbcb5f37d1b149df225e6dd8",
+  "canonical_source": "https://medlineplus.gov/lab-tests/liver-function-tests/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\diagnostics\\medlineplus_gov_liver-function-tests_1b81b8bb5d29.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_1b81b8bb5d29d189.json"
 }

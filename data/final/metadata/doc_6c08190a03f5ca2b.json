@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:23:56.744574+00:00",
-  "validated_at": "2026-12-21T05:26:46.804977+00:00",
+  "validated_at": "2026-12-25T12:53:13.031611+00:00",
   "sha256": "6c08190a03f5ca2b014b0fa0bcfa11d1927a7c5d993fca82a8e554f8efb54889",
   "size_bytes": 173996,
   "file_kind": "html",
@@ -55,6 +55,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "888a64b0ff1aa8225d0a972087617e815ac478f5c310651d357b3d538bf10a6c",
+  "canonical_source": "https://khandwa.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\khandwa_nic_in_hospitals_6c08190a03f5.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_6c08190a03f5ca2b.json"
 }

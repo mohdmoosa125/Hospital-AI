@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" class="fs-md">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Aarogyam | Care Finder</title>
+  <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/finder.css">
+</head>
+<body>
+  <a class="skip-link" href="#cf-main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap row">
+      <div class="brand">
+        <svg class="logo-svg" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="12" r="8" fill="#f39227"/>
+          <path d="M4 16Q31 17 32 45Q33 17 60 16Q58 48 32 58Q6 48 4 16" fill="#00796a"/>
+          <path d="M1 36Q19 40 32 58Q45 40 63 36Q58 56 32 61Q6 56 1 36" fill="#123d58"/>
+          <path fill="#ffffff" d="M29 30h6v7h7v6h-7v7h-6v-7h-7v-6h7z"/>
+        </svg>
+        <span>Aarogyam<small>Care Finder — hospitals, doctors &amp; facilities</small></span>
+      </div>
+      <nav class="wrap-row cf-nav" aria-label="Site">
+        <a href="/" class="btn-outline btn-sm">Home</a>
+        <a href="/static/admin.html" class="btn-outline btn-sm">Hospital admin</a>
+        <a href="tel:112" class="cf-emergency-link">Emergency: 112</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="cf-main" class="wrap cf-main">
+    <section id="cf-location" class="panel cf-location" aria-labelledby="cf-loc-title">
+      <div class="row">
+        <h2 id="cf-loc-title">Your location</h2>
+        <span id="cf-loc-status" class="note-sm" role="status" aria-live="polite">Location not set</span>
+      </div>
+      <div id="cf-loc-prompt" class="notice notice-warn mt-1 hidden">
+        <strong>Location needed:</strong> share your location to find nearby hospitals.
+        <button type="button" id="cf-loc-prompt-gps" class="btn-primary btn-sm">Use my location (GPS)</button>
+      </div>
+      <div class="cf-loc-controls mt-2">
+        <button type="button" id="cf-gps" class="btn-primary">Use my location (GPS)</button>
+        <form id="cf-geo-form" class="cf-geo-form">
+          <label class="sr-only" for="cf-geo-q">Town, area or address</label>
+          <input type="text" id="cf-geo-q" class="field" placeholder="Town, area or address (e.g. Bhopal)" autocomplete="off">
+          <button type="submit" id="cf-geo-search" class="btn-outline">Search</button>
+        </form>
+        <div class="cf-district">
+          <label class="sr-only" for="cf-district">District</label>
+          <select id="cf-district" class="field">
+            <option value="">Or choose a district…</option>
+          </select>
+        </div>
+      </div>
+      <div id="cf-geo-msg" class="note-sm mt-1 hidden" role="alert"></div>
+      <ul id="cf-geo-results" class="cf-geo-results hidden" aria-label="Location results"></ul>
+    </section>
+
+    <div class="cf-grid">
+      <section class="panel cf-chat" aria-labelledby="cf-chat-title">
+        <h2 id="cf-chat-title">Care assistant</h2>
+        <div id="cf-messages" class="cf-messages" role="log" aria-live="polite">
+          <div class="cf-msg cf-msg-assistant"><div class="cf-bubble">Namaste! Tell me what care you are looking for — a specialist, a facility such as MRI, or a nearby hospital.</div></div>
+        </div>
+        <div class="cf-chips" id="cf-chips">
+          <button type="button" class="cf-chip">I have knee pain. Which hospital should I visit?</button>
+          <button type="button" class="cf-chip">I need a cardiologist</button>
+          <button type="button" class="cf-chip">Where can I find an MRI facility?</button>
+          <button type="button" class="cf-chip">Which hospital has an orthopaedic department?</button>
+          <button type="button" class="cf-chip">Which doctors are currently available?</button>
+          <button type="button" class="cf-chip">Find a nearby hospital</button>
+        </div>
+        <form id="cf-chat-form" class="cf-chat-form">
+          <label class="sr-only" for="cf-chat-input">Your message</label>
+          <input type="text" id="cf-chat-input" class="field" placeholder="Describe what you need…" autocomplete="off" maxlength="1000">
+          <button type="submit" id="cf-chat-send" class="btn-primary">Send</button>
+        </form>
+        <p id="cf-disclaimer" class="note-sm cf-disclaimer">This assistant helps you discover hospitals, doctors and facilities only. It is not a replacement for a medical assessment by a qualified doctor.</p>
+      </section>
+
+      <section class="cf-results" aria-labelledby="cf-results-title">
+        <div id="cf-emergency" class="cf-emergency-banner hidden" role="alert">
+          <strong>This may be an emergency.</strong>
+          <a href="tel:112" class="cf-emergency-call">Call 112 now</a>
+        </div>
+        <div class="panel cf-map-panel">
+          <div id="cf-map" class="cf-map" aria-label="Map of hospitals"></div>
+        </div>
+        <div class="panel cf-browse">
+          <h2 id="cf-results-title" class="sr-only">Hospitals</h2>
+          <form id="cf-browse-form" class="cf-browse-form">
+            <label class="sr-only" for="cf-specialty">Specialty</label>
+            <select id="cf-specialty" class="field"><option value="">Any specialty</option></select>
+            <label class="sr-only" for="cf-facility">Facility</label>
+            <select id="cf-facility" class="field"><option value="">Any facility</option></select>
+            <button type="submit" id="cf-browse-search" class="btn-navy">Search</button>
+          </form>
+        </div>
+        <div id="cf-results-status" class="note-sm" role="status" aria-live="polite"></div>
+        <div id="cf-cards" class="cf-cards"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/static/vendor/leaflet/leaflet.js"></script>
+  <script src="/static/finder.js"></script>
+</body>
+</html>

@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:25:49.358925+00:00",
-  "validated_at": "2026-12-21T05:26:46.789339+00:00",
+  "validated_at": "2026-12-25T12:53:12.973376+00:00",
   "sha256": "419e20cb0e71c7346fda887fcc35b060d7d18844f9c7203d21eb18551b686a51",
   "size_bytes": 179997,
   "file_kind": "html",
@@ -56,6 +56,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "84fbe994cfe578d1a8c75ad18dca53689bcd846d7cfb812617f2124b07c6bbbe",
+  "canonical_source": "https://jhabua.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\jhabua_nic_in_hospitals_419e20cb0e71.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_419e20cb0e71c734.json"
 }

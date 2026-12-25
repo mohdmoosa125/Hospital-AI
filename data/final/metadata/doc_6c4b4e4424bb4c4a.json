@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:25:30.287701+00:00",
-  "validated_at": "2026-12-21T05:26:46.448528+00:00",
+  "validated_at": "2026-12-25T12:53:11.008148+00:00",
   "sha256": "6c4b4e4424bb4c4a9858177816379af5db60b2879e031b7f27666c081eb93446",
   "size_bytes": 148369,
   "file_kind": "html",
@@ -51,6 +51,8 @@
       "DIRECTORY"
     ]
   },
+  "content_hash": "5ac62ef6239caa5f9b9adc28280a4a34d67e7f32f113b6327685685c45f80504",
+  "canonical_source": "https://alirajpur.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\alirajpur_nic_in_hospitals_6c4b4e4424bb.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_6c4b4e4424bb4c4a.json"
 }

@@ -10,7 +10,7 @@
   "license_status": "open_access",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:25:47.589443+00:00",
-  "validated_at": "2026-12-21T05:26:47.525399+00:00",
+  "validated_at": "2026-12-25T12:53:18.176903+00:00",
   "sha256": "bb7b715889dccc8a28d6dfc9680022309158b4fa325bfd6f1e3c33ab2e3efc7e",
   "size_bytes": 221982,
   "file_kind": "html",
@@ -61,6 +61,8 @@
       "11 May 2026"
     ]
   },
+  "content_hash": "06d7e48029972a0b652f7c8087cdef1793e9c581fd51652c7d28e1ba2f7e06a2",
+  "canonical_source": "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\www_who_int_cardiovascular-diseases-_cvds_bb7b715889dc.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_bb7b715889dccc8a.json"
 }

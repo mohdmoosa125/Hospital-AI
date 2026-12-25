@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:08:25.296959+00:00",
-  "validated_at": "2026-12-21T05:26:46.706201+00:00",
+  "validated_at": "2026-12-25T12:53:12.360789+00:00",
   "sha256": "388a9cb8df154afd573ee282b692a0c377a86fdaafd8cc1ecf74bde8d88a71c3",
   "size_bytes": 200488,
   "file_kind": "html",
@@ -60,6 +60,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "670ff0b7f34248b1a34e7909238d573e4a3b754fd868baafbc724945071e7328",
+  "canonical_source": "https://bhopal.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\bhopal_nic_in_hospitals_388a9cb8df15.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_388a9cb8df154afd.json"
 }

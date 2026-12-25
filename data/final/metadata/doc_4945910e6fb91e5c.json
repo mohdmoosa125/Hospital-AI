@@ -1,0 +1,85 @@
+{
+  "document_id": "doc_4945910e6fb91e5c",
+  "title": "OPD Services - Gandhi Medical College, Bhopal",
+  "category": "hospitals",
+  "organization": "Gandhi Medical College",
+  "source_url": "https://gmcbhopal.net/en/opd-hamidia",
+  "state": "Madhya Pradesh",
+  "city": "Bhopal",
+  "language": "en",
+  "license_status": "permission_not_confirmed_research_only",
+  "publication_date": "",
+  "downloaded_at": "2026-12-21T05:48:06.122657+00:00",
+  "validated_at": "2026-12-25T12:53:12.721261+00:00",
+  "sha256": "4945910e6fb91e5c70b1939d62f405b9e02ec00bc93536c2bc79407816c98ec0",
+  "size_bytes": 70975,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 3103,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 94.0,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 20.0,
+    "source_authority": 14.0,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\gmcbhopal_net_opd-hamidia_4945910e6fb9.html",
+  "entities": {
+    "hospital_names": [
+      "Hamidia Hospital"
+    ],
+    "specialties": [
+      "Cardiology",
+      "Dentistry",
+      "Dermatology",
+      "Emergency Medicine",
+      "Gastroenterology",
+      "Oncology",
+      "Nephrology",
+      "Neurology",
+      "Neurosurgery",
+      "Obstetrics",
+      "Gynaecology",
+      "Ophthalmology",
+      "Orthopedics",
+      "Paediatrics",
+      "Pathology",
+      "Psychiatry",
+      "Urology"
+    ],
+    "departments": [
+      "News Corner Contact Us About US OPD",
+      "Services IPD",
+      "Average Daily Bed Occupancy OPD",
+      "Services Select Department"
+    ],
+    "phones": [
+      "9303123849"
+    ],
+    "emails": [
+      "deangmc_bpl@yahoo.co.in"
+    ],
+    "urls": [],
+    "pin_codes": [
+      "462001"
+    ],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [],
+    "diagnostic_tests": [],
+    "procedures": [
+      "Radiotherapy"
+    ],
+    "room_categories": [],
+    "document_ids": [],
+    "headings": []
+  },
+  "content_hash": "1e825dd0214db434d92f2c77ce6e4dbac75178b050726bbea91012ae055fd093",
+  "canonical_source": "https://gmcbhopal.net/en/opd-hamidia",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\gmcbhopal_net_opd-hamidia_4945910e6fb9.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_4945910e6fb91e5c.json"
+}

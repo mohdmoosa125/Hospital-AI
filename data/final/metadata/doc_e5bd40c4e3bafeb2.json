@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:26:00.001105+00:00",
-  "validated_at": "2026-12-21T05:26:47.348023+00:00",
+  "validated_at": "2026-12-25T12:53:16.611673+00:00",
   "sha256": "e5bd40c4e3bafeb25c528c6de5ac32eac6c0ff5ab4d619826aa09abd299d1d50",
   "size_bytes": 136834,
   "file_kind": "html",
@@ -50,6 +50,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "63fc93df9c9d5d7420674e785374c27320368fb9de81eb00dcb760abcd463ffa",
+  "canonical_source": "https://pandhurna.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\pandhurna_nic_in_hospitals_e5bd40c4e3ba.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_e5bd40c4e3bafeb2.json"
 }

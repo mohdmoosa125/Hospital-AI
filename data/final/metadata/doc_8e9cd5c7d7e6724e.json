@@ -10,7 +10,7 @@
   "license_status": "public_domain",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:26:05.265143+00:00",
-  "validated_at": "2026-12-21T05:26:47.123469+00:00",
+  "validated_at": "2026-12-25T12:53:15.178311+00:00",
   "sha256": "8e9cd5c7d7e6724e41a750534d3f49c74b97da78a205cd2ca469a9504fe06fce",
   "size_bytes": 110759,
   "file_kind": "html",
@@ -55,6 +55,8 @@
       "MEDICAL ENCYCLOPEDIA"
     ]
   },
+  "content_hash": "be13a1cab4f21e0015713743d65d1f9c1aae626478710772310ce11694c1d8a7",
+  "canonical_source": "https://medlineplus.gov/hernia.html",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\medlineplus_gov_hernia_8e9cd5c7d7e6.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_8e9cd5c7d7e6724e.json"
 }

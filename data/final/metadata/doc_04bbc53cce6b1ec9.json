@@ -10,7 +10,7 @@
   "license_status": "permission_not_confirmed_research_only",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:26:46.541339+00:00",
-  "validated_at": "2026-12-21T05:26:46.686250+00:00",
+  "validated_at": "2026-12-25T12:53:12.235105+00:00",
   "sha256": "04bbc53cce6b1ec9fa9a8ace65004f71ae935de43352f57340e41cdd12c374ce",
   "size_bytes": 169122,
   "file_kind": "html",
@@ -78,6 +78,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "f94c85dc607b96b07847dfe09ae04efc469dac3f21aa56258b96b5527677d59e",
+  "canonical_source": "https://bansalhospital.com/departments/pediatrics/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\bansalhospital_com_pediatrics_04bbc53cce6b.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_04bbc53cce6b1ec9.json"
 }

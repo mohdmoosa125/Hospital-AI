@@ -1,0 +1,63 @@
+{
+  "document_id": "doc_8270061880c49761",
+  "title": "Data",
+  "category": "medical_guidelines",
+  "organization": "World Health Organization (WHO)",
+  "source_url": "https://www.who.int/news-room/fact-sheets",
+  "state": "ALL",
+  "city": "International",
+  "language": "en",
+  "license_status": "open_access",
+  "publication_date": "",
+  "downloaded_at": "2026-12-25T12:51:06.433131+00:00",
+  "validated_at": "2026-12-25T12:53:18.457945+00:00",
+  "sha256": "8270061880c4976170b5a7eb3bf9bd668e1f705de3c6c7dfa93fcff27c21c58b",
+  "size_bytes": 311433,
+  "file_kind": "html",
+  "page_count": 1,
+  "total_chars": 29931,
+  "ocr_required": false,
+  "ocr_processed": false,
+  "quality_score": 89.6,
+  "quality_breakdown": {
+    "extraction": 25.0,
+    "readability": 20.0,
+    "relevance": 10.0,
+    "source_authority": 19.6,
+    "metadata_completeness": 15.0
+  },
+  "decision": "approved",
+  "raw_file": "C:\\projects\\hospital system\\Aarogyam\\Scraper\\raw_data\\html\\www_who_int_data_8270061880c4.html",
+  "entities": {
+    "hospital_names": [],
+    "specialties": [],
+    "departments": [
+      "United Nations Statistical Department"
+    ],
+    "phones": [],
+    "emails": [],
+    "urls": [],
+    "pin_codes": [],
+    "currency_inr_values": [],
+    "price_ranges": [],
+    "dates": [
+      "20 April 2023"
+    ],
+    "diagnostic_tests": [
+      "glucose"
+    ],
+    "procedures": [],
+    "room_categories": [],
+    "document_ids": [
+      "COVID-19"
+    ],
+    "headings": [
+      "20 April 2023",
+      "COVID-19"
+    ]
+  },
+  "content_hash": "777bf2232819c3fca7b4e75e5212f6fd631e31b15c3f823edeac09c9cf8e6403",
+  "canonical_source": "https://www.who.int/data/inequality-monitor/data",
+  "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\medical_guidelines\\www_who_int_data_8270061880c4.html",
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_8270061880c49761.json"
+}

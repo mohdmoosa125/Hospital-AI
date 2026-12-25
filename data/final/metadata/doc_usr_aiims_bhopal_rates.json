@@ -1,0 +1,21 @@
+{
+  "document_id": "doc_usr_aiims_bhopal_rates",
+  "title": "AIIMS Bhopal rate list (outpatient, inpatient, investigations, procedures)",
+  "category": "pricing",
+  "organization": "AIIMS Bhopal",
+  "source_url": "https://aiimsbhopal.edu.in",
+  "source_note": "User-supplied PDF (AIIMS Bhopal)",
+  "state": "Madhya Pradesh",
+  "city": "Bhopal",
+  "language": "en",
+  "license_status": "official_public_reference",
+  "downloaded_at": "2026-12-25T14:55:26.650635+00:00",
+  "validated_at": "2026-12-25T14:55:26.650635+00:00",
+  "sha256": "322551ad70dc7cf5ba74869b16da7aaaf85ea4546acfedf7a7b5304d62d1ab88",
+  "file_kind": "pdf",
+  "page_count": 24,
+  "decision": "approved",
+  "source": "user_supplied",
+  "authority_score": 0.95,
+  "quality_score": 88
+}

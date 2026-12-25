@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:26:30.631321+00:00",
-  "validated_at": "2026-12-21T05:26:47.372260+00:00",
+  "validated_at": "2026-12-25T12:53:16.843402+00:00",
   "sha256": "30d805e486199c62cbed1c1ea601581b58c98bcbb87c6ebdb8ad32dd6f872505",
   "size_bytes": 126932,
   "file_kind": "html",
@@ -51,6 +51,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "006b01cb263c6cd5eee115a4def52466cf0422cb5b6f9ce3904b23d60f324896",
+  "canonical_source": "https://ratlam.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\ratlam_nic_in_hospitals_30d805e48619.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_30d805e486199c62.json"
 }

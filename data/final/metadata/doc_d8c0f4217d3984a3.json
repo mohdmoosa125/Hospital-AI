@@ -10,7 +10,7 @@
   "license_status": "permission_not_confirmed_research_only",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:26:39.471174+00:00",
-  "validated_at": "2026-12-21T05:26:46.523496+00:00",
+  "validated_at": "2026-12-25T12:53:11.693827+00:00",
   "sha256": "d8c0f4217d3984a358b1aa6fdb862114dcbb9d8f986c84d9e14a0e83e5ce1f1b",
   "size_bytes": 168637,
   "file_kind": "html",
@@ -74,6 +74,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "b6a9746e0baa82ecaf9fb5998f8d72d94f3fcb301dc1d301fba3e7b90ed59e98",
+  "canonical_source": "https://bansalhospital.com/departments/gastroenterology/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\bansalhospital_com_gastroenterology_d8c0f4217d39.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_d8c0f4217d3984a3.json"
 }

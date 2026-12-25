@@ -10,7 +10,7 @@
   "license_status": "official_public_reference",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:38:32.088239+00:00",
-  "validated_at": "2026-12-21T05:39:11.692711+00:00",
+  "validated_at": "2026-12-25T12:53:07.511089+00:00",
   "sha256": "6fa8b2f6d3489caa8de18a1b2743b9f882d70b949b0e5ce40208a7043fe93bfd",
   "size_bytes": 2418,
   "file_kind": "pdf",
@@ -54,8 +54,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "d03f224c81589ec969e5815df15b11b461ac22183edabfbe61af9f8a4c5fa5e8",
+  "canonical_source": "https://bmhrc.ac.in/content/Hindi/2497_1_HealthCentreV.aspx",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\BMHRC-V_6fa8b2f6d348.pdf",
-  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_6fa8b2f6d3489caa.json",
-  "one_record_per_page": true,
-  "hospital_name": "Bhopal Memorial Hospital and Research Centre"
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_6fa8b2f6d3489caa.json"
 }

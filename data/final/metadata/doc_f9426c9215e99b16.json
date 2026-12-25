@@ -10,7 +10,7 @@
   "license_status": "public_domain",
   "publication_date": "",
   "downloaded_at": "2026-12-20T23:07:55.791669+00:00",
-  "validated_at": "2026-12-21T05:26:47.106094+00:00",
+  "validated_at": "2026-12-25T12:53:15.090919+00:00",
   "sha256": "f9426c9215e99b16d4baf2a532f099e0c066db34492747ae41b92a6cd6c40bcb",
   "size_bytes": 40312,
   "file_kind": "html",
@@ -69,6 +69,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "9949bc1223fa5ac10861574be6ab8aaac0a3e7e3385a4bce35af3f622f98641c",
+  "canonical_source": "https://medlineplus.gov/lab-tests/hemoglobin-a1c-hba1c-test/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\diagnostics\\medlineplus_gov_hemoglobin-a1c-hba1c-test_f9426c9215e9.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_f9426c9215e99b16.json"
 }

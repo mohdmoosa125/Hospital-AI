@@ -10,7 +10,7 @@
   "license_status": "permission_not_confirmed_research_only",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:38:31.977855+00:00",
-  "validated_at": "2026-12-21T05:39:11.613526+00:00",
+  "validated_at": "2026-12-25T12:53:07.375329+00:00",
   "sha256": "cc7e2933a4dad10543e3661f3867e2bd0707f603ad8b682af90c50f7af8d40ce",
   "size_bytes": 8345,
   "file_kind": "pdf",
@@ -72,8 +72,8 @@
     "document_ids": [],
     "headings": []
   },
+  "content_hash": "5227bff3b3c2a828031d04f2200bca8bbb8a1e6d06833df7b59606a1172c29ba",
+  "canonical_source": "https://bmhbhopal.com/doctors",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\BMH-doctor-timetable_cc7e2933a4da.pdf",
-  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_cc7e2933a4dad105.json",
-  "one_record_per_page": true,
-  "hospital_name": "Bhopal Multispeciality Hospital"
+  "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_cc7e2933a4dad105.json"
 }

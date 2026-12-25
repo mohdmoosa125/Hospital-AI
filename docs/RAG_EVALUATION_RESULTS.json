@@ -6,7 +6,7 @@
     "onnx_minilm": {
       "model": "all-MiniLM-L6-v2-onnx",
       "dim": 384,
-      "batch_5_latency_ms": 62.0
+      "batch_5_latency_ms": 109.0
     },
     "multilingual_hash": {
       "model": "multilingual-char-word-hash-v1",
@@ -15,9 +15,9 @@
     }
   },
   "indexing_summary": {
-    "final_documents_indexed": 107,
-    "final_doc_chunks": 445,
-    "bm25_total_chunks": 653,
+    "final_documents_indexed": 128,
+    "final_doc_chunks": 481,
+    "bm25_total_chunks": 695,
     "vector_store": {
       "backend": "chromadb",
       "backend_note": "Persistent ChromaDB client active.",
@@ -25,11 +25,11 @@
       "embedding_model": "all-MiniLM-L6-v2-onnx",
       "embedding_version": "1.0",
       "embedding_dim": 384,
-      "total_chunks": 653,
+      "total_chunks": 695,
       "collections": {
-        "hospital_profiles": 321,
+        "hospital_profiles": 353,
         "hospital_services": 49,
-        "hospital_pricing": 4,
+        "hospital_pricing": 14,
         "diagnostic_services": 79,
         "medical_guidelines": 152,
         "government_healthcare": 33,
@@ -38,22 +38,22 @@
     }
   },
   "retrieval_metrics": {
-    "hit_at_1": 0.75,
-    "hit_at_3": 0.868,
-    "hit_at_5": 0.908,
-    "mrr": 0.814,
-    "avg_latency_ms": 73.61,
+    "hit_at_1": 0.803,
+    "hit_at_3": 0.855,
+    "hit_at_5": 0.868,
+    "mrr": 0.83,
+    "avg_latency_ms": 80.39,
     "citation_completeness_rate": 1.0,
     "by_language": {
       "en": {
         "total": 48,
         "hit_at_3": 0.854,
-        "hit_at_5": 0.896
+        "hit_at_5": 0.875
       },
       "hinglish": {
         "total": 16,
-        "hit_at_3": 0.875,
-        "hit_at_5": 0.938
+        "hit_at_3": 0.812,
+        "hit_at_5": 0.812
       },
       "hi": {
         "total": 12,

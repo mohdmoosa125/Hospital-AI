@@ -10,7 +10,7 @@
   "license_status": "public_government",
   "publication_date": "",
   "downloaded_at": "2026-12-21T05:26:01.566530+00:00",
-  "validated_at": "2026-12-21T05:26:47.355025+00:00",
+  "validated_at": "2026-12-25T12:53:16.651206+00:00",
   "sha256": "0e593404155603e580ba578fc4c2eb046684c4ad910d593da05b8d84917b1fa6",
   "size_bytes": 224528,
   "file_kind": "html",
@@ -71,6 +71,8 @@
       "SATNA ROAD DEVENAGAR PANNA"
     ]
   },
+  "content_hash": "e608d9142934868ee68345874922c459d10aa69d564f7f4bf1334c177dc68a1f",
+  "canonical_source": "https://panna.nic.in/en/public-utility-category/hospitals/",
   "final_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\hospitals\\panna_nic_in_hospitals_0e5934041556.html",
   "extracted_text_file": "C:\\projects\\hospital system\\Aarogyam\\data\\final\\extracted_text\\doc_0e593404155603e5.json"
 }
