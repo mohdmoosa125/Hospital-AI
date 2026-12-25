@@ -32,6 +32,8 @@ Thumbs.db
 .idea/
 
 .agents/skills/
+.agents/awesome-skills/
+.agents/gsd-core/
 _bmad/scripts/
 _bmad/modules/
 _bmad/method/scripts/
@@ -73,3 +75,7 @@ _bmad-output/
 !data/HEALTH_SCHEMES.json
 !data/final/
 !data/final/**
+
+# Local go-live output (Vercel bundle + project link, tunnel log)
+deploy/aarogyam/
+deploy/tunnel.log
